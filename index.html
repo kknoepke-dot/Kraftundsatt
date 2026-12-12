@@ -580,6 +580,28 @@ details.wexact .field { margin-top: 8px; }
 .dpick b { display: block; font-size: 14px; font-weight: 600; }
 .addtools { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
 .stepper > span.num { min-width: 34px; text-align: center; font: 600 18px var(--font-head); }
+/* ---------- Version 4: Nährwertziele, Trinkziel, Einheiten ---------- */
+.fbar.thin.over i { background: #E0645A; }
+.mac .v.over { color: #D23B3B; font-weight: 600; }
+.eatburn { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 2px 0 0; }
+.eatburn > div { padding: 0 10px; border-left: 1px solid var(--line); }
+.eatburn > div:first-child { padding-left: 0; border-left: 0; }
+.eatburn dt { font-size: 11px; color: var(--muted); font-weight: 600; }
+.eatburn dd { margin: 1px 0 0; font: 600 19px var(--font-head); font-variant-numeric: tabular-nums; }
+.eatburn dd small { font: 400 11.5px var(--font-body); color: var(--muted); }
+.dietsel { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.macrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+.macrow:first-child { border-top: 0; }
+.macrow b { font: 600 15px var(--font-head); display: block; }
+.macrow .pc { font: 600 19px var(--font-head); color: var(--violet); font-variant-numeric: tabular-nums; min-width: 52px; text-align: center; }
+.macrow .ctl { display: flex; align-items: center; gap: 4px; }
+.macrow .ctl .btn { width: 36px; padding: 0; min-height: 34px; font-size: 18px; }
+.mactot { display: flex; justify-content: space-between; align-items: baseline; padding-top: 8px; border-top: 1px solid var(--line); font-weight: 600; }
+.mactot b { font: 600 19px var(--font-head); color: var(--violet); }
+.mactot.bad b { color: #D23B3B; }
+.unitbtns { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.unitbtns .btn { min-height: 36px; font-size: 12.5px; }
+.unitform { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -872,6 +894,8 @@ details.wexact .field { margin-top: 8px; }
         <select id="pf-act"><option value="1.2">Sitzend, wenig Bewegung</option><option value="1.375">Leicht aktiv (Alltag, Spaziergänge)</option><option value="1.55">Aktiv (viel auf den Beinen)</option><option value="1.725">Sehr aktiv (körperliche Arbeit)</option></select></div>
     </section>
     <section class="card pfres" id="pf-result" aria-label="Dein Tagesziel"></section>
+    <section class="card" id="pf-macros" aria-label="Nährwertziele"></section>
+    <section class="card" id="pf-drink" aria-label="Trinkziel"></section>
     <p class="warn" id="pf-msg" role="status"></p>
     <button type="button" class="btn pri block" id="pf-save">Speichern</button>
     <p class="note">Das sind Richtwerte aus einer gängigen Formel (Mifflin-St Jeor), kein Ersatz für ärztlichen Rat oder eine Ernährungsberatung. Bei Erkrankungen, Schwangerschaft oder Essstörungen bitte ärztlich abklären.</p>
@@ -979,9 +1003,11 @@ details.wexact .field { margin-top: 8px; }
       <summary><span class="rt">Fragen und Antworten</span></summary>
       <div class="rbody">
         <details class="qa"><summary>Was kann die App?</summary><p>Stark &amp; Satt ist dein Tagebuch für Training und Essen. Du trägst Sätze mit Wiederholungen und Gewicht ein, stoppst die Trainingszeit und siehst im Kalender und in der Auswertung, was du wann gemacht hast. Dazu legst du dein Tagesziel fest, trägst dein Essen ein und siehst, wie viele Kalorien und wie viel Eiweiß noch übrig sind.</p></details>
-        <details class="qa"><summary>Wie stelle ich mein Tagesziel ein?</summary><p>Tippe unten auf „Essen“ und dann auf „Ziele festlegen“. Gib Geschlecht, Alter, Größe, dein aktuelles Gewicht und dein Zielgewicht ein. Die App erkennt selbst, ob du abnehmen, zunehmen oder halten willst. Du wählst das Tempo (sanft, mittel oder zügig) und siehst, wie lange es ungefähr dauert. Daraus rechnet die App Kalorien, Eiweiß, Kohlenhydrate und Fett aus. Das sind Richtwerte. Unter 16 Jahren rechnet die App kein Kaloriendefizit.</p></details>
+        <details class="qa"><summary>Wie stelle ich mein Tagesziel ein?</summary><p>Tippe unten auf „Essen“ und dann auf „Ziele festlegen“. Gib Geschlecht, Alter, Größe, dein aktuelles Gewicht und dein Zielgewicht ein. Die App erkennt selbst, ob du abnehmen, zunehmen oder halten willst. Du wählst das Tempo (sanft, mittel oder zügig) und siehst, wie lange es ungefähr dauert. Daraus rechnet die App die Kalorien aus und verteilt sie nach deinen Nährwertzielen auf Eiweiß, Kohlenhydrate und Fett. Das sind Richtwerte. Unter 16 Jahren rechnet die App kein Kaloriendefizit.</p></details>
         <details class="qa"><summary>Wie trage ich mein Körpergewicht ein?</summary><p>Nur unter „Profil und Ziele“ (im Bereich „Essen“ oder in den Einstellungen unter „Ernährung und Ziele“). Wenn du dich neu gewogen hast, ändere dort das Gewicht und speichere. Das Datum wird gemerkt, daraus entsteht der Gewichtsverlauf in der Auswertung. In den Tageswerten wird das Gewicht nur angezeigt.</p></details>
-        <details class="qa"><summary>Wie trage ich Getrunkenes ein?</summary><p>Im Bereich „Essen“ in der Karte „Getrunken“ oder in den Tageswerten. Beides ist dieselbe Zahl. Mit „+ Glas“ (250 ml) und „+ Flasche“ (500 ml) geht es schnell, der Ring füllt sich bis zu deinem Ziel. Mit − 250 ml korrigierst du, unter „Genaue Menge eintippen“ gibst du die Zahl direkt ein. Das Trinkziel rechnet die App aus deinem Gewicht (etwa 35 ml je Kilo).</p></details>
+        <details class="qa"><summary>Wie trage ich Getrunkenes ein?</summary><p>Im Bereich „Essen“ in der Karte „Getrunken“ oder in den Tageswerten. Beides ist dieselbe Zahl. Mit „+ Glas“ (250 ml) und „+ Flasche“ (500 ml) geht es schnell, der Ring füllt sich bis zu deinem Ziel. Mit − 250 ml korrigierst du, unter „Genaue Menge eintippen“ gibst du die Zahl direkt ein. Dein Trinkziel stellst du unter „Profil und Ziele“ ein, ohne Angabe sind es 2 Liter. Gezählt werden nur Getränke, Wasser aus dem Essen nicht.</p></details>
+        <details class="qa"><summary>Was sind die Nährwertziele?</summary><p>Unter „Profil und Ziele“ wählst du, wie sich deine Kalorien auf Kohlenhydrate, Eiweiß und Fett verteilen: Standard (40 / 30 / 30 %), Low-Carb (20 / 35 / 45 %), High-Protein (35 / 40 / 25 %), Low-Fat (55 / 25 / 20 %) oder Eigene. Bei „Eigene“ stellst du die Prozente mit − und + ein, zusammen müssen es 100 % sein. Die Gramm rechnet die App aus deinem Tagesziel. Bist du bei einem Wert drüber, wird sein Balken rot.</p></details>
+        <details class="qa"><summary>Kann ich statt Gramm auch Scheiben oder Stück eintragen?</summary><p>Ja. Wenn Open Food Facts eine Portion kennt, zum Beispiel „1 Scheibe (25 g)“, erscheint ein Knopf dafür. Mehrmals tippen ergibt 2, 3 oder mehr Scheiben. Ist die Packungsgröße bekannt, gibt es auch „Ganze Packung“. Fehlt eine Einheit, tippe „+ Einheit festlegen“ und gib ein, wie viel ein Stück, eine Scheibe oder ein Glas wiegt. Die App merkt sich das für dieses Lebensmittel.</p></details>
         <details class="qa"><summary>Wie finde ich meine Lieblingslebensmittel schneller?</summary><p>Tippe bei einem Lebensmittel auf den Stern vor dem Namen, dann ist es ein Favorit. Favoriten stehen oben in der Liste. Mit „Nur Favoriten zeigen“ siehst du nur sie. Auch in der Tagesansicht kannst du bei einem eingetragenen Essen den Stern setzen.</p></details>
         <details class="qa"><summary>Wie scanne ich einen Barcode?</summary><p>Beim Essen hinzufügen tippst du rechts neben dem Suchfeld auf „Scannen“. Erlaube die Kamera und halte den Barcode waagerecht in den Rahmen, etwa eine Handbreit entfernt. Die App liest die Nummer und schlägt das Produkt bei Open Food Facts nach, dann wählst du nur noch die Menge. Klappt die Live-Kamera nicht, tippe „Foto vom Barcode machen“. Gescannte Produkte merkt sich die App, beim nächsten Mal geht es auch ohne Internet. Findet die Datenbank ein Produkt nicht, legst du es unten selbst an, dann ist es mit dem Barcode verknüpft.</p></details>
         <details class="qa"><summary>Wie lege ich ein eigenes Gericht an?</summary><p>Beim Essen hinzufügen tippst du „+ Eigenes Gericht“. Gib einen Namen ein, zum Beispiel „Spaghetti Bolognese“, und wie viele Portionen der Topf ergibt. Dann suchst du die Zutaten und trägst jeweils die Menge für den ganzen Topf ein. Die App rechnet alles zusammen und zeigt die Werte pro Portion. Später findest du das Gericht oben unter „Meine Gerichte und Vorlagen“ und trägst es mit „1 Portion“ oder „½ Portion“ ein. Wiegst du lieber deinen Teller, trag beim Gericht das fertige Gewicht ein, dann stimmen auch die Gramm. Mit dem Stift änderst oder löschst du ein Gericht.</p></details>
@@ -1015,7 +1041,7 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Stark &amp; Satt · Version 3</p>
+    <p class="verline">Stark &amp; Satt · Version 4</p>
   </section>
 </div>
 
@@ -1305,7 +1331,7 @@ details.wexact .field { margin-top: 8px; }
   var state = {
     custom: [], entries: [], days: {}, plan: [], planHome: [], planned: [], planSel: null, dayPlans: {}, listCats: [], listDate: null,
     settings: { restSec: 90, sound: true, awake: true, longMin: 120, trainKcal: true, coach: true, v: SETTINGS_V }, rest: null,
-    profile: null, foodLog: [], favs: [], lastG: {}, fa: null, pf: null, pfBack: 'food', tpls: [], codes: {}, streakSeen: null, wk: null, tplForm: null, dishes: [], mealOpen: null,
+    profile: null, foodLog: [], favs: [], lastG: {}, fa: null, pf: null, pfBack: 'food', tpls: [], codes: {}, streakSeen: null, wk: null, tplForm: null, dishes: [], mealOpen: null, units: {},
     day: dayKey(now0), dayAuto: true, screen: 'home', tab: 'home', back: 'home',
     range: 7, cbRange: 7, calY: now0.getFullYear(), calM: now0.getMonth(),
     ex: null, draft: {}, nsets: {}, pick: { sel: [], cats: [], mode: 'new' }, planCats: { gym: [], home: [] }, bf: null
@@ -1431,6 +1457,8 @@ details.wexact .field { margin-top: 8px; }
     state.favs = (Array.isArray(d.favs) ? d.favs : []).map(normFood).filter(Boolean).slice(0, 300);
     state.tpls = (Array.isArray(d.tpls) ? d.tpls : []).map(normTpl).filter(Boolean).slice(0, 60);
     state.dishes = (Array.isArray(d.dishes) ? d.dishes : []).map(normDish).filter(Boolean).slice(0, 100);
+    state.units = {};
+    if (d.units && typeof d.units === 'object') Object.keys(d.units).slice(-500).forEach(function (k) { var u = d.units[k], g = u && nn(u.ug, 0, 2000), n = u && str(u.unit, 14); if (g && n) state.units[k.slice(0, 70)] = { unit: n, ug: g }; });
     state.codes = {};
     if (d.codes && typeof d.codes === 'object') Object.keys(d.codes).slice(-400).forEach(function (c) { var f = normFood(d.codes[c]); if (/^\d{8,14}$/.test(c) && f) state.codes[c] = f; });
     state.streakSeen = d.streakSeen && typeof d.streakSeen === 'object' ? { start: str(d.streakSeen.start, 10) || null, m: Number(d.streakSeen.m) || 0 } : null;
@@ -1488,7 +1516,7 @@ details.wexact .field { margin-top: 8px; }
     } catch (e) { /* ohne Speicher weiterarbeiten */ }
   }
   function snapshot() {
-    return { custom: state.custom, entries: state.entries, days: state.days, plan: state.plan, planHome: state.planHome, planned: state.planned, dayPlans: state.dayPlans, settings: state.settings, profile: state.profile, foodLog: state.foodLog, favs: state.favs, lastG: state.lastG, tpls: state.tpls, dishes: state.dishes, codes: state.codes, streakSeen: state.streakSeen };
+    return { custom: state.custom, entries: state.entries, days: state.days, plan: state.plan, planHome: state.planHome, planned: state.planned, dayPlans: state.dayPlans, settings: state.settings, profile: state.profile, foodLog: state.foodLog, favs: state.favs, lastG: state.lastG, tpls: state.tpls, dishes: state.dishes, units: state.units, codes: state.codes, streakSeen: state.streakSeen };
   }
   var warned = false;
   function saveLocal() {
@@ -3256,7 +3284,7 @@ details.wexact .field { margin-top: 8px; }
   var ACTS = [1.2, 1.375, 1.55, 1.725];
   var RATES = { lose: { soft: 250, mid: 400, hard: 600 }, gain: { soft: 150, mid: 300, hard: 450 }, hold: { soft: 0, mid: 0, hard: 0 } };
   var OFF = 'https://world.openfoodfacts.org';
-  var OFF_FIELDS = 'code,product_name,product_name_de,brands,nutriments';
+  var OFF_FIELDS = 'code,product_name,product_name_de,brands,nutriments,serving_size,serving_quantity,product_quantity,product_quantity_unit,quantity';
   /* Basisliste: Name, kcal, Eiweiß, Kohlenhydrate, Fett je 100 g, optional Einheit und Gramm je Einheit */
   var FOODS = [
     ['Apfel', 52, 0.3, 14, 0.2, 'Stück', 180], ['Banane', 93, 1.1, 20, 0.2, 'Stück', 120], ['Orange', 47, 0.9, 9.4, 0.2, 'Stück', 180],
@@ -3293,11 +3321,13 @@ details.wexact .field { margin-top: 8px; }
     if (!f || typeof f.name !== 'string' || !f.name.trim()) return null;
     var kcal = nn(f.kcal, 0, 950);
     if (kcal == null) return null;
-    var ug = nn(f.ug, 0, 2000);
-    return {
+    var ug = nn(f.ug, 0, 2000), pk = nn(f.pk, 0, 5000);
+    var o = {
       name: f.name.trim().slice(0, 70), brand: str(f.brand, 40), kcal: kcal, p: nn(f.p, 0, 100) || 0, c: nn(f.c, 0, 100) || 0, f: nn(f.f, 0, 100) || 0,
-      unit: ug ? str(f.unit, 14) : '', ug: ug || 0, src: f.src === 'off' || f.src === 'own' ? f.src : 'base'
+      unit: ug ? str(f.unit, 14) || 'Portion' : '', ug: ug || 0, src: f.src === 'off' || f.src === 'own' ? f.src : 'base'
     };
+    if (pk) o.pk = pk;
+    return o;
   }
   function normLog(e) {
     if (!e || !/^\d{4}-\d{2}-\d{2}$/.test(e.d) || typeof e.name !== 'string') return null;
@@ -3313,7 +3343,21 @@ details.wexact .field { margin-top: 8px; }
     if (!(tw >= 30 && tw <= 300)) tw = w;
     if (age < 16 && tw < w) tw = w;
     var rate = ['soft', 'mid', 'hard'].indexOf(p.rate) >= 0 ? p.rate : 'mid';
-    return { sex: p.sex === 'm' ? 'm' : 'f', age: age, height: ht, weight: Math.round(w * 10) / 10, target: Math.round(tw * 10) / 10, rate: rate, act: ACTS.indexOf(Number(p.act)) >= 0 ? Number(p.act) : 1.375 };
+    var diet = DIETS[p.diet] ? p.diet : 'std', mac = null;
+    if (diet === 'custom') {
+      mac = Array.isArray(p.mac) ? p.mac.map(function (x) { return Math.round(Number(x)); }) : null;
+      if (!mac || mac.length !== 3 || mac.some(function (x) { return !(x >= 0 && x <= 100); }) || mac[0] + mac[1] + mac[2] !== 100) { diet = 'std'; mac = null; }
+    }
+    var dr = Math.round(Number(p.drink) / 50) * 50;
+    return { sex: p.sex === 'm' ? 'm' : 'f', age: age, height: ht, weight: Math.round(w * 10) / 10, target: Math.round(tw * 10) / 10, rate: rate, act: ACTS.indexOf(Number(p.act)) >= 0 ? Number(p.act) : 1.375,
+      diet: diet, mac: mac, drink: dr >= 500 && dr <= 6000 ? dr : 2000 };
+  }
+  var DIETS = { std: { t: 'Standard', v: [40, 30, 30] }, lowcarb: { t: 'Low-Carb', v: [20, 35, 45] }, highprot: { t: 'High-Protein', v: [35, 40, 25] }, lowfat: { t: 'Low-Fat', v: [55, 25, 20] }, custom: { t: 'Eigene', v: null } };
+  var DIET_ORDER = ['std', 'lowcarb', 'highprot', 'lowfat', 'custom'];
+  function macPct(p) {
+    var d = p && DIETS[p.diet] ? p.diet : 'std';
+    if (d === 'custom' && p.mac && p.mac.length === 3) return p.mac.slice();
+    return (DIETS[d].v || DIETS.std.v).slice();
   }
   function goalOf(tw, w) { var d = tw - w; return d < -0.4 ? 'lose' : d > 0.4 ? 'gain' : 'hold'; }
   function foodKey(f) { return f.name.toLowerCase(); }
@@ -3337,9 +3381,8 @@ details.wexact .field { margin-top: 8px; }
     var tdee = bmr * p.act, adj = Math.min(RATES[goal][rate || p.rate], Math.round(w * 11));
     var raw = goal === 'lose' ? tdee - adj : goal === 'gain' ? tdee + adj : tdee;
     var floor = p.sex === 'm' ? 1500 : 1200, kcal = Math.round(Math.max(raw, floor) / 10) * 10;
-    var perKg = goal === 'lose' ? 2.0 : goal === 'gain' ? 1.8 : 1.6;
-    var prot = Math.round(w * perKg), fat = Math.round(kcal * 0.27 / 9);
-    var carb = Math.max(0, Math.round((kcal - prot * 4 - fat * 9) / 4));
+    var pc = macPct(p);
+    var carb = Math.round(kcal * pc[0] / 100 / 4), prot = Math.round(kcal * pc[1] / 100 / 4), fat = Math.round(kcal * pc[2] / 100 / 9);
     var eff = goal === 'hold' ? 0 : kcal - tdee;
     return { goal: goal, bmr: Math.round(bmr), tdee: Math.round(tdee), kcal: kcal, p: prot, c: carb, f: fat, adj: Math.round(eff), weekly: Math.abs(eff) * 7 / 7700, floorHit: raw < floor };
   }
@@ -3511,7 +3554,7 @@ details.wexact .field { margin-top: 8px; }
   }
   function drinkGoal(k) {
     var w = curWeight(k);
-    return state.profile && w ? Math.round(w * 35 / 50) * 50 : 2000;
+    return state.profile && state.profile.drink ? state.profile.drink : 2000;
   }
   function weekStart(k) { return addDays(k, -((new Date(k + 'T12:00:00').getDay() + 6) % 7)); }
   var WDS = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'];
@@ -4053,9 +4096,9 @@ details.wexact .field { margin-top: 8px; }
 
   /* ---------- Ernährung: Tagesansicht ---------- */
   function macBar(label, val, goal) {
-    var pct = goal ? Math.min(100, val / goal * 100) : 0;
-    return h('div', null, h('b', { text: label }), h('div', { class: 'fbar thin' }, h('i', { style: 'width:' + pct.toFixed(0) + '%' })),
-      h('span', { class: 'v', text: goal ? r0(val) + ' / ' + r0(goal) + ' g' : r0(val) + ' g' }));
+    var pct = goal ? Math.min(100, val / goal * 100) : 0, over = goal > 0 && Math.round(val) > Math.round(goal);
+    return h('div', null, h('b', { text: label }), h('div', { class: 'fbar thin' + (over ? ' over' : ''), 'aria-label': over ? label + ' über dem Ziel' : null }, h('i', { style: 'width:' + pct.toFixed(0) + '%' })),
+      h('span', { class: 'v' + (over ? ' over' : ''), text: goal ? r0(val) + ' / ' + r0(goal) + ' g' : r0(val) + ' g' }));
   }
   function renderFood() {
     var k = state.day, t = T();
@@ -4071,8 +4114,10 @@ details.wexact .field { margin-top: 8px; }
       var cw0 = curWeight(k);
       if (cw0 && goalOf(state.profile.target, cw0) !== 'hold') kids.push(h('p', { class: 'small muted num', text: 'Noch ' + fmt(Math.round(Math.abs(state.profile.target - cw0) * 10) / 10) + ' kg bis ' + fmt(state.profile.target) + ' kg' }));
       kids.push(h('div', { class: 'fbar' + (left < 0 ? ' over' : ''), role: 'img', 'aria-label': 'Kalorien gegessen im Verhältnis zum Ziel' }, h('i', { style: 'width:' + pct.toFixed(0) + '%' })));
-      kids.push(h('p', { class: 'small num', text: 'Gegessen ' + r0(tot.kcal) + ' · Ziel ' + r0(plan.kcal) + (addTrain ? ' · Training +' + r0(addTrain) + (burn.est ? ' (geschätzt)' : '') : '') }));
-      if (burn && !addTrain) kids.push(h('p', { class: 'small muted num', text: 'Training an diesem Tag: ca. ' + r0(burn.kcal) + ' kcal' + (burn.est ? ' (geschätzt), nicht zum Ziel gerechnet' : ', nicht zum Ziel gerechnet') }));
+      kids.push(h('dl', { class: 'eatburn' },
+        h('div', null, h('dt', { text: 'Gegessen' }), h('dd', null, r0(tot.kcal), h('small', { text: ' kcal' }))),
+        h('div', null, h('dt', { text: 'Verbrannt (Training)' }), h('dd', null, burn ? r0(burn.kcal) : '0', h('small', { text: ' kcal' + (burn && burn.est ? ' geschätzt' : '') })))));
+      if (burn && !addTrain) kids.push(h('p', { class: 'small muted', style: 'margin-top:4px', text: 'Das Training wird nicht zum Tagesziel dazugerechnet (einstellbar unter Einstellungen, Ernährung und Ziele).' }));
       kids.push(h('div', { class: 'mac' }, macBar('Eiweiß', tot.p, plan.p), macBar('Kohlenhydrate', tot.c, plan.c), macBar('Fett', tot.f, plan.f)));
     } else {
       kids.push(h('div', { class: 'big', text: r0(tot.kcal) + ' kcal' }));
@@ -4142,7 +4187,7 @@ details.wexact .field { margin-top: 8px; }
     ring.setAttribute('role', 'img');
     ring.setAttribute('aria-label', 'Getrunken: ' + fmt(ml) + ' von ' + fmt(goal) + ' Millilitern');
     var gl = Math.max(0, Math.ceil((goal - ml) / 250));
-    $('f-drink-goal').textContent = done ? 'Super, dein Trinkziel ist geschafft.' : 'Noch ' + gl + (gl === 1 ? ' Glas' : ' Gläser') + ' bis zum Ziel.' + (state.profile ? '' : ' Ziel 2 l, mit Profil passend zu deinem Gewicht.');
+    $('f-drink-goal').textContent = done ? 'Super, dein Trinkziel ist geschafft.' : 'Noch ' + gl + (gl === 1 ? ' Glas' : ' Gläser') + ' bis zum Ziel.' + (state.profile ? '' : ' Ziel 2 l, im Profil änderbar.');
   }
   function removeLog(e) {
     state.foodLog = state.foodLog.filter(function (x) { return x.id !== e.id; });
@@ -4296,7 +4341,27 @@ details.wexact .field { margin-top: 8px; }
     var kcal = Number(n['energy-kcal_100g']);
     if (!isFinite(kcal)) { var kj = Number(n['energy_100g']); kcal = isFinite(kj) ? kj / 4.184 : NaN; }
     if (!isFinite(kcal)) return null;
-    return normFood({ name: name, brand: String(p.brands || '').split(',')[0].trim(), kcal: Math.round(kcal), p: Number(n.proteins_100g) || 0, c: Number(n.carbohydrates_100g) || 0, f: Number(n.fat_100g) || 0, src: 'off' });
+    var sv = offServing(p), pk = Number(p.product_quantity);
+    if (!(pk > 0 && pk <= 5000) || /kg|^l$/i.test(String(p.product_quantity_unit || ''))) pk = 0;
+    return normFood({ name: name, brand: String(p.brands || '').split(',')[0].trim(), kcal: Math.round(kcal), p: Number(n.proteins_100g) || 0, c: Number(n.carbohydrates_100g) || 0, f: Number(n.fat_100g) || 0, src: 'off',
+      unit: sv ? sv.unit : '', ug: sv ? sv.g : 0, pk: pk });
+  }
+  // Portion aus Open Food Facts lesen, z. B. "1 Scheibe (25 g)", "2 Kekse (20 g)" oder "30 g"
+  function offServing(p) {
+    var txt = String(p.serving_size || '').trim(), g = Number(p.serving_quantity);
+    if (!(g > 0)) { var mg = txt.match(/(\d+(?:[.,]\d+)?)\s*(g|ml)\b/i); g = mg ? parseNum(mg[1]) : NaN; }
+    if (!(g > 0 && g <= 2000)) return null;
+    var unit = 'Portion', m = txt.match(/^\s*(\d+(?:[.,]\d+)?)?\s*([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß-]{1,13})/);
+    if (m && !/^(g|gr|gramm|ml|l|kg|oz|portion|serving|portions?)$/i.test(m[2])) {
+      var cnt = m[1] ? parseNum(m[1]) : 1;
+      unit = m[2].charAt(0).toUpperCase() + m[2].slice(1);
+      if (cnt > 1) {
+        g = g / cnt;
+        if (/en$/.test(unit) && /e$/.test(unit.slice(0, -1))) unit = unit.slice(0, -1);
+        else if (/[^e]e$/.test(unit) && unit.length > 4) unit = unit.slice(0, -1);
+      }
+    }
+    return { unit: unit, g: Math.round(g * 10) / 10 };
   }
   function runOnline() {
     var fa = state.fa, raw = $('fa-q').value.trim();
@@ -4324,7 +4389,44 @@ details.wexact .field { margin-top: 8px; }
       if (state.screen === 'foodadd') renderFaList();
     });
   }
+  function unitOf(f) {
+    var u = state.units[foodKey(f)];
+    if (u) return u;
+    return f.ug && f.unit ? { unit: f.unit, ug: f.ug } : null;
+  }
+  function unitPl(u, n) {
+    if (n <= 1) return u;
+    var irr = { Glas: 'Gläser', Stück: 'Stück', Portion: 'Portionen', Keks: 'Kekse', Ei: 'Eier', Slice: 'Slices' };
+    if (irr[u]) return irr[u];
+    if (/e$/.test(u)) return u + 'n';
+    if (/(el|er|en)$/.test(u)) return u;
+    return u;
+  }
+  var UNIT_NAMES = ['Stück', 'Scheibe', 'Portion', 'Glas', 'Dose', 'Becher', 'Riegel', 'Löffel'];
+  function unitForm(f, eu) {
+    var nm = h('input', { id: 'u-name', type: 'text', maxlength: '14', autocomplete: 'off', placeholder: 'z. B. Scheibe', value: eu ? eu.unit : '' });
+    var gr = h('input', { id: 'u-g', type: 'text', inputmode: 'decimal', autocomplete: 'off', placeholder: 'z. B. 22', value: eu ? String(eu.ug) : '' });
+    var msg = h('p', { class: 'small warn', role: 'status' });
+    var save = function () {
+      var n = nm.value.trim(), g = parseNum(gr.value);
+      if (!n || !(g > 0 && g <= 2000)) { msg.textContent = 'Bitte Name und Gramm eingeben.'; return; }
+      state.units[foodKey(f)] = { unit: n.slice(0, 14), ug: Math.round(g * 10) / 10 };
+      var ks = Object.keys(state.units); if (ks.length > 500) delete state.units[ks[0]];
+      saveLocal(); state.fa.unitForm = false; renderAmount();
+      toast('Einheit gespeichert: 1 ' + n + ' = ' + fmt(Math.round(g * 10) / 10) + ' g.');
+    };
+    var chips = h('div', { class: 'dietsel' }, UNIT_NAMES.map(function (u) { return h('button', { type: 'button', class: 'tgl sm', text: u, onclick: function () { nm.value = u; gr.focus(); } }); }));
+    return h('div', { class: 'unitform' },
+      h('p', { class: 'small muted', text: 'Wie viel wiegt eine Einheit? Am besten einmal abwiegen oder von der Packung ablesen. Die App merkt es sich für „' + f.name + '“.' }),
+      chips,
+      h('div', { class: 'grid2' }, h('div', { class: 'field' }, h('label', { for: 'u-name', text: 'Einheit' }), nm), h('div', { class: 'field' }, h('label', { for: 'u-g', text: 'Gramm je Einheit' }), gr)),
+      h('div', { class: 'mbtns', style: 'grid-template-columns:1fr 2fr' },
+        state.units[foodKey(f)] ? h('button', { type: 'button', class: 'btn danger', text: 'Entfernen', onclick: function () { delete state.units[foodKey(f)]; saveLocal(); state.fa.unitForm = false; renderAmount(); } })
+          : h('button', { type: 'button', class: 'btn', text: 'Abbrechen', onclick: function () { state.fa.unitForm = false; renderAmount(); } }),
+        h('button', { type: 'button', class: 'btn pri', text: 'Einheit speichern', onclick: save })), msg);
+  }
   function selectFood(f) {
+    state.fa.unitForm = false;
     state.fa.sel = f;
     renderAmount();
     window.scrollTo(0, 0);
@@ -4363,7 +4465,7 @@ details.wexact .field { margin-top: 8px; }
     box.hidden = !f;
     if (!f) { box.replaceChildren(); return; }
     var start = state.lastG[foodKey(f)] || f.last || (f.ug && f.unit ? f.ug : 100);
-    var portTxt = f.src === 'dish' ? function (g) { var x = g / f.ug; return ' · ' + (Math.abs(x - 0.5) < 0.01 ? '½' : fmt(Math.round(x * 100) / 100)) + (Math.abs(x - 1) < 0.01 || Math.abs(x - 0.5) < 0.01 ? ' Portion' : ' Portionen'); } : function () { return ''; };
+    var portTxt; portTxt = f.src === 'dish' ? function (g) { var x = g / f.ug; return ' · ' + (Math.abs(x - 0.5) < 0.01 ? '½' : fmt(Math.round(x * 100) / 100)) + (Math.abs(x - 1) < 0.01 || Math.abs(x - 0.5) < 0.01 ? ' Portion' : ' Portionen'); } : function () { return ''; };
     var prev = h('p', { class: 'pv num', id: 'fa-prev' });
     var gi = h('input', { id: 'fa-g', type: 'text', inputmode: 'decimal', autocomplete: 'off', value: String(start), 'aria-label': 'Menge in Gramm' });
     var wheel = makeWheel(5, 1000, 5, Math.max(5, Math.min(1000, Math.round(start / 5) * 5)), function (v) { gi.value = String(v); upd(); });
@@ -4380,19 +4482,27 @@ details.wexact .field { margin-top: 8px; }
     if (f.src === 'dish') side.append(h('div', { class: 'quick' },
       h('button', { type: 'button', class: 'btn', text: '½ Portion', onclick: function () { setG(f.ug / 2); } }),
       h('button', { type: 'button', class: 'btn', text: '1 Portion', onclick: function () { setG(f.ug); } })));
-    else if (f.ug && f.unit) side.append(h('button', { type: 'button', class: 'btn', text: '1 ' + f.unit + ' (' + fmt(f.ug) + ' g)', onclick: function () { var c = parseNum(gi.value); setG(isFinite(c) && c >= f.ug && Math.abs(c / f.ug - Math.round(c / f.ug)) < 0.01 ? c + f.ug : f.ug); } }));
+    var unitBox = null;
+    if (f.src !== 'dish') {
+      var eu = unitOf(f), ub = h('div', { class: 'unitbtns' });
+      if (eu) ub.append(h('button', { type: 'button', class: 'btn', text: '1 ' + eu.unit + ' (' + fmt(eu.ug) + ' g)', 'aria-label': 'Eine ' + eu.unit + ' mehr, ' + fmt(eu.ug) + ' Gramm', onclick: function () { var c = parseNum(gi.value); setG(isFinite(c) && c >= eu.ug && Math.abs(c / eu.ug - Math.round(c / eu.ug)) < 0.01 ? c + eu.ug : eu.ug); } }));
+      if (f.pk) ub.append(h('button', { type: 'button', class: 'btn', text: 'Ganze Packung (' + fmt(f.pk) + ' g)', onclick: function () { setG(f.pk); } }));
+      ub.append(h('button', { type: 'button', class: 'linkbtn', text: eu ? 'Einheit ändern' : '+ Einheit festlegen', 'aria-expanded': fa.unitForm ? 'true' : 'false', onclick: function () { fa.unitForm = !fa.unitForm; renderAmount(); var x = $('u-name'); if (x) x.focus(); } }));
+      unitBox = h('div', null, ub, fa.unitForm ? unitForm(f, eu) : null);
+      portTxt = eu ? function (g) { var x = g / eu.ug; return Math.abs(x - Math.round(x)) < 0.01 || Math.abs(x * 2 - Math.round(x * 2)) < 0.01 ? ' · ' + fmt(Math.round(x * 10) / 10) + ' ' + unitPl(eu.unit, x) : ''; } : portTxt;
+    }
     var mealT = MEALS.filter(function (m) { return m.id === fa.meal; })[0].t;
     var add = h('button', { type: 'button', class: 'btn pri', text: 'Zu ' + mealT + ' hinzufügen', onclick: function () {
       var g = parseNum(gi.value);
       if (!(isFinite(g) && g > 0 && g <= 5000)) return;
       addLog(f, g, fa.meal, fa.day);
-      fa.sel = null; renderAmount();
+      fa.sel = null; fa.unitForm = false; renderAmount();
       toast('„' + f.name + '“ zu ' + mealT + ' hinzugefügt.');
     } });
     gi.addEventListener('input', upd);
     box.replaceChildren(h('div', { class: 'nm', text: f.name }), h('p', { class: 'small muted num', text: (f.brand ? f.brand + ' · ' : '') + r0(f.kcal) + ' kcal je 100 g' }),
-      h('div', { class: 'wheelrow' }, wheel.el, side), prev,
-      h('div', { class: 'cta-row', style: 'margin-top:10px;grid-template-columns:1fr 2fr' }, h('button', { type: 'button', class: 'btn', text: 'Abbrechen', onclick: function () { fa.sel = null; renderAmount(); } }), add));
+      h('div', { class: 'wheelrow' }, wheel.el, side), unitBox, prev,
+      h('div', { class: 'cta-row', style: 'margin-top:10px;grid-template-columns:1fr 2fr' }, h('button', { type: 'button', class: 'btn', text: 'Abbrechen', onclick: function () { fa.sel = null; fa.unitForm = false; renderAmount(); } }), add));
     wheel.place();
     upd();
   }
@@ -4495,14 +4605,14 @@ details.wexact .field { margin-top: 8px; }
   var RATE_NAMES = { soft: 'Sanft', mid: 'Mittel', hard: 'Zügig' };
   function openProfile(back) {
     var p = state.profile, cw = curWeight(T());
-    state.pf = p ? { sex: p.sex, age: String(p.age), height: String(p.height), weight: fmt(cw || p.weight), target: fmt(p.target), rate: p.rate, act: p.act }
-      : { sex: 'f', age: '', height: '', weight: cw ? fmt(cw) : '', target: '', rate: 'mid', act: 1.375 };
+    state.pf = p ? { sex: p.sex, age: String(p.age), height: String(p.height), weight: fmt(cw || p.weight), target: fmt(p.target), rate: p.rate, act: p.act, diet: p.diet || 'std', mac: macPct(p), drink: p.drink || 2000 }
+      : { sex: 'f', age: '', height: '', weight: cw ? fmt(cw) : '', target: '', rate: 'mid', act: 1.375, diet: 'std', mac: DIETS.std.v.slice(), drink: 2000 };
     state.pfBack = back || 'food';
     go('profile');
   }
   function readPf() {
     var pf = state.pf, w = parseNum($('pf-weight').value), tw = parseNum($('pf-target').value);
-    return { sex: pf.sex, age: Math.round(parseNum($('pf-age').value)), height: Math.round(parseNum($('pf-height').value)), weight: w, target: isFinite(tw) ? tw : w, rate: pf.rate, act: Number($('pf-act').value) || 1.375 };
+    return { sex: pf.sex, age: Math.round(parseNum($('pf-age').value)), height: Math.round(parseNum($('pf-height').value)), weight: w, target: isFinite(tw) ? tw : w, rate: pf.rate, act: Number($('pf-act').value) || 1.375, diet: pf.diet, mac: pf.mac.slice(), drink: pf.drink };
   }
   function pfValid(p) { return p.age >= 10 && p.age <= 100 && p.height >= 120 && p.height <= 230 && p.weight >= 30 && p.weight <= 300 && p.target >= 30 && p.target <= 300; }
   function renderProfile() {
@@ -4519,11 +4629,15 @@ details.wexact .field { margin-top: 8px; }
     pf.age = $('pf-age').value; pf.height = $('pf-height').value; pf.weight = $('pf-weight').value; pf.target = $('pf-target').value; pf.act = Number($('pf-act').value) || 1.375;
     var p = readPf(), box = $('pf-result'), msg = $('pf-msg'), save = $('pf-save'), gl = $('pf-goalline');
     msg.textContent = ''; save.disabled = false; gl.textContent = ''; $('pf-rate-wrap').hidden = true;
+    renderMacros(pfValid(p) && !(goalOf(p.target, p.weight) === 'lose' && p.age < 16) ? calcPlan(p, p.weight).kcal : null);
+    renderDrinkGoal();
+    if (pf.diet === 'custom' && pf.mac[0] + pf.mac[1] + pf.mac[2] !== 100) { save.disabled = true; }
     if (!pfValid(p)) {
       box.replaceChildren(h('h2', { text: 'Dein Tagesziel' }), h('p', { class: 'small muted', text: 'Gib Alter (10 bis 100), Größe (120 bis 230 cm), Gewicht und Zielgewicht (30 bis 300 kg) ein, dann siehst du hier dein Ziel.' }));
       save.disabled = true; return;
     }
     var goal = goalOf(p.target, p.weight), diff = Math.round(Math.abs(p.target - p.weight) * 10) / 10, blocked = goal === 'lose' && p.age < 16;
+    if (pf.diet === 'custom' && pf.mac[0] + pf.mac[1] + pf.mac[2] !== 100) { msg.textContent = 'Die eigenen Nährwertziele müssen zusammen 100 % ergeben.'; save.disabled = true; }
     if (blocked) { msg.textContent = 'Unter 16 rechnet die App kein Kaloriendefizit aus. Wähle ein Zielgewicht über oder gleich dem aktuellen Gewicht. Zum Abnehmen sprich bitte mit einer Ärztin oder einem Arzt.'; save.disabled = true; }
     gl.textContent = goal === 'hold' ? 'Ziel: Gewicht halten.' : 'Ziel: ' + fmt(diff) + ' kg ' + (goal === 'lose' ? 'abnehmen' : 'zunehmen') + ' (von ' + fmt(p.weight) + ' auf ' + fmt(p.target) + ' kg).';
     $('pf-rate-wrap').hidden = goal === 'hold' || blocked;
@@ -4546,6 +4660,42 @@ details.wexact .field { margin-top: 8px; }
       });
     }
     box.replaceChildren.apply(box, kids);
+  }
+  function renderMacros(kcal) {
+    var pf = state.pf, box = $('pf-macros'), custom = pf.diet === 'custom';
+    var pc = custom ? pf.mac : DIETS[pf.diet].v, sum = pc[0] + pc[1] + pc[2];
+    var sel = h('div', { class: 'dietsel', role: 'group', 'aria-label': 'Ernährungsform' }, DIET_ORDER.map(function (d) {
+      return h('button', { type: 'button', class: 'tgl sm', 'aria-pressed': pf.diet === d ? 'true' : 'false', text: DIETS[d].t, onclick: function () {
+        if (d === 'custom' && pf.diet !== 'custom') pf.mac = DIETS[pf.diet].v.slice();
+        pf.diet = d; updateProfileResult();
+      } });
+    }));
+    var names = ['Kohlenhydrate', 'Eiweiß', 'Fett'], per = [4, 4, 9];
+    var rows = names.map(function (n, i) {
+      var g = kcal ? Math.round(kcal * pc[i] / 100 / per[i]) : null;
+      var right = custom ? h('div', { class: 'ctl' },
+        h('button', { type: 'button', class: 'btn', 'aria-label': n + ' 5 Prozent weniger', text: '−', onclick: function () { pf.mac[i] = Math.max(0, pf.mac[i] - 5); updateProfileResult(); } }),
+        h('span', { class: 'pc num', text: pc[i] + ' %' }),
+        h('button', { type: 'button', class: 'btn', 'aria-label': n + ' 5 Prozent mehr', text: '+', onclick: function () { pf.mac[i] = Math.min(100, pf.mac[i] + 5); updateProfileResult(); } }))
+        : h('span', { class: 'pc num', text: pc[i] + ' %' });
+      return h('div', { class: 'macrow' }, h('div', null, h('b', { text: n }), h('span', { class: 'small muted num', text: g != null ? r0(g) + ' g (' + r0(g * per[i]) + ' kcal)' : 'Gramm nach Eingabe deiner Daten' })), right);
+    });
+    var parts = [h('h2', { text: 'Nährwertziele' }), sel, h('div', { style: 'margin-top:8px' }, rows),
+      h('div', { class: 'mactot' + (sum !== 100 ? ' bad' : '') }, h('span', { text: 'Gesamt' }), h('b', { class: 'num', text: sum + ' %' })),
+      sum !== 100 ? h('p', { class: 'small warn', style: 'margin-top:4px', text: 'Zusammen müssen es 100 % sein. Noch ' + (sum < 100 ? (100 - sum) + ' % verteilen.' : (sum - 100) + ' % zu viel.') }) : null,
+      h('button', { type: 'button', class: 'btn block', style: 'margin-top:10px', text: 'Zurücksetzen', onclick: function () { pf.diet = 'std'; pf.mac = DIETS.std.v.slice(); updateProfileResult(); } })];
+    box.replaceChildren.apply(box, parts.filter(Boolean));
+  }
+  function renderDrinkGoal() {
+    var pf = state.pf, box = $('pf-drink');
+    var set = function (v) { pf.drink = Math.max(500, Math.min(6000, v)); renderDrinkGoal(); };
+    box.replaceChildren(h('h2', { text: 'Trinkziel' }),
+      h('div', { class: 'stepper', style: 'margin-top:8px' },
+        h('button', { type: 'button', class: 'btn', 'aria-label': '250 Milliliter weniger', text: '−', onclick: function () { set(pf.drink - 250); } }),
+        h('span', { class: 'num', style: 'min-width:80px;text-align:center;font:600 20px var(--font-head)', text: litre(pf.drink) }),
+        h('button', { type: 'button', class: 'btn', 'aria-label': '250 Milliliter mehr', text: '+', onclick: function () { set(pf.drink + 250); } })),
+      h('div', { class: 'dietsel' }, [1500, 2000, 2500, 3000].map(function (v) { return h('button', { type: 'button', class: 'tgl sm', 'aria-pressed': pf.drink === v ? 'true' : 'false', text: litre(v), onclick: function () { set(v); } }); })),
+      h('p', { class: 'small muted', style: 'margin-top:8px', text: 'Gemeint sind nur Getränke. Wasser aus dem Essen kommt noch dazu. Für die meisten Erwachsenen sind 1,5 bis 2 Liter ein guter Richtwert, bei Hitze und Sport mehr.' }));
   }
   function bindProfile() {
     ['pf-sex', 'pf-rate'].forEach(function (id) {
