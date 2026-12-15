@@ -590,6 +590,18 @@ details.wexact .field { margin-top: 8px; }
 .wn-card li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 6px; font-size: 14px; line-height: 1.4; }
 .wn-card li::before { content: "★"; color: var(--violet); font-weight: 700; }
 .wn-card li b { font-weight: 600; }
+.pl .plhead.ph2 { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; align-items: center; }
+.pl .plthumb { width: 56px; height: 46px; object-fit: contain; background: #fff; border-radius: 8px; cursor: zoom-in; display: block; }
+.ride { display: flex; flex-direction: column; gap: 8px; padding: 10px 0; border-top: 1px solid var(--line); }
+.ride:first-of-type { border-top: 0; }
+.ride img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: var(--surface-2); cursor: zoom-in; display: block; }
+.ridevals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 10px; margin: 0; }
+.ridevals dt { font-size: 10.5px; color: var(--muted); font-weight: 600; }
+.ridevals dd { margin: 1px 0 0; font: 600 18px var(--font-head); font-variant-numeric: tabular-nums; }
+.ridevals dd small { font: 400 11px var(--font-body); color: var(--muted); }
+.ridephoto { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--surface-2); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; text-align: center; }
+.ridephoto img { width: 100%; height: 100%; object-fit: cover; }
+.cal i.ride { background: transparent; border: 0; width: 12px; height: 8px; margin-left: -6px; bottom: 3px; border-radius: 0; }
 .choice.suggest { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet), var(--shadow); }
 .mtile .mt .k small { white-space: nowrap; }
 .mac .v.over { color: #D23B3B; font-weight: 600; }
@@ -711,6 +723,7 @@ details.wexact .field { margin-top: 8px; }
       <button type="button" class="sq" id="day-next" aria-label="Nächster Tag">›</button>
     </div>
     <section class="card" id="train-card" aria-label="Training"></section>
+    <section class="card" id="ride-card" aria-label="Radtour"></section>
     <section class="card" id="day-body" aria-label="Trainierte Muskeln"></section>
     <section class="card" aria-label="Tageswerte">
       <h2>Tageswerte</h2>
@@ -747,7 +760,7 @@ details.wexact .field { margin-top: 8px; }
         <button type="button" id="cal-next" aria-label="Nächster Monat">›</button>
       </div>
       <div class="cal" id="cal"></div>
-      <div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Training eingetragen</span><span><i class="dot" style="border:1.5px solid var(--accent)"></i>Nur Tageswerte</span></div>
+      <div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Training eingetragen</span><span>🚲 Radtour</span><span><i class="dot" style="border:1.5px solid var(--accent)"></i>Nur Tageswerte</span></div>
       <p class="small muted" id="cal-sum" style="margin-top:10px"></p>
     </section>
     <div class="seg" role="group" aria-label="Zeitraum Körperschema">
@@ -774,6 +787,7 @@ details.wexact .field { margin-top: 8px; }
       <p class="small muted num" id="bike-line" style="margin-top:12px" hidden></p>
       <p class="small muted num" id="bb-line" style="margin-top:6px" hidden></p>
       <p class="small muted num" id="steps-line" style="margin-top:6px" hidden></p>
+      <p class="small muted num" id="ride-line" style="margin-top:6px" hidden></p>
     </section>
     <section class="card" aria-label="Trainierte Muskelgruppen">
       <h2>Muskelgruppen</h2>
@@ -876,6 +890,33 @@ details.wexact .field { margin-top: 8px; }
         <p class="small" id="q-msg" role="status"></p>
       </div>
     </details>
+  </section>
+
+  <!-- RADTOUR -->
+  <section class="screen" id="scr-ride" aria-label="Radtour" hidden>
+    <div class="bar"><button type="button" class="back" id="back-ride" aria-label="Zurück">‹</button><h2 id="ride-title">Radtour</h2><span></span></div>
+    <p class="muted" id="ride-day" style="text-align:center"></p>
+    <section class="card" aria-label="Foto der Strecke">
+      <h2>Foto der Strecke</h2>
+      <div class="ridephoto" id="ride-photo" style="margin-top:8px">Noch kein Foto. Am besten ein Bildschirmfoto aus der Garmin-App mit der Karte.</div>
+      <div class="mbtns" style="margin-top:8px"><label class="btn" for="ride-file">Foto wählen</label><button type="button" class="btn" id="ride-photo-del">Foto entfernen</button></div>
+      <input class="sr" id="ride-file" type="file" accept="image/*">
+    </section>
+    <section class="card" aria-label="Werte der Fahrt">
+      <h2>Werte</h2>
+      <div class="grid2" style="margin-top:8px">
+        <div class="field"><label for="ride-from">Start</label><input id="ride-from" type="time"></div>
+        <div class="field"><label for="ride-to">Ende</label><input id="ride-to" type="time"></div>
+        <div class="field"><label for="ride-km">Kilometer</label><input id="ride-km" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 42,5"></div>
+        <div class="field"><label for="ride-hm">Höhenmeter</label><input id="ride-hm" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 380"></div>
+        <div class="field"><label for="ride-hr">Ø Puls (Schläge/Min.)</label><input id="ride-hr" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 138"></div>
+        <div class="field"><label for="ride-kcal">Kalorien (kcal)</label><input id="ride-kcal" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 950"></div>
+      </div>
+      <p class="small muted num" id="ride-calc" style="margin-top:8px"></p>
+    </section>
+    <p class="msg" id="ride-msg" role="alert"></p>
+    <button type="button" class="btn danger" id="ride-del" hidden>Radtour löschen</button>
+    <div class="dock"><button type="button" class="primary" id="ride-save">Radtour speichern</button></div>
   </section>
 
   <!-- EIGENES GERICHT -->
@@ -1054,6 +1095,8 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Was ist die Satzpause?</summary><p>Nach jedem Satz läuft ein Countdown, damit du dich ausruhst. Am Ende gibt es einen Ton. Länge, Ton und „Bildschirm an“ stellst du ganz oben in diesen Einstellungen unter „Satzpause“ ein.</p></details>
         <details class="qa"><summary>Wie funktionieren Übungen auf Zeit, zum Beispiel der Unterarmstütz?</summary><p>Bei solchen Übungen stehen im Satz Sekunden statt Wiederholungen. Tippe „Start“, halte die Position und tippe „Stopp“. Die Zeit landet im Feld des Satzes, du kannst sie auch von Hand ändern. Danach tippst du den Haken.</p></details>
         <details class="qa"><summary>Kann ich mehrere Gym-Trainings anlegen?</summary><p>Ja, in den Einstellungen gibt es Gym A, Gym B und Gym C. Jedes stellst du wie gewohnt zusammen, und oben im Feld „Name“ kannst du es umbenennen, zum Beispiel in „Oberkörper“. Beim Training starten steht das Training oben und ist markiert, das als Nächstes dran ist: Nach Gym A kommt Gym B, dann Gym C. Leere Trainings werden übersprungen. In der Liste „Alle Übungen und Geräte“ fügst du eine Übung mit den Knöpfen Gym A, Gym B oder Gym C hinzu.</p></details>
+        <details class="qa"><summary>Wie trage ich eine Radtour ein?</summary><p>Tippe „Training starten“ und dann „Radtour“, oder im Kalender beim Tag auf „+ Radtour eintragen“. Gib Start und Ende, Kilometer, Höhenmeter, den durchschnittlichen Puls und die Kalorien ein. Fahrzeit und Durchschnittstempo rechnet die App selbst. Mit „Foto wählen“ lädst du ein Bild der Strecke hoch, zum Beispiel ein Bildschirmfoto aus der Garmin-App. Es wird immer gleich groß zugeschnitten. Die Kalorien zählen zu „Verbrannt“.</p></details>
+        <details class="qa"><summary>Wie lösche ich ein Training?</summary><p>Im Kalender den Tag antippen und in der Karte „Training“ auf „Training löschen“. Nach der Sicherheitsfrage sind Sätze, Cardio und Zeiten des Tages weg. Essen, Trinken, Schritte und Tageswerte bleiben. Beendest du ein Training ohne einen einzigen Satz, fragt die App, ob es verworfen werden soll.</p></details>
         <details class="qa"><summary>Woher weiß ich, was neu ist?</summary><p>Nach jedem Update zeigt die App beim ersten Öffnen ein Fenster „Neu in dieser Version“. Tippe auf „✓ Verstanden“, dann kommt es bis zum nächsten Update nicht wieder. Die aktuelle Versionsnummer steht ganz unten in den Einstellungen.</p></details>
         <details class="qa"><summary>Was passiert, wenn die App nicht startet?</summary><p>Läuft beim Start etwas schief, zeigt die App statt einer weißen Seite eine Meldung. Dort kannst du deine Daten sofort als Datei sichern oder als Text kopieren. Schick die Fehlermeldung dann einfach an Claude. Bleibt die Seite trotzdem komplett weiß, starte das iPhone neu. Lösch nie das App-Symbol, sonst sind die Daten weg.</p></details>
         <details class="qa"><summary>Was bedeutet „Letzte Sicherung vor … Tagen“?</summary><p>Hast du länger als 7 Tage keine Sicherung gemacht, erscheint auf der Startseite dieser Hinweis. Ein Tipp darauf speichert die Sicherung als Datei, zum Beispiel in iCloud Drive. Danach verschwindet der Hinweis für eine Woche.</p></details>
@@ -1074,7 +1117,7 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Stark &amp; Satt · Version 5.3</p>
+    <p class="verline">Stark &amp; Satt · Version 5.4</p>
   </section>
 </div>
 
@@ -1693,9 +1736,11 @@ details.wexact .field { margin-top: 8px; }
     entriesOn(k).forEach(function (e) { if (e.kc > 0) a = (a || 0) + e.kc; });
     return a;
   }
+  function ridesOn(k) { var r = dayRec(k).rides; return Array.isArray(r) ? r : []; }
+  function rideKcal(k) { var a = null; ridesOn(k).forEach(function (r) { if (r.kcal > 0) a = (a || 0) + r.kcal; }); return a; }
   function kcalTotal(k) {
-    var a = cardioKcal(k), b = num(dayRec(k).kcalStrength);
-    return a == null && b == null ? null : (a || 0) + (b || 0);
+    var a = cardioKcal(k), b = num(dayRec(k).kcalStrength), c = rideKcal(k);
+    return a == null && b == null && c == null ? null : (a || 0) + (b || 0) + (c || 0);
   }
 
   var toastTimer;
@@ -1959,9 +2004,9 @@ details.wexact .field { margin-top: 8px; }
   }
 
   /* ---------- Navigation ---------- */
-  var SCREENS = ['home', 'choose', 'pick', 'session', 'ex', 'day', 'cal', 'stats', 'settings', 'bf', 'plan', 'food', 'foodadd', 'profile', 'dish'];
-  var NO_TABBAR = { choose: 1, pick: 1, session: 1, ex: 1, bf: 1, plan: 1, foodadd: 1, profile: 1, dish: 1 };
-  var TAB_OF = { home: 'home', choose: 'home', pick: 'home', session: 'home', ex: 'home', day: 'home', cal: 'cal', stats: 'stats', settings: 'settings', bf: 'home', plan: 'home', food: 'food', foodadd: 'food', profile: 'food', dish: 'food' };
+  var SCREENS = ['home', 'choose', 'pick', 'session', 'ex', 'day', 'cal', 'stats', 'settings', 'bf', 'plan', 'food', 'foodadd', 'profile', 'dish', 'ride'];
+  var NO_TABBAR = { choose: 1, pick: 1, session: 1, ex: 1, bf: 1, plan: 1, foodadd: 1, profile: 1, dish: 1, ride: 1 };
+  var TAB_OF = { home: 'home', choose: 'home', pick: 'home', session: 'home', ex: 'home', day: 'home', cal: 'cal', stats: 'stats', settings: 'settings', bf: 'home', plan: 'home', food: 'food', foodadd: 'food', profile: 'food', dish: 'food', ride: 'home' };
   function go(name, opts) {
     opts = opts || {};
     if (!$('scan').hidden) closeScanner();
@@ -1984,6 +2029,7 @@ details.wexact .field { margin-top: 8px; }
     if (s === 'home') { renderHome(); renderFoodCard(); renderStreakChip(); renderBackupCard(); }
     else if (s === 'food') renderFood();
     else if (s === 'foodadd') renderFoodAdd();
+    else if (s === 'ride') renderRide();
     else if (s === 'dish') { renderDish(); $('dish-del').hidden = !DS || DS.isNew; $('dish-msg').textContent = ''; }
     else if (s === 'profile') renderProfile();
     else if (s === 'choose') renderChoose();
@@ -2035,7 +2081,23 @@ details.wexact .field { margin-top: 8px; }
     var d = dayRec(T());
     if (d.start && !d.end) go('session'); else go('choose');
   }
+  function clearTraining(k) {
+    state.entries = state.entries.filter(function (e) { return dayKey(e.ts) !== k; });
+    patchDay(k, { start: null, end: null, session: null, rating: null, longOk: null });
+    saveLocal();
+  }
   function endTraining() {
+    if (!entriesOn(T()).length) {
+      askChoice('Du hast keinen einzigen Satz eingetragen. Training ohne Sätze verwerfen?', 'Verwerfen', function () {
+        clearTraining(T()); stopRest(); syncWake();
+        toast('Training verworfen.');
+        go('home');
+      }, 'Trotzdem speichern', finishTraining);
+      return;
+    }
+    finishTraining();
+  }
+  function finishTraining() {
     patchDay(T(), { end: new Date().toISOString(), longOk: null });
     stopRest();
     syncWake();
@@ -2048,8 +2110,99 @@ details.wexact .field { margin-top: 8px; }
     go('session');
   }
 
+  /* ---------- Radtour ---------- */
+  function rideIcon() {
+    var sv = svgEl('svg', { viewBox: '0 0 24 16', class: 'i', width: '14', height: '10', 'aria-hidden': 'true', style: 'position:absolute;left:50%;bottom:2px;margin-left:-7px;width:14px;height:10px;stroke-width:2' });
+    sv.append(svgEl('circle', { cx: '5', cy: '11', r: '4' }), svgEl('circle', { cx: '19', cy: '11', r: '4' }), svgEl('path', { d: 'M5 11 9 4h6l4 7M9 4l3 7h-7M11 2h3' }));
+    return sv;
+  }
+  var RD = null;
+  function timeMin(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }
+  function rideDur(r) { var a = timeMin(r.from), b = timeMin(r.to); if (a == null || b == null) return null; var d = b - a; if (d <= 0) d += 1440; return d; }
+  function fmtMin(m) { var hh = Math.floor(m / 60), mm = m % 60; return hh + ':' + String(mm).padStart(2, '0'); }
+  function openRide(k, id) {
+    var ex = id ? ridesOn(k).filter(function (r) { return r.id === id; })[0] : null;
+    RD = ex ? Object.assign({ k: k, isNew: false }, ex) : { k: k, id: uid(), isNew: true, from: '', to: '', km: null, hm: null, hr: null, kcal: null, photo: '' };
+    go('ride');
+  }
+  function renderRide() {
+    if (!RD) { go('home'); return; }
+    $('ride-title').textContent = RD.isNew ? 'Radtour eintragen' : 'Radtour bearbeiten';
+    $('ride-day').textContent = RD.k === T() ? 'Heute' : dayLong(RD.k);
+    $('ride-from').value = RD.from || ''; $('ride-to').value = RD.to || '';
+    [['ride-km', 'km'], ['ride-hm', 'hm'], ['ride-hr', 'hr'], ['ride-kcal', 'kcal']].forEach(function (p) { $(p[0]).value = RD[p[1]] != null ? fmt(RD[p[1]]) : ''; $(p[0]).setAttribute('aria-invalid', 'false'); });
+    $('ride-del').hidden = RD.isNew;
+    $('ride-msg').textContent = '';
+    renderRidePhoto(); rideCalc();
+  }
+  function renderRidePhoto() {
+    var box = $('ride-photo');
+    if (RD.photo) box.replaceChildren(h('img', { src: RD.photo, alt: 'Strecke der Radtour' }));
+    else box.textContent = 'Noch kein Foto. Am besten ein Bildschirmfoto aus der Garmin-App mit der Karte.';
+    $('ride-photo-del').hidden = !RD.photo;
+  }
+  function rideCalc() {
+    var r = { from: $('ride-from').value, to: $('ride-to').value }, d = rideDur(r), km = parseNum($('ride-km').value);
+    var t = [];
+    if (d) t.push('Fahrzeit ' + fmtMin(d) + ' Std.');
+    if (d && km > 0) t.push('Ø ' + fmt(Math.round(km / (d / 60) * 10) / 10) + ' km/h');
+    $('ride-calc').textContent = t.join(' · ');
+  }
+  // Foto immer gleich groß: 4:3, Mitte, etwas von oben, damit die Karte drauf ist
+  function rideImage(file, done) {
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onload = function () {
+      var W = 960, H = 720, c = document.createElement('canvas'); c.width = W; c.height = H;
+      var iw = img.naturalWidth, ih = img.naturalHeight, sc = Math.max(W / iw, H / ih), sw = W / sc, sh = H / sc;
+      var sx = (iw - sw) / 2, sy = Math.max(0, Math.min(ih - sh, (ih - sh) * 0.3));
+      c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+      URL.revokeObjectURL(url);
+      done(c.toDataURL('image/jpeg', 0.7));
+    };
+    img.onerror = function () { URL.revokeObjectURL(url); done(null); };
+    img.src = url;
+  }
+  function saveRide() {
+    var msg = $('ride-msg'), r = { id: RD.id, from: $('ride-from').value || '', to: $('ride-to').value || '', photo: RD.photo || '' }, ok = true;
+    [['ride-km', 'km', 0, 1000, false], ['ride-hm', 'hm', 0, 20000, true], ['ride-hr', 'hr', 30, 230, true], ['ride-kcal', 'kcal', 0, 20000, true]].forEach(function (p) {
+      var raw = $(p[0]).value.trim(), v = raw ? parseNum(raw) : null, bad = raw && !(isFinite(v) && v >= p[2] && v <= p[3]);
+      $(p[0]).setAttribute('aria-invalid', bad ? 'true' : 'false');
+      if (bad) ok = false; else r[p[1]] = v == null ? null : p[4] ? Math.round(v) : Math.round(v * 10) / 10;
+    });
+    if (!ok) { msg.textContent = 'Bitte die rot markierten Werte prüfen.'; return; }
+    if (!r.km && !rideDur(r)) { msg.textContent = 'Trag mindestens Kilometer oder Start und Ende ein.'; return; }
+    var list = ridesOn(RD.k).filter(function (x) { return x.id !== r.id; });
+    list.push(r);
+    patchDay(RD.k, { rides: list });
+    saveLocal();
+    var k = RD.k; RD = null;
+    state.day = k; state.dayAuto = k === T();
+    toast('Radtour gespeichert.');
+    go('day', { back: 'home' });
+  }
+  function renderRideCard() {
+    var k = state.day, box = $('ride-card'), list = ridesOn(k);
+    var kids = [h('div', { class: 'mhead' }, h('h2', { text: 'Radtour' }), h('button', { type: 'button', class: 'linkbtn', text: '+ Radtour eintragen', onclick: function () { openRide(k, null); } }))];
+    if (!list.length) kids.push(h('p', { class: 'empty', text: k === T() ? 'Heute noch keine Radtour.' : 'Keine Radtour an diesem Tag.' }));
+    list.forEach(function (r) {
+      var d = rideDur(r), cell = function (l, v, u) { return h('div', null, h('dt', { text: l }), h('dd', null, v, u ? h('small', { text: ' ' + u }) : null)); };
+      kids.push(h('div', { class: 'ride' },
+        r.photo ? h('img', { src: r.photo, alt: 'Strecke der Radtour' }) : null,
+        h('dl', { class: 'ridevals' },
+          cell('Strecke', r.km != null ? fmt(r.km) : '–', r.km != null ? 'km' : ''),
+          cell('Höhenmeter', r.hm != null ? fmt(r.hm) : '–', r.hm != null ? 'm' : ''),
+          cell('Fahrzeit', d ? fmtMin(d) : '–', d ? 'Std.' : ''),
+          cell('Ø Tempo', d && r.km ? fmt(Math.round(r.km / (d / 60) * 10) / 10) : '–', d && r.km ? 'km/h' : ''),
+          cell('Ø Puls', r.hr != null ? fmt(r.hr) : '–', r.hr != null ? 'bpm' : ''),
+          cell('Kalorien', r.kcal != null ? fmt(r.kcal) : '–', r.kcal != null ? 'kcal' : '')),
+        r.from && r.to ? h('p', { class: 'small muted num', text: r.from + ' bis ' + r.to + ' Uhr' }) : null,
+        h('button', { type: 'button', class: 'btn sm', style: 'align-self:flex-start', text: 'Bearbeiten', onclick: function () { openRide(k, r.id); } })));
+    });
+    box.replaceChildren.apply(box, kids);
+  }
+
   /* ---------- Startseite ---------- */
-  function hasTrained(k) { return state.entries.some(function (e) { return dayKey(e.ts) === k; }) || dayRec(k).start != null; }
+  function hasTrained(k) { return state.entries.some(function (e) { return dayKey(e.ts) === k; }) || dayRec(k).start != null || ridesOn(k).length > 0; }
   function renderHome() {
     var k = T(), d = dayRec(k);
     $('today-label').textContent = dayLong(k);
@@ -2265,6 +2418,7 @@ details.wexact .field { margin-top: 8px; }
         if (!home.length) { go('settings'); toast('Lege dein Zuhause-Training hier fest.'); return; }
         startTraining('home', home);
       }),
+      choice('ride', 'Radtour', 'Gravelbike: Foto, Kilometer, Höhenmeter, Puls', function () { openRide(T(), null); }),
       choice('free', 'Individuell', 'Muskelgruppen oder Übungen frei wählen', function () {
         state.pick = { sel: [], cats: [], mode: 'new' };
         go('pick');
@@ -2525,6 +2679,7 @@ details.wexact .field { margin-top: 8px; }
   function renderDay() {
     renderDayHeader();
     renderTrain();
+    renderRideCard();
     fillDay();
     renderLogged();
     renderBody($('day-body'), entriesOn(state.day), 'Trainierte Muskeln', 'Noch kein Satz an diesem Tag.');
@@ -2559,7 +2714,15 @@ details.wexact .field { margin-top: 8px; }
           ms > (state.settings.longMin || 120) * 60000 ? h('p', { class: 'small', text: 'Ungewöhnlich lang. Vergessen zu beenden? Unten unter „Zeiten von Hand eintragen“ korrigierst du Beginn und Ende.' }) : null),
         feedbackBlock(k),
         isToday ? h('button', { type: 'button', class: 'btn', text: 'Weitermachen (Ende zurücknehmen)', onclick: resumeTraining }) : null));
-    } else {
+    }
+    if ((d.start || entriesOn(k).length) && !(d.start && !d.end && isToday)) {
+      parts.push(h('button', { type: 'button', class: 'btn danger', style: 'margin-top:8px', text: 'Training löschen', onclick: function () {
+        askDelete('Willst du das Training vom ' + dayLabel(k) + ' wirklich löschen? Sätze, Cardio, Zeiten und Bewertung werden gelöscht. Essen, Trinken, Schritte und die anderen Tageswerte bleiben.', function () {
+          clearTraining(k); toast('Training gelöscht.'); renderDay();
+        }, 'Ja, löschen');
+      } }));
+    }
+    if (!d.start) {
       if (isToday) {
         parts.push(h('button', { type: 'button', class: 'primary', text: 'Training starten', onclick: function () { go('choose'); } }));
       } else {
@@ -2708,7 +2871,7 @@ details.wexact .field { margin-top: 8px; }
     var t = e.target;
     if (!t || !t.closest) return;
     if (!$('lightbox').hidden) { e.preventDefault(); e.stopPropagation(); closeZoom(); return; }
-    if (t.tagName === 'IMG' && t.closest('.xrow, .exhead, .minfo, .mrow, .pickrow')) {
+    if (t.tagName === 'IMG' && t.closest('.xrow, .exhead, .minfo, .mrow, .pickrow, .pl, .ride')) {
       e.preventDefault(); e.stopPropagation();
       openZoom(t.getAttribute('src'), t.getAttribute('alt'));
     }
@@ -2890,17 +3053,17 @@ details.wexact .field { margin-top: 8px; }
     for (var d = 1; d <= n; d++) {
       (function (dd) {
         var key = y + '-' + String(m + 1).padStart(2, '0') + '-' + String(dd).padStart(2, '0');
-        var trained = counts[key] > 0 || (dayRec(key).start != null), other = !trained && state.days[key];
+        var hasRide = ridesOn(key).length > 0, trained = counts[key] > 0 || (dayRec(key).start != null) || hasRide, other = !trained && state.days[key];
         if (trained) monthDays += 1;
         monthSets += counts[key] || 0;
         var cls = [];
         if (key === t) cls.push('today');
         if (key === state.day) cls.push('sel');
         cells.push(h('button', {
-          type: 'button', class: cls.join(' '), 'aria-label': dayLong(key) + (trained ? ', Training eingetragen' : other ? ', Tageswerte eingetragen' : '') + (plannedOn(key).length ? ', Training geplant' : key > t ? ', tippen zum Planen' : ''),
+          type: 'button', class: cls.join(' '), 'aria-label': dayLong(key) + (hasRide ? ', Radtour' : '') + (trained ? ', Training eingetragen' : other ? ', Tageswerte eingetragen' : '') + (plannedOn(key).length ? ', Training geplant' : key > t ? ', tippen zum Planen' : ''),
           'aria-current': key === state.day ? 'date' : null,
           onclick: function () { if (key > t) { state.planSel = { date: key, time: '10:00', type: 'gym' }; go('plan', { tab: 'cal' }); return; } state.day = key; state.dayAuto = key === T(); go('day', { tab: 'cal', back: 'cal' }); }
-        }, String(dd), trained ? h('i') : other ? h('i', { class: 'hollow' }) : plannedOn(key).filter(function (p) { return !planDone(p); }).length ? h('i', { class: 'plan' }) : null));
+        }, String(dd), hasRide && !(counts[key] > 0) && dayRec(key).start == null ? rideIcon() : trained ? h('i') : other ? h('i', { class: 'hollow' }) : plannedOn(key).filter(function (p) { return !planDone(p); }).length ? h('i', { class: 'plan' }) : null));
       })(d);
     }
     $('cal').replaceChildren.apply($('cal'), cells);
@@ -3019,6 +3182,13 @@ details.wexact .field { margin-top: 8px; }
       bbl.textContent = isDay ? 'Body Battery: ' + fmt(state.days[bbk[0]].bodyBattery) : 'Body Battery im Schnitt: ' + fmt(Math.round(bbs)) + ' (' + bbk.length + (bbk.length === 1 ? ' Tag' : ' Tage') + ' eingetragen)';
       bbl.hidden = false;
     } else { bbl.textContent = ''; bbl.hidden = true; }
+    var rk = dayKeys.filter(function (k) { return ridesOn(k).length; }), rl = $('ride-line');
+    if (rk.length) {
+      var rs = { n: 0, km: 0, hm: 0 };
+      rk.forEach(function (k) { ridesOn(k).forEach(function (r) { rs.n++; rs.km += r.km || 0; rs.hm += r.hm || 0; }); });
+      rl.textContent = 'Radtouren: ' + rs.n + ' · ' + fmt(Math.round(rs.km * 10) / 10) + ' km · ' + fmt(rs.hm) + ' Höhenmeter';
+      rl.hidden = false;
+    } else { rl.textContent = ''; rl.hidden = true; }
     var stk = dayKeys.filter(function (k) { return num(state.days[k].steps) != null; }), stl = $('steps-line');
     if (stk.length) {
       var sts = stk.reduce(function (a, k) { return a + state.days[k].steps; }, 0) / stk.length;
@@ -3278,7 +3448,7 @@ details.wexact .field { margin-top: 8px; }
       var cells = mode === 'cardio' ? [] : [mk('sets', 'Sätze', p.sets, 12), mk('reps', mode === 'time' ? 'Sekunden' : 'Wdh.', p.reps, mode === 'time' ? 3600 : 300)];
       if (mode === 'weight') cells.push(mk('kg', m.db ? 'kg je Hantel' : 'kg', p.kg, 500));
       return h('div', { class: 'pl' },
-        h('div', { class: 'plhead' }, h('b', { text: mLabel(m) }),
+        h('div', { class: 'plhead ph2' }, m.photo ? h('img', { class: 'plthumb', src: m.photo, alt: mLabel(m) }) : h('span', { class: 'ph', style: 'width:56px;height:46px', text: m.name.charAt(0) }), h('b', { text: mLabel(m) }),
           h('button', { type: 'button', class: 'iconbtn sm', 'aria-label': mLabel(m) + ' aus dem Training nehmen', text: '×', onclick: function () { askDelete(mLabel(m) + ' wirklich aus dem Training entfernen?', function () { setList(getList().filter(function (x) { return x.m !== p.m; })); saveLocal(); renderPlanEditor(kind); }, 'Entfernen'); } })),
         cells.length ? h('div', { class: 'vals', style: '--cols:' + cells.length }, cells) : h('p', { class: 'small muted', text: 'Cardio: Dauer und Strecke trägst du beim Training ein.' }));
     });
@@ -3765,11 +3935,12 @@ details.wexact .field { margin-top: 8px; }
   var FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2-1.2 5-2.6 6.6C8 10.7 7 12.2 7 14.6a5 5 0 0 0 10 0c0-2.1-1-3.8-2.2-5 .1 1.6-.5 2.7-1.5 3.2.4-3.6-.6-7.6-1.3-10.3Z"/></svg>';
   function flameEl(cls) { var s = h('span', { class: cls || 'flame', 'aria-hidden': 'true' }); s.innerHTML = FLAME; return s; }
   /* ---------- Was ist neu? Wird nach einem Update einmal angezeigt ---------- */
-  var APP_VERSION = '5.3';
+  var APP_VERSION = '5.4';
   var CHANGES = [
-    ['Schritte', 'Unter „Tageswerte“ kannst du jetzt deine Schritte eintragen. Ohne Uhr findest du sie in der Health-App. In der Auswertung siehst du den Durchschnitt.'],
-    ['Neue Übung', 'Maschine Wadenpresse, sitzend mit gestreckten Knien.'],
-    ['Update-Hinweis', 'Nach jedem Update zeigt dir die App hier, was dazugekommen ist. Einmal abhaken, dann verschwindet der Hinweis.']
+    ['Radtour', 'Beim Training starten gibt es jetzt „Radtour“. Trag Kilometer, Höhenmeter, Puls, Kalorien und Start und Ende ein und lade ein Foto der Strecke hoch, zum Beispiel aus der Garmin-App. Im Kalender erscheint ein kleines Fahrrad.'],
+    ['Fotos in den Trainings', 'In den Einstellungen siehst du bei Gym A, B, C und Zuhause jetzt ein kleines Bild jedes Geräts. Antippen macht es groß, auch im laufenden Training.'],
+    ['Training löschen', 'Im Kalender kannst du ein Training löschen, mit Sicherheitsfrage. Essen und Tageswerte bleiben.'],
+    ['Aus Versehen gestartet?', 'Beendest du ein Training ohne einen Satz, fragt die App, ob es verworfen werden soll.']
   ];
   function seenVersion() { try { return localStorage.getItem('starkundsatt-seenversion'); } catch (e) { return APP_VERSION; } }
   function markSeen() { try { localStorage.setItem('starkundsatt-seenversion', APP_VERSION); } catch (e) { /* egal */ } }
@@ -4796,6 +4967,23 @@ details.wexact .field { margin-top: 8px; }
     $('scan-file').addEventListener('change', function () { var f = $('scan-file').files && $('scan-file').files[0]; $('scan-file').value = ''; scanPhoto(f); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('scan').hidden) closeScanner(); });
     $('wn-ok').addEventListener('click', function () { markSeen(); $('whatsnew').hidden = true; });
+    $('back-ride').addEventListener('click', function () { var k = RD && RD.k; RD = null; if (k) { state.day = k; go('day', { back: 'home' }); } else go('home'); });
+    $('ride-save').addEventListener('click', saveRide);
+    ['ride-from', 'ride-to', 'ride-km'].forEach(function (id) { $(id).addEventListener('input', rideCalc); });
+    $('ride-file').addEventListener('change', function () {
+      var f = $('ride-file').files && $('ride-file').files[0]; $('ride-file').value = '';
+      if (!f) return;
+      $('ride-photo').textContent = 'Foto wird verkleinert …';
+      rideImage(f, function (d) { if (!RD) return; if (d) RD.photo = d; else toast('Das Foto ließ sich nicht öffnen.'); renderRidePhoto(); });
+    });
+    $('ride-photo-del').addEventListener('click', function () { if (RD) { RD.photo = ''; renderRidePhoto(); } });
+    $('ride-del').addEventListener('click', function () {
+      askDelete('Willst du diese Radtour wirklich löschen?', function () {
+        var k = RD.k, id = RD.id;
+        patchDay(k, { rides: ridesOn(k).filter(function (x) { return x.id !== id; }) });
+        saveLocal(); RD = null; state.day = k; toast('Radtour gelöscht.'); go('day', { back: 'home' });
+      }, 'Ja, löschen');
+    });
     $('backup-card').addEventListener('click', function () { $('file-save').click(); });
     $('streak-home').addEventListener('click', function () { state.day = T(); state.dayAuto = true; go('food'); });
     document.querySelectorAll('#fa-views [data-view]').forEach(function (btn) {
