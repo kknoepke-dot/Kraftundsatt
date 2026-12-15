@@ -602,6 +602,12 @@ details.wexact .field { margin-top: 8px; }
 .ridephoto { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--surface-2); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; text-align: center; }
 .ridephoto img { width: 100%; height: 100%; object-fit: cover; }
 .cal i.ride { background: transparent; border: 0; width: 12px; height: 8px; margin-left: -6px; bottom: 3px; border-radius: 0; }
+.rowd .rbody.grp { padding: 0 6px 6px; gap: 0; }
+.rowd.sub { border-top: 1px solid var(--line); }
+.rowd.sub:first-child { border-top: 0; }
+.rowd.sub > summary { padding: 0 6px; min-height: 46px; }
+.rowd.sub[open] > summary { margin-bottom: 6px; }
+.rowd.sub > .rbody { padding: 2px 6px 12px; }
 .choice.suggest { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet), var(--shadow); }
 .mtile .mt .k small { white-space: nowrap; }
 .mac .v.over { color: #D23B3B; font-weight: 600; }
@@ -769,6 +775,7 @@ details.wexact .field { margin-top: 8px; }
       <button type="button" data-crange="30" aria-pressed="false">30 Tage</button>
     </div>
     <section class="card" aria-label="Körperschema" id="cal-body-card"></section>
+    <section class="card" aria-label="Radfahren" id="cal-ride-card"></section>
   </section>
 
   <!-- AUSWERTUNG -->
@@ -905,8 +912,7 @@ details.wexact .field { margin-top: 8px; }
     <section class="card" aria-label="Werte der Fahrt">
       <h2>Werte</h2>
       <div class="grid2" style="margin-top:8px">
-        <div class="field"><label for="ride-from">Start</label><input id="ride-from" type="time"></div>
-        <div class="field"><label for="ride-to">Ende</label><input id="ride-to" type="time"></div>
+        <div class="field" style="grid-column: 1 / -1"><label for="ride-dur">Fahrzeit (Std:Min oder Std:Min:Sek)</label><input id="ride-dur" type="text" inputmode="text" autocomplete="off" placeholder="z. B. 2:30 oder 2:30:15"></div>
         <div class="field"><label for="ride-km">Kilometer</label><input id="ride-km" type="text" inputmode="decimal" autocomplete="off" placeholder="z. B. 42,5"></div>
         <div class="field"><label for="ride-hm">Höhenmeter</label><input id="ride-hm" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 380"></div>
         <div class="field"><label for="ride-hr">Ø Puls (Schläge/Min.)</label><input id="ride-hr" type="text" inputmode="numeric" autocomplete="off" placeholder="z. B. 138"></div>
@@ -964,7 +970,10 @@ details.wexact .field { margin-top: 8px; }
   <section class="screen" id="scr-settings" aria-label="Einstellungen" hidden>
     <header class="top"><h1>Einstellungen</h1></header>
 
-    <details class="card rowd" id="set-long">
+    <details class="card rowd" id="set-pause">
+      <summary><span class="rt">Pause und Hinweise</span><span class="rv" id="pause-val"></span></summary>
+      <div class="rbody grp">
+    <details class="rowd sub" id="set-long">
       <summary><span class="rt">Hinweis bei langem Training</span><span class="rv" id="long-val"></span></summary>
       <div class="rbody">
         <div class="stepper">
@@ -976,7 +985,7 @@ details.wexact .field { margin-top: 8px; }
         <p class="small muted">Läuft ein Training länger, fragt die App, ob du vergessen hast, es zu beenden.</p>
       </div>
     </details>
-    <details class="card rowd" id="set-rest">
+    <details class="rowd sub" id="set-rest">
       <summary><span class="rt">Satzpause</span><span class="rv" id="rest-val"></span></summary>
       <div class="rbody">
         <div class="stepper">
@@ -993,6 +1002,8 @@ details.wexact .field { margin-top: 8px; }
         <p class="small muted">Der Ton kommt nur, solange die App offen ist. Steht der Klingelschalter am iPhone auf stumm, bleibt es nach meinem Wissen still.</p>
       </div>
     </details>
+      </div>
+    </details>
 
     <details class="card rowd" id="set-food">
       <summary><span class="rt">Ernährung und Ziele</span></summary>
@@ -1004,26 +1015,34 @@ details.wexact .field { margin-top: 8px; }
       </div>
     </details>
 
-    <details class="card rowd" id="set-gym">
+    <details class="card rowd" id="set-plans">
+      <summary><span class="rt">Meine Trainingspläne</span><span class="rv" id="rv-plans"></span></summary>
+      <div class="rbody grp">
+    <details class="rowd sub" id="set-gym">
       <summary><span class="rt" id="rt-gym">Gym A</span><span class="rv" id="rv-gym"></span></summary>
       <div class="rbody" id="plan-gym"></div>
     </details>
-    <details class="card rowd" id="set-gymb">
+    <details class="rowd sub" id="set-gymb">
       <summary><span class="rt" id="rt-gymb">Gym B</span><span class="rv" id="rv-gymb"></span></summary>
       <div class="rbody" id="plan-gymb"></div>
     </details>
-    <details class="card rowd" id="set-gymc">
+    <details class="rowd sub" id="set-gymc">
       <summary><span class="rt" id="rt-gymc">Gym C</span><span class="rv" id="rv-gymc"></span></summary>
       <div class="rbody" id="plan-gymc"></div>
     </details>
 
-    <details class="card rowd" id="set-home">
+    <details class="rowd sub" id="set-home">
       <summary><span class="rt">Zuhause-Training</span><span class="rv" id="rv-home"></span></summary>
       <div class="rbody" id="plan-home"></div>
     </details>
+      </div>
+    </details>
 
-    <details class="card rowd add" id="add-card">
-      <summary><span class="rt">Neue Übung oder neues Gerät</span></summary>
+    <details class="card rowd" id="set-ex">
+      <summary><span class="rt">Übungen und Geräte</span><span class="rv" id="rv-ex"></span></summary>
+      <div class="rbody grp">
+    <details class="rowd sub add" id="add-card">
+      <summary><span class="rt">+ Neue Übung oder Gerät anlegen</span></summary>
       <form id="add-form" novalidate class="rbody">
         <div class="field">
           <label for="new-name">Name</label>
@@ -1048,9 +1067,8 @@ details.wexact .field { margin-top: 8px; }
       </form>
     </details>
 
-    <details class="card rowd">
-      <summary><span class="rt">Alle Übungen und Geräte</span></summary>
-      <div class="rbody" id="machine-list"></div>
+    <div id="machine-list" style="padding-top:8px"></div>
+      </div>
     </details>
 
     <details class="card rowd">
@@ -1069,6 +1087,7 @@ details.wexact .field { margin-top: 8px; }
     <details class="card rowd">
       <summary><span class="rt">Fragen und Antworten</span></summary>
       <div class="rbody">
+        <details class="qa" id="qa-new" open><summary id="qa-new-t">Neu in dieser Version</summary><ul id="qa-new-list" style="margin:6px 0 0;padding-left:18px;font-size:13px;line-height:1.5;display:flex;flex-direction:column;gap:4px"></ul></details>
         <details class="qa"><summary>Was kann die App?</summary><p>Stark &amp; Satt ist dein Tagebuch für Training und Essen. Du trägst Sätze mit Wiederholungen und Gewicht ein, stoppst die Trainingszeit und siehst im Kalender und in der Auswertung, was du wann gemacht hast. Dazu legst du dein Tagesziel fest, trägst dein Essen ein und siehst, wie viele Kalorien und wie viel Eiweiß noch übrig sind.</p></details>
         <details class="qa"><summary>Wie stelle ich mein Tagesziel ein?</summary><p>Tippe unten auf „Essen“ und dann auf „Ziele festlegen“. Gib Geschlecht, Alter, Größe, dein aktuelles Gewicht und dein Zielgewicht ein. Die App erkennt selbst, ob du abnehmen, zunehmen oder halten willst. Du wählst das Tempo (sanft, mittel oder zügig) und siehst, wie lange es ungefähr dauert. Daraus rechnet die App die Kalorien aus und verteilt sie nach deinen Nährwertzielen auf Eiweiß, Kohlenhydrate und Fett. Das sind Richtwerte. Unter 16 Jahren rechnet die App kein Kaloriendefizit.</p></details>
         <details class="qa"><summary>Wie trage ich mein Körpergewicht ein?</summary><p>Nur unter „Profil und Ziele“ (im Bereich „Essen“ oder in den Einstellungen unter „Ernährung und Ziele“). Wenn du dich neu gewogen hast, ändere dort das Gewicht und speichere. Das Datum wird gemerkt, daraus entsteht der Gewichtsverlauf in der Auswertung. In den Tageswerten wird das Gewicht nur angezeigt.</p></details>
@@ -1092,18 +1111,18 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Wo liegen meine Daten?</summary><p>Nur auf diesem Gerät, im Speicher des Browsers. Es gibt kein Konto und keinen Server. Wenn du die Browserdaten der Seite löschst oder das Gerät wechselst, sind die Daten weg. Mach deshalb ab und zu eine Sicherung (siehe unten).</p></details>
         <details class="qa"><summary>Wie starte ich ein Training?</summary><p>Auf „Start“ unten links tippst du „Training starten“ und wählst Gym-Training, Zuhause-Training oder Individuell. Die Zeit läuft ab dann mit. Oben steht das Gym-Training, das als Nächstes dran ist. Hast du ein Training für heute zusammengestellt, erscheint es als eigene Auswahl ganz oben.</p></details>
         <details class="qa"><summary>Wie trage ich einen Satz ein?</summary><p>Tippe die Übung an. Trage Wiederholungen und, wenn die Übung ein Gewicht hat, die Kilos ein, und tippe dann den Haken rechts. Der Satz ist gespeichert und die Satzpause startet. Mit − und + bei „Satz“ fügst du Sätze hinzu oder nimmst sie weg. Bei Kurzhanteln trägst du das Gewicht pro Hantel ein.</p></details>
-        <details class="qa"><summary>Was ist die Satzpause?</summary><p>Nach jedem Satz läuft ein Countdown, damit du dich ausruhst. Am Ende gibt es einen Ton. Länge, Ton und „Bildschirm an“ stellst du ganz oben in diesen Einstellungen unter „Satzpause“ ein.</p></details>
+        <details class="qa"><summary>Was ist die Satzpause?</summary><p>Nach jedem Satz läuft ein Countdown, damit du dich ausruhst. Am Ende gibt es einen Ton. Länge, Ton und „Bildschirm an“ stellst du ganz oben in diesen Einstellungen unter „Pause und Hinweise“ ein.</p></details>
         <details class="qa"><summary>Wie funktionieren Übungen auf Zeit, zum Beispiel der Unterarmstütz?</summary><p>Bei solchen Übungen stehen im Satz Sekunden statt Wiederholungen. Tippe „Start“, halte die Position und tippe „Stopp“. Die Zeit landet im Feld des Satzes, du kannst sie auch von Hand ändern. Danach tippst du den Haken.</p></details>
-        <details class="qa"><summary>Kann ich mehrere Gym-Trainings anlegen?</summary><p>Ja, in den Einstellungen gibt es Gym A, Gym B und Gym C. Jedes stellst du wie gewohnt zusammen, und oben im Feld „Name“ kannst du es umbenennen, zum Beispiel in „Oberkörper“. Beim Training starten steht das Training oben und ist markiert, das als Nächstes dran ist: Nach Gym A kommt Gym B, dann Gym C. Leere Trainings werden übersprungen. In der Liste „Alle Übungen und Geräte“ fügst du eine Übung mit den Knöpfen Gym A, Gym B oder Gym C hinzu.</p></details>
-        <details class="qa"><summary>Wie trage ich eine Radtour ein?</summary><p>Tippe „Training starten“ und dann „Radtour“, oder im Kalender beim Tag auf „+ Radtour eintragen“. Gib Start und Ende, Kilometer, Höhenmeter, den durchschnittlichen Puls und die Kalorien ein. Fahrzeit und Durchschnittstempo rechnet die App selbst. Mit „Foto wählen“ lädst du ein Bild der Strecke hoch, zum Beispiel ein Bildschirmfoto aus der Garmin-App. Es wird immer gleich groß zugeschnitten. Die Kalorien zählen zu „Verbrannt“.</p></details>
+        <details class="qa"><summary>Kann ich mehrere Gym-Trainings anlegen?</summary><p>Ja, in den Einstellungen gibt es Gym A, Gym B und Gym C. Jedes stellst du wie gewohnt zusammen, und oben im Feld „Name“ kannst du es umbenennen, zum Beispiel in „Oberkörper“. Beim Training starten steht das Training oben und ist markiert, das als Nächstes dran ist: Nach Gym A kommt Gym B, dann Gym C. Leere Trainings werden übersprungen. In der Liste „Übungen und Geräte“ fügst du eine Übung mit den Knöpfen Gym A, Gym B oder Gym C hinzu.</p></details>
+        <details class="qa"><summary>Wie trage ich eine Radtour ein?</summary><p>Tippe „Training starten“ und dann „Radtour“, oder im Kalender beim Tag auf „+ Radtour eintragen“. Gib die Fahrzeit (zum Beispiel 2:30), Kilometer, Höhenmeter, den durchschnittlichen Puls und die Kalorien ein. Das Durchschnittstempo rechnet die App selbst. Im Kalender unter dem Körperschema siehst du alle Touren für Tag, 7 oder 30 Tage. Mit „Foto wählen“ lädst du ein Bild der Strecke hoch, zum Beispiel ein Bildschirmfoto aus der Garmin-App. Es wird immer gleich groß zugeschnitten. Die Kalorien zählen zu „Verbrannt“.</p></details>
         <details class="qa"><summary>Wie lösche ich ein Training?</summary><p>Im Kalender den Tag antippen und in der Karte „Training“ auf „Training löschen“. Nach der Sicherheitsfrage sind Sätze, Cardio und Zeiten des Tages weg. Essen, Trinken, Schritte und Tageswerte bleiben. Beendest du ein Training ohne einen einzigen Satz, fragt die App, ob es verworfen werden soll.</p></details>
         <details class="qa"><summary>Woher weiß ich, was neu ist?</summary><p>Nach jedem Update zeigt die App beim ersten Öffnen ein Fenster „Neu in dieser Version“. Tippe auf „✓ Verstanden“, dann kommt es bis zum nächsten Update nicht wieder. Die aktuelle Versionsnummer steht ganz unten in den Einstellungen.</p></details>
         <details class="qa"><summary>Was passiert, wenn die App nicht startet?</summary><p>Läuft beim Start etwas schief, zeigt die App statt einer weißen Seite eine Meldung. Dort kannst du deine Daten sofort als Datei sichern oder als Text kopieren. Schick die Fehlermeldung dann einfach an Claude. Bleibt die Seite trotzdem komplett weiß, starte das iPhone neu. Lösch nie das App-Symbol, sonst sind die Daten weg.</p></details>
         <details class="qa"><summary>Was bedeutet „Letzte Sicherung vor … Tagen“?</summary><p>Hast du länger als 7 Tage keine Sicherung gemacht, erscheint auf der Startseite dieser Hinweis. Ein Tipp darauf speichert die Sicherung als Datei, zum Beispiel in iCloud Drive. Danach verschwindet der Hinweis für eine Woche.</p></details>
-        <details class="qa"><summary>Wie lege ich mein Gym- oder Zuhause-Training fest?</summary><p>In den Einstellungen findest du die Zeilen Gym A, Gym B, Gym C und „Zuhause-Training“. Wähle oben die Muskelgruppen und tippe die Fotos der Übungen an, die du immer machen willst. Dort stellst du auch Sätze, Wiederholungen und Gewicht ein. Die Auswahl bleibt, bis du sie änderst. Dieselben Übungen kannst du auch unter „Alle Übungen und Geräte“ hinzufügen.</p></details>
+        <details class="qa"><summary>Wie lege ich mein Gym- oder Zuhause-Training fest?</summary><p>In den Einstellungen findest du unter „Meine Trainingspläne“ die Zeilen Gym A, Gym B, Gym C und „Zuhause-Training“. Wähle oben die Muskelgruppen und tippe die Fotos der Übungen an, die du immer machen willst. Dort stellst du auch Sätze, Wiederholungen und Gewicht ein. Die Auswahl bleibt, bis du sie änderst. Dieselben Übungen kannst du auch unter „Übungen und Geräte“ hinzufügen.</p></details>
         <details class="qa"><summary>Kann ich heute noch eine Übung dazunehmen?</summary><p>Ja. Im laufenden Training tippst du „+ Weitere Übung hinzufügen“. Die Übung gilt nur für diesen Tag, dein gespeichertes Standardtraining ändert sich nicht.</p></details>
-        <details class="qa"><summary>Wie finde ich eine Übung und wie füge ich sie hinzu?</summary><p>Öffne in den Einstellungen „Alle Übungen und Geräte“. Wähle oben die Muskelgruppe, dann siehst du nur die passenden Übungen. Tippe eine Übung an, dann erscheinen Foto, Beschreibung und die Knöpfe für Gym A, Gym B, Gym C, Zuhause und „Zu Tag“. Den Tag wählst du oben in der Liste.</p></details>
-        <details class="qa"><summary>Wie stelle ich ein Training für einen bestimmten Tag zusammen?</summary><p>Wähle in „Alle Übungen und Geräte“ oben den Tag und tippe bei den Übungen auf „Zu Tag“. An diesem Tag steht beim Start „Training für heute“ ganz oben. Alle Tage mit Übungen siehst du auch unter „Training planen“.</p></details>
+        <details class="qa"><summary>Wie finde ich eine Übung und wie füge ich sie hinzu?</summary><p>Öffne in den Einstellungen „Übungen und Geräte“. Wähle oben die Muskelgruppe, dann siehst du nur die passenden Übungen. Tippe eine Übung an, dann erscheinen Foto, Beschreibung und die Knöpfe für Gym A, Gym B, Gym C, Zuhause und „Zu Tag“. Den Tag wählst du oben in der Liste.</p></details>
+        <details class="qa"><summary>Wie stelle ich ein Training für einen bestimmten Tag zusammen?</summary><p>Wähle in „Übungen und Geräte“ oben den Tag und tippe bei den Übungen auf „Zu Tag“. An diesem Tag steht beim Start „Training für heute“ ganz oben. Alle Tage mit Übungen siehst du auch unter „Training planen“.</p></details>
         <details class="qa"><summary>Wie plane ich ein Training mit Erinnerung?</summary><p>Auf der Startseite tippst du „Training planen“, oder du tippst im Kalender auf einen Tag in der Zukunft. Wähle Uhrzeit und Art. Mit „In Kalender“ legst du einen Termin mit Erinnerung 30 Minuten vorher in den iPhone-Kalender.</p></details>
         <details class="qa"><summary>Wie beende ich das Training?</summary><p>Tippe „Training beenden“. Start, Ende und Dauer speichert die App für den Tag. Danach steht es auf der Startseite sofort unter „Letztes Training“, und ein für diesen Tag geplantes Training ist automatisch abgehakt.</p></details>
         <details class="qa"><summary>Ich habe vergessen, das Training zu beenden. Was nun?</summary><p>Auf der Startseite tippst du bei „Letztes Training“ auf „Ansehen und Zeiten ändern“, oder du wählst den Tag im Kalender. Unter „Zeiten von Hand eintragen“ stellst du Beginn und Ende richtig. Läuft ein Training länger als eingestellt (Standard 2 Stunden), fragt die App von selbst nach. Die Grenze änderst du in den Einstellungen.</p></details>
@@ -1111,13 +1130,13 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Was sind die Tageswerte?</summary><p>Auf der Startseite tippst du „Tageswerte heute“. Dort trägst du Schritte, Body Battery (0 bis 100, von deiner Garmin), getrunkene Milliliter und die Kalorien des Krafttrainings ein. Das Körpergewicht kommt aus dem Profil. Alles wird pro Tag gespeichert. Die Schritte siehst du auch ohne Uhr in der Health-App auf dem iPhone. In der Auswertung steht der Durchschnitt.</p></details>
         <details class="qa"><summary>Wie trage ich Cardio ein (Fahrrad, Laufband, Crosstrainer, Rudern)?</summary><p>Cardio-Geräte sind normale Übungen in der Gruppe „Cardio“. Wähle sie beim Training starten oder füge sie zu Gym, Zuhause oder einem Tag hinzu. Tippe das Gerät an und trage Dauer, Strecke und, wenn du magst, Watt und Kalorien ein. Die Kalorien zählen zu den Tageskalorien. Weitere Cardio-Geräte legst du unter „Neue Übung oder neues Gerät“ mit der Art „Cardio“ an.</p></details>
         <details class="qa"><summary>Was zeigt die Auswertung?</summary><p>Die Ansicht für 7 Tage, 30 Tage und den einzelnen Tag. Die Figur ist nach Muskelgruppen eingefärbt: Je mehr Sätze, desto kräftiger die Farbe. Die Figur siehst du auch beim letzten Training und im Kalender am Tag.</p></details>
-        <details class="qa"><summary>Wie lege ich eine neue Übung oder ein neues Gerät an?</summary><p>In den Einstellungen öffnest du „Neue Übung oder neues Gerät“. Gib Name, Muskelgruppen und Art ein (mit Gewicht, Körpergewicht oder auf Zeit) und mach optional ein Foto. Danach steht die Übung überall zur Auswahl.</p></details>
+        <details class="qa"><summary>Wie lege ich eine neue Übung oder ein neues Gerät an?</summary><p>In den Einstellungen öffnest du „Übungen und Geräte“ und dort „+ Neue Übung oder Gerät anlegen“. Gib Name, Muskelgruppen und Art ein (mit Gewicht, Körpergewicht oder auf Zeit) und mach optional ein Foto. Danach steht die Übung überall zur Auswahl.</p></details>
         <details class="qa"><summary>Wie sichere ich meine Daten oder ziehe auf ein neues Handy um?</summary><p>Öffne „Daten sichern und übertragen“. Tippe „Sicherung als Datei speichern“ und lege die Datei in „Dateien“ oder iCloud Drive ab. Auf dem neuen Gerät öffnest du dieselbe App, tippst „Sicherung aus Datei laden“, wählst die Datei und bestätigst mit „Aus Text wiederherstellen“. Alle bisherigen Daten auf dem Gerät werden dabei ersetzt.</p></details>
         <details class="qa"><summary>Wie bekomme ich die App aufs Home-Bildschirm?</summary><p>Auf dem iPhone öffnest du die Seite in Safari, tippst auf Teilen und dann „Zum Home-Bildschirm“. Auf Android öffnest du sie in Chrome, tippst auf die drei Punkte und wählst „Zum Startbildschirm hinzufügen“ oder „App installieren“. Danach startet sie wie eine normale App. Sie ist für das Hochformat gedacht, im Querformat erscheint ein Hinweis.</p></details>
         <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Stark &amp; Satt · Version 5.4</p>
+    <p class="verline">Stark &amp; Satt · Version 5.5</p>
   </section>
 </div>
 
@@ -2118,18 +2137,31 @@ details.wexact .field { margin-top: 8px; }
   }
   var RD = null;
   function timeMin(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }
-  function rideDur(r) { var a = timeMin(r.from), b = timeMin(r.to); if (a == null || b == null) return null; var d = b - a; if (d <= 0) d += 1440; return d; }
-  function fmtMin(m) { var hh = Math.floor(m / 60), mm = m % 60; return hh + ':' + String(mm).padStart(2, '0'); }
+  // Fahrzeit in Minuten (mit Sekunden als Bruchteil). Ältere Touren mit Start und Ende werden umgerechnet.
+  function rideDur(r) {
+    if (r.sec > 0) return r.sec / 60;
+    var a = timeMin(r.from), b = timeMin(r.to); if (a == null || b == null) return null; var d = b - a; if (d <= 0) d += 1440; return d;
+  }
+  function parseDur(v) {
+    v = String(v || '').trim().replace(/\s*(h|std\.?)\s*/i, ':').replace(/[.,]/g, ':').replace(/:$/, '');
+    if (!v) return null;
+    var p = v.split(':').map(function (x) { return x === '' ? 0 : Number(x); });
+    if (p.some(function (x) { return !isFinite(x) || x < 0; })) return NaN;
+    var sec = p.length === 1 ? p[0] * 60 : p.length === 2 ? p[0] * 3600 + p[1] * 60 : p[0] * 3600 + p[1] * 60 + p[2];
+    if (p.length >= 2 && (p[1] >= 60 || (p[2] || 0) >= 60)) return NaN;
+    return sec > 0 && sec <= 24 * 3600 ? Math.round(sec) : NaN;
+  }
+  function fmtMin(m) { var t = Math.round(m * 60), hh = Math.floor(t / 3600), mm = Math.floor(t % 3600 / 60), ss = t % 60; return hh + ':' + String(mm).padStart(2, '0') + (ss ? ':' + String(ss).padStart(2, '0') : ''); }
   function openRide(k, id) {
     var ex = id ? ridesOn(k).filter(function (r) { return r.id === id; })[0] : null;
-    RD = ex ? Object.assign({ k: k, isNew: false }, ex) : { k: k, id: uid(), isNew: true, from: '', to: '', km: null, hm: null, hr: null, kcal: null, photo: '' };
+    RD = ex ? Object.assign({ k: k, isNew: false }, ex) : { k: k, id: uid(), isNew: true, sec: null, km: null, hm: null, hr: null, kcal: null, photo: '' };
     go('ride');
   }
   function renderRide() {
     if (!RD) { go('home'); return; }
     $('ride-title').textContent = RD.isNew ? 'Radtour eintragen' : 'Radtour bearbeiten';
     $('ride-day').textContent = RD.k === T() ? 'Heute' : dayLong(RD.k);
-    $('ride-from').value = RD.from || ''; $('ride-to').value = RD.to || '';
+    var d0 = rideDur(RD); $('ride-dur').value = d0 ? fmtMin(d0) : ''; $('ride-dur').setAttribute('aria-invalid', 'false');
     [['ride-km', 'km'], ['ride-hm', 'hm'], ['ride-hr', 'hr'], ['ride-kcal', 'kcal']].forEach(function (p) { $(p[0]).value = RD[p[1]] != null ? fmt(RD[p[1]]) : ''; $(p[0]).setAttribute('aria-invalid', 'false'); });
     $('ride-del').hidden = RD.isNew;
     $('ride-msg').textContent = '';
@@ -2142,7 +2174,7 @@ details.wexact .field { margin-top: 8px; }
     $('ride-photo-del').hidden = !RD.photo;
   }
   function rideCalc() {
-    var r = { from: $('ride-from').value, to: $('ride-to').value }, d = rideDur(r), km = parseNum($('ride-km').value);
+    var sec = parseDur($('ride-dur').value), d = sec > 0 ? sec / 60 : null, km = parseNum($('ride-km').value);
     var t = [];
     if (d) t.push('Fahrzeit ' + fmtMin(d) + ' Std.');
     if (d && km > 0) t.push('Ø ' + fmt(Math.round(km / (d / 60) * 10) / 10) + ' km/h');
@@ -2163,14 +2195,16 @@ details.wexact .field { margin-top: 8px; }
     img.src = url;
   }
   function saveRide() {
-    var msg = $('ride-msg'), r = { id: RD.id, from: $('ride-from').value || '', to: $('ride-to').value || '', photo: RD.photo || '' }, ok = true;
+    var msg = $('ride-msg'), sec = parseDur($('ride-dur').value), r = { id: RD.id, sec: sec > 0 ? sec : null, photo: RD.photo || '' }, ok = true;
+    $('ride-dur').setAttribute('aria-invalid', isNaN(sec) ? 'true' : 'false');
+    if (isNaN(sec)) ok = false;
     [['ride-km', 'km', 0, 1000, false], ['ride-hm', 'hm', 0, 20000, true], ['ride-hr', 'hr', 30, 230, true], ['ride-kcal', 'kcal', 0, 20000, true]].forEach(function (p) {
       var raw = $(p[0]).value.trim(), v = raw ? parseNum(raw) : null, bad = raw && !(isFinite(v) && v >= p[2] && v <= p[3]);
       $(p[0]).setAttribute('aria-invalid', bad ? 'true' : 'false');
       if (bad) ok = false; else r[p[1]] = v == null ? null : p[4] ? Math.round(v) : Math.round(v * 10) / 10;
     });
     if (!ok) { msg.textContent = 'Bitte die rot markierten Werte prüfen.'; return; }
-    if (!r.km && !rideDur(r)) { msg.textContent = 'Trag mindestens Kilometer oder Start und Ende ein.'; return; }
+    if (!r.km && !rideDur(r)) { msg.textContent = 'Trag mindestens Kilometer oder die Fahrzeit ein.'; return; }
     var list = ridesOn(RD.k).filter(function (x) { return x.id !== r.id; });
     list.push(r);
     patchDay(RD.k, { rides: list });
@@ -2195,7 +2229,6 @@ details.wexact .field { margin-top: 8px; }
           cell('Ø Tempo', d && r.km ? fmt(Math.round(r.km / (d / 60) * 10) / 10) : '–', d && r.km ? 'km/h' : ''),
           cell('Ø Puls', r.hr != null ? fmt(r.hr) : '–', r.hr != null ? 'bpm' : ''),
           cell('Kalorien', r.kcal != null ? fmt(r.kcal) : '–', r.kcal != null ? 'kcal' : '')),
-        r.from && r.to ? h('p', { class: 'small muted num', text: r.from + ' bis ' + r.to + ' Uhr' }) : null,
         h('button', { type: 'button', class: 'btn sm', style: 'align-self:flex-start', text: 'Bearbeiten', onclick: function () { openRide(k, r.id); } })));
     });
     box.replaceChildren.apply(box, kids);
@@ -3076,6 +3109,32 @@ details.wexact .field { margin-top: 8px; }
     document.querySelectorAll('[data-crange]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-crange') === String(r) ? 'true' : 'false'); });
     var ents = state.entries.filter(function (e) { var k = dayKey(e.ts); return k >= from && k <= to && !isCardio(e); });
     renderBody($('cal-body-card'), ents, r === 'day' ? 'Körperschema, ' + dayLong(state.day) : 'Körperschema, ' + r + ' Tage', 'In diesem Zeitraum noch kein Satz.');
+    renderRideStats(from, to, r === 'day' ? 'Radfahren, ' + dayLong(state.day) : 'Radfahren, ' + r + ' Tage');
+  }
+  function renderRideStats(from, to, title) {
+    var box = $('cal-ride-card'), all = [];
+    Object.keys(state.days).forEach(function (k) { if (k >= from && k <= to) ridesOn(k).forEach(function (r) { all.push({ k: k, r: r }); }); });
+    var kids = [h('h2', { text: title })];
+    if (!all.length) { kids.push(h('p', { class: 'empty', text: 'Keine Radtour in diesem Zeitraum.' })); box.replaceChildren.apply(box, kids); return; }
+    var km = 0, hm = 0, min = 0, kc = 0, hrSum = 0, hrMin = 0, longest = null, kmT = 0, minT = 0;
+    all.forEach(function (x) {
+      var r = x.r, d = rideDur(r) || 0;
+      km += r.km || 0; hm += r.hm || 0; min += d; kc += r.kcal || 0;
+      if (r.hr && d) { hrSum += r.hr * d; hrMin += d; }
+      if (r.km && d) { kmT += r.km; minT += d; }
+      if (r.km && (!longest || r.km > longest.r.km)) longest = x;
+    });
+    var cell = function (l, v, u) { return h('div', null, h('dt', { text: l }), h('dd', null, v, u ? h('small', { text: ' ' + u }) : null)); };
+    kids.push(h('dl', { class: 'ridevals', style: 'margin-top:4px' },
+      cell('Touren', String(all.length)),
+      cell('Strecke', fmt(Math.round(km * 10) / 10), 'km'),
+      cell('Höhenmeter', fmt(Math.round(hm)), 'm'),
+      cell('Fahrzeit', min ? fmtMin(min) : '–', min ? 'Std.' : ''),
+      cell('Ø Tempo', minT ? fmt(Math.round(kmT / (minT / 60) * 10) / 10) : '–', minT ? 'km/h' : ''),
+      cell('Ø Puls', hrMin ? fmt(Math.round(hrSum / hrMin)) : '–', hrMin ? 'bpm' : ''),
+      cell('Kalorien', kc ? fmt(Math.round(kc)) : '–', kc ? 'kcal' : '')));
+    if (longest && all.length > 1) kids.push(h('p', { class: 'small muted num', style: 'margin-top:8px', text: 'Längste Tour: ' + fmt(longest.r.km) + ' km am ' + dayLabel(longest.k) + (longest.r.hm ? ', ' + fmt(longest.r.hm) + ' Höhenmeter' : '') }));
+    box.replaceChildren.apply(box, kids);
   }
   function bindCal() {
     document.querySelectorAll('[data-crange]').forEach(function (b) {
@@ -3272,7 +3331,11 @@ details.wexact .field { margin-top: 8px; }
     fillSettings();
     GYMS.forEach(function (k) { renderPlanEditor(k); });
     renderPlanEditor('home');
-    if (state.openPlan) { var op = $('set-' + state.openPlan); if (op) op.open = true; state.openPlan = null; }
+    if (state.openPlan) { var op = $('set-' + state.openPlan); if (op) { op.open = true; $('set-plans').open = true; } state.openPlan = null; }
+    var np = GYMS.concat(['home']).filter(function (k) { return planList(k).length; }).length;
+    $('rv-plans').textContent = np ? np + (np === 1 ? ' Plan' : ' Pläne') + ' eingerichtet' : '';
+    var nm = machines().length; $('rv-ex').textContent = nm + ' Übungen';
+    $('pause-val').textContent = 'Pause ' + fmtMS(state.settings.restSec * 1000);
     renderMachineList();
   }
   function fillSettings() {
@@ -3292,7 +3355,7 @@ details.wexact .field { margin-top: 8px; }
       inp.setAttribute('aria-invalid', ok || !inp.value.trim() ? 'false' : 'true');
       if (!ok) return;
       state.settings.restSec = v;
-      $('rest-val').textContent = fmtMS(v * 1000);
+      $('rest-val').textContent = fmtMS(v * 1000); $('pause-val').textContent = 'Pause ' + fmtMS(v * 1000);
       saveLocal();
     });
     function stepRest(d) {
@@ -3300,7 +3363,7 @@ details.wexact .field { margin-top: 8px; }
       $('s-rest').value = String(v);
       $('s-rest').setAttribute('aria-invalid', 'false');
       state.settings.restSec = v;
-      $('rest-val').textContent = fmtMS(v * 1000);
+      $('rest-val').textContent = fmtMS(v * 1000); $('pause-val').textContent = 'Pause ' + fmtMS(v * 1000);
       saveLocal();
     }
     $('rest-minus').addEventListener('click', function () { stepRest(-15); });
@@ -3935,16 +3998,21 @@ details.wexact .field { margin-top: 8px; }
   var FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2-1.2 5-2.6 6.6C8 10.7 7 12.2 7 14.6a5 5 0 0 0 10 0c0-2.1-1-3.8-2.2-5 .1 1.6-.5 2.7-1.5 3.2.4-3.6-.6-7.6-1.3-10.3Z"/></svg>';
   function flameEl(cls) { var s = h('span', { class: cls || 'flame', 'aria-hidden': 'true' }); s.innerHTML = FLAME; return s; }
   /* ---------- Was ist neu? Wird nach einem Update einmal angezeigt ---------- */
-  var APP_VERSION = '5.4';
+  var APP_VERSION = '5.5';
   var CHANGES = [
-    ['Radtour', 'Beim Training starten gibt es jetzt „Radtour“. Trag Kilometer, Höhenmeter, Puls, Kalorien und Start und Ende ein und lade ein Foto der Strecke hoch, zum Beispiel aus der Garmin-App. Im Kalender erscheint ein kleines Fahrrad.'],
-    ['Fotos in den Trainings', 'In den Einstellungen siehst du bei Gym A, B, C und Zuhause jetzt ein kleines Bild jedes Geräts. Antippen macht es groß, auch im laufenden Training.'],
-    ['Training löschen', 'Im Kalender kannst du ein Training löschen, mit Sicherheitsfrage. Essen und Tageswerte bleiben.'],
-    ['Aus Versehen gestartet?', 'Beendest du ein Training ohne einen Satz, fragt die App, ob es verworfen werden soll.']
+    ['Aufgeräumte Einstellungen', 'Satzpause und Hinweis bei langem Training stehen jetzt unter „Pause und Hinweise“. Gym A, B, C und Zuhause findest du unter „Meine Trainingspläne“. Die Liste aller Übungen und „Neue Übung anlegen“ stehen zusammen unter „Übungen und Geräte“.'],
+    ['Radtour', 'Statt Start und Ende trägst du nur noch die Fahrzeit ein, so wie sie in der Garmin-App steht, zum Beispiel 2:30 oder 2:30:15.'],
+    ['Radfahren im Kalender', 'Unter dem Körperschema siehst du jetzt deine Radtouren für den Tag, 7 oder 30 Tage: Kilometer, Höhenmeter, Fahrzeit, Tempo, Puls, Kalorien und die längste Tour.'],
+    ['Was war neu?', 'Unter Einstellungen bei „Fragen und Antworten“ steht ganz oben, was im letzten Update neu war.']
   ];
   function seenVersion() { try { return localStorage.getItem('starkundsatt-seenversion'); } catch (e) { return APP_VERSION; } }
   function markSeen() { try { localStorage.setItem('starkundsatt-seenversion', APP_VERSION); } catch (e) { /* egal */ } }
+  function fillQaNew() {
+    $('qa-new-t').textContent = 'Neu in Version ' + APP_VERSION;
+    $('qa-new-list').replaceChildren.apply($('qa-new-list'), CHANGES.map(function (c) { return h('li', null, h('b', { text: c[0] + ': ' }), c[1]); }));
+  }
   function checkWhatsNew() {
+    fillQaNew();
     if (seenVersion() === APP_VERSION) return;
     var hasData = state.entries.length + state.foodLog.length > 0 || !!state.profile;
     if (!hasData) { markSeen(); return; }
@@ -4969,7 +5037,7 @@ details.wexact .field { margin-top: 8px; }
     $('wn-ok').addEventListener('click', function () { markSeen(); $('whatsnew').hidden = true; });
     $('back-ride').addEventListener('click', function () { var k = RD && RD.k; RD = null; if (k) { state.day = k; go('day', { back: 'home' }); } else go('home'); });
     $('ride-save').addEventListener('click', saveRide);
-    ['ride-from', 'ride-to', 'ride-km'].forEach(function (id) { $(id).addEventListener('input', rideCalc); });
+    ['ride-dur', 'ride-km'].forEach(function (id) { $(id).addEventListener('input', rideCalc); });
     $('ride-file').addEventListener('change', function () {
       var f = $('ride-file').files && $('ride-file').files[0]; $('ride-file').value = '';
       if (!f) return;
