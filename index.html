@@ -771,8 +771,8 @@ details.wexact .field { margin-top: 8px; }
     </section>
     <div class="seg" role="group" aria-label="Zeitraum Körperschema">
       <button type="button" data-crange="day" aria-pressed="false">Tag</button>
-      <button type="button" data-crange="7" aria-pressed="true">7 Tage</button>
-      <button type="button" data-crange="30" aria-pressed="false">30 Tage</button>
+      <button type="button" data-crange="week" aria-pressed="true">Woche</button>
+      <button type="button" data-crange="month" aria-pressed="false">Monat</button>
     </div>
     <section class="card" aria-label="Körperschema" id="cal-body-card"></section>
     <section class="card" aria-label="Radfahren" id="cal-ride-card"></section>
@@ -885,13 +885,15 @@ details.wexact .field { margin-top: 8px; }
       </div>
     </details>
     <details class="card rowd" id="fa-quick">
-      <summary><span class="rt">Nur Kalorien eintragen</span></summary>
+      <summary><span class="rt">Werte selbst eintragen</span></summary>
       <div class="rbody">
-        <p class="small muted">Für Essen ohne genaue Angaben, zum Beispiel im Restaurant. Die Zahlen gelten für die ganze Portion.</p>
+        <p class="small muted">Für Essen im Restaurant oder Werte, die du dir zum Beispiel von einer KI hast ausrechnen lassen. Die Zahlen gelten für die ganze Portion.</p>
         <div class="field"><label for="q-name">Bezeichnung (optional)</label><input id="q-name" type="text" autocomplete="off" placeholder="z. B. Pizza im Restaurant"></div>
         <div class="grid2">
           <div class="field"><label for="q-kcal">Kalorien (kcal)</label><input id="q-kcal" type="text" inputmode="decimal" autocomplete="off"></div>
           <div class="field"><label for="q-p">Eiweiß (g, optional)</label><input id="q-p" type="text" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="q-c">Kohlenhydrate (g, optional)</label><input id="q-c" type="text" inputmode="decimal" autocomplete="off"></div>
+          <div class="field"><label for="q-f">Fett (g, optional)</label><input id="q-f" type="text" inputmode="decimal" autocomplete="off"></div>
         </div>
         <button type="button" class="btn pri block" id="q-save">Eintragen</button>
         <p class="small" id="q-msg" role="status"></p>
@@ -1106,7 +1108,7 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Was zeigt der Wochenrückblick?</summary><p>Ganz unten im Bereich „Essen“. Für jede Woche siehst du die Kalorien pro Tag mit deinem Tagesziel als gestrichelte Linie, die Durchschnittswerte, wie oft du im Ziel warst, deinen besten Tag und den Vergleich zur Vorwoche. Mit den Pfeilen blätterst du zu früheren Wochen.</p></details>
         <details class="qa"><summary>Wie trage ich Essen ein?</summary><p>Im Bereich „Essen“ siehst du vier Kacheln: Frühstück, Mittag, Abend und Snacks. Mit dem „+“ auf einer Kachel fügst du etwas hinzu. Tippst du die Kachel selbst an, klappt die Liste auf und du siehst, was du schon gegessen hast. Suche ein Lebensmittel, tippe es an, stelle die Menge in Gramm mit dem Drehrad (oder per Tastatur) ein und bestätige. Die App rechnet Kalorien, Eiweiß, Kohlenhydrate und Fett aus. Mit dem Stern merkst du dir Favoriten, zuletzt Gegessenes steht gleich oben.</p></details>
         <details class="qa"><summary>Was ist die Online-Suche, und wer sieht meine Daten?</summary><p>Die Online-Suche fragt die freie Datenbank Open Food Facts nach Produkten, auch mit Barcode-Nummer. Dabei geht nur dein Suchbegriff ins Internet. Was du isst, wie viel du wiegst und dein Profil bleiben auf deinem Gerät. Die Werte in der Datenbank stammen von Nutzern, vergleiche sie im Zweifel mit der Packung. Ohne Internet gehen die Basisliste und deine eigenen Lebensmittel weiterhin.</p></details>
-        <details class="qa"><summary>Ein Lebensmittel fehlt oder ich kenne die Menge nicht. Was tun?</summary><p>Unter der Liste kannst du „Eigenes Lebensmittel anlegen“ (Werte je 100 g von der Packung) oder „Nur Kalorien eintragen“ nutzen, zum Beispiel für Essen im Restaurant.</p></details>
+        <details class="qa"><summary>Ein Lebensmittel fehlt oder ich kenne die Menge nicht. Was tun?</summary><p>Unter der Liste kannst du „Eigenes Lebensmittel anlegen“ (Werte je 100 g von der Packung) oder „Werte selbst eintragen“ nutzen, zum Beispiel für Essen im Restaurant.</p></details>
         <details class="qa"><summary>Was bedeuten „Training dazurechnen“ und „geschätzt“?</summary><p>Wenn du trainierst, darfst du mehr essen. In den Einstellungen unter „Ernährung und Ziele“ kannst du festlegen, ob der Trainingsverbrauch zum Tagesziel zählt. Trägst du an dem Tag keine Kalorien ein, schätzt die App sie grob aus der Trainingsdauer. Das ist nur ein Näherungswert.</p></details>
         <details class="qa"><summary>Wo liegen meine Daten?</summary><p>Nur auf diesem Gerät, im Speicher des Browsers. Es gibt kein Konto und keinen Server. Wenn du die Browserdaten der Seite löschst oder das Gerät wechselst, sind die Daten weg. Mach deshalb ab und zu eine Sicherung (siehe unten).</p></details>
         <details class="qa"><summary>Wie starte ich ein Training?</summary><p>Auf „Start“ unten links tippst du „Training starten“ und wählst Gym-Training, Zuhause-Training oder Individuell. Die Zeit läuft ab dann mit. Oben steht das Gym-Training, das als Nächstes dran ist. Hast du ein Training für heute zusammengestellt, erscheint es als eigene Auswahl ganz oben.</p></details>
@@ -1114,7 +1116,7 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Was ist die Satzpause?</summary><p>Nach jedem Satz läuft ein Countdown, damit du dich ausruhst. Am Ende gibt es einen Ton. Länge, Ton und „Bildschirm an“ stellst du ganz oben in diesen Einstellungen unter „Pause und Hinweise“ ein.</p></details>
         <details class="qa"><summary>Wie funktionieren Übungen auf Zeit, zum Beispiel der Unterarmstütz?</summary><p>Bei solchen Übungen stehen im Satz Sekunden statt Wiederholungen. Tippe „Start“, halte die Position und tippe „Stopp“. Die Zeit landet im Feld des Satzes, du kannst sie auch von Hand ändern. Danach tippst du den Haken.</p></details>
         <details class="qa"><summary>Kann ich mehrere Gym-Trainings anlegen?</summary><p>Ja, in den Einstellungen gibt es Gym A, Gym B und Gym C. Jedes stellst du wie gewohnt zusammen, und oben im Feld „Name“ kannst du es umbenennen, zum Beispiel in „Oberkörper“. Beim Training starten steht das Training oben und ist markiert, das als Nächstes dran ist: Nach Gym A kommt Gym B, dann Gym C. Leere Trainings werden übersprungen. In der Liste „Übungen und Geräte“ fügst du eine Übung mit den Knöpfen Gym A, Gym B oder Gym C hinzu.</p></details>
-        <details class="qa"><summary>Wie trage ich eine Radtour ein?</summary><p>Tippe „Training starten“ und dann „Radtour“, oder im Kalender beim Tag auf „+ Radtour eintragen“. Gib die Fahrzeit (zum Beispiel 2:30), Kilometer, Höhenmeter, den durchschnittlichen Puls und die Kalorien ein. Das Durchschnittstempo rechnet die App selbst. Im Kalender unter dem Körperschema siehst du alle Touren für Tag, 7 oder 30 Tage. Mit „Foto wählen“ lädst du ein Bild der Strecke hoch, zum Beispiel ein Bildschirmfoto aus der Garmin-App. Es wird immer gleich groß zugeschnitten. Die Kalorien zählen zu „Verbrannt“.</p></details>
+        <details class="qa"><summary>Wie trage ich eine Radtour ein?</summary><p>Tippe „Training starten“ und dann „Radtour“, oder im Kalender beim Tag auf „+ Radtour eintragen“. Gib die Fahrzeit (zum Beispiel 2:30), Kilometer, Höhenmeter, den durchschnittlichen Puls und die Kalorien ein. Das Durchschnittstempo rechnet die App selbst. Im Kalender unter dem Körperschema siehst du alle Touren für Tag, Woche oder Monat. Mit „Foto wählen“ lädst du ein Bild der Strecke hoch, zum Beispiel ein Bildschirmfoto aus der Garmin-App. Es wird immer gleich groß zugeschnitten. Die Kalorien zählen zu „Verbrannt“.</p></details>
         <details class="qa"><summary>Wie lösche ich ein Training?</summary><p>Im Kalender den Tag antippen und in der Karte „Training“ auf „Training löschen“. Nach der Sicherheitsfrage sind Sätze, Cardio und Zeiten des Tages weg. Essen, Trinken, Schritte und Tageswerte bleiben. Beendest du ein Training ohne einen einzigen Satz, fragt die App, ob es verworfen werden soll.</p></details>
         <details class="qa"><summary>Woher weiß ich, was neu ist?</summary><p>Nach jedem Update zeigt die App beim ersten Öffnen ein Fenster „Neu in dieser Version“. Tippe auf „✓ Verstanden“, dann kommt es bis zum nächsten Update nicht wieder. Die aktuelle Versionsnummer steht ganz unten in den Einstellungen.</p></details>
         <details class="qa"><summary>Was passiert, wenn die App nicht startet?</summary><p>Läuft beim Start etwas schief, zeigt die App statt einer weißen Seite eine Meldung. Dort kannst du deine Daten sofort als Datei sichern oder als Text kopieren. Schick die Fehlermeldung dann einfach an Claude. Bleibt die Seite trotzdem komplett weiß, starte das iPhone neu. Lösch nie das App-Symbol, sonst sind die Daten weg.</p></details>
@@ -1136,7 +1138,7 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Stark &amp; Satt · Version 5.5</p>
+    <p class="verline">Stark &amp; Satt · Version 5.6</p>
   </section>
 </div>
 
@@ -1511,7 +1513,7 @@ details.wexact .field { margin-top: 8px; }
     settings: { restSec: 90, sound: true, awake: true, longMin: 120, trainKcal: true, coach: true, v: SETTINGS_V }, rest: null,
     profile: null, foodLog: [], favs: [], lastG: {}, fa: null, pf: null, pfBack: 'food', tpls: [], codes: {}, streakSeen: null, wk: null, tplForm: null, dishes: [], mealOpen: null, units: {},
     day: dayKey(now0), dayAuto: true, screen: 'home', tab: 'home', back: 'home',
-    range: 7, cbRange: 7, calY: now0.getFullYear(), calM: now0.getMonth(),
+    range: 7, cbRange: 'week', calY: now0.getFullYear(), calM: now0.getMonth(),
     ex: null, draft: {}, nsets: {}, pick: { sel: [], cats: [], mode: 'new' }, planCats: { gym: [], gymb: [], gymc: [], home: [] }, bf: null
   };
   var newPhoto = '';
@@ -1814,9 +1816,20 @@ details.wexact .field { margin-top: 8px; }
     var gym = entriesOn(k).some(function (e) { var m = machineById(e.m); return m && !isCardioM(m) && m.loc === 'gym'; });
     return gym ? 'gymx' : 'home';
   }
+  // Ort des Trainings: Gym A/B/C und Gym-Geräte zählen als Gym, sonst Zuhause. „Individuell“ und Nachgetragenes nach den Geräten.
+  function placeOf(k) {
+    var s = dayRec(k).session;
+    if (s && Array.isArray(s.items) && s.items.length) {
+      if (GYMS.indexOf(s.type) >= 0 || s.type === 'gymx') return 'gym';
+      if (s.type === 'home') return 'home';
+    }
+    var g = 0, hm = 0;
+    entriesOn(k).forEach(function (e) { var m = machineById(e.m); if (!m || isCardioM(m)) return; if (m.loc === 'gym') g++; else hm++; });
+    return g >= hm && g > 0 ? 'gym' : 'home';
+  }
   function prevTrainingDay(k) {
-    var seen = {}, kind = dayKind(k);
-    state.entries.forEach(function (e) { var x = dayKey(e.ts); if (x < k && !isCardio(e) && dayKind(x) === kind) seen[x] = 1; });
+    var seen = {}, kind = placeOf(k);
+    state.entries.forEach(function (e) { var x = dayKey(e.ts); if (x < k && !isCardio(e) && !seen[x] && placeOf(x) === kind) seen[x] = 1; });
     var arr = Object.keys(seen).sort();
     return arr.length ? arr[arr.length - 1] : null;
   }
@@ -1860,7 +1873,7 @@ details.wexact .field { margin-top: 8px; }
   function feedbackLines(k) {
     var lines = [], recs = newRecords(k);
     if (recs.length) lines.push('Neuer Höchstwert: ' + recs.slice(0, 3).map(function (x) { return mLabel(x.m) + ' mit ' + fmt(x.kg) + ' kg'; }).join(', ') + '.');
-    var vol = dayVolume(k), pk = prevTrainingDay(k), kl = TYPE_LABEL[dayKind(k)];
+    var vol = dayVolume(k), pk = prevTrainingDay(k), kl = placeOf(k) === 'gym' ? 'Gym-Training' : 'Zuhause-Training';
     if (vol > 0 && !pk) lines.push('Noch kein früheres ' + kl + ' zum Vergleichen.');
     if (vol > 0 && pk) {
       var pv = dayVolume(pk);
@@ -2477,7 +2490,7 @@ details.wexact .field { margin-top: 8px; }
     CATS.forEach(function (c) { if (pk.cats.indexOf(c[0]) >= 0) want = want.concat(c[2]); });
     var list = machines().filter(function (m) {
       if (pk.mode === 'add' && inSession.indexOf(m.id) >= 0) return false;
-      if (pk.mode === 'bf' && (isCardioM(m) || (state.bf && state.bf.items.some(function (x) { return x.m === m.id; })))) return false;
+      if (pk.mode === 'bf' && state.bf && state.bf.items.some(function (x) { return x.m === m.id; })) return false;
       return !want.length || m.primary.some(function (g) { return want.indexOf(g) >= 0; });
     });
     var box = $('pick-list');
@@ -2916,6 +2929,7 @@ details.wexact .field { margin-top: 8px; }
   function mkBf(mid) {
     var m = machineById(mid), bf = state.bf, last = lastSession(mid, bf.day), p = planFor(mid);
     var src = last ? last.sets[last.sets.length - 1] : p, d = defaults(m, src);
+    if (isCardioM(m)) return { m: mid, sets: [{ reps: '', kg: '', w: '', kc: '' }] };
     var n = last ? Math.min(12, last.sets.length) : (p ? p.sets : 3), sets = [];
     for (var i = 0; i < n; i++) sets.push({ reps: String(d.reps), kg: fmt(d.kg) });
     return { m: mid, sets: sets };
@@ -2930,6 +2944,19 @@ details.wexact .field { margin-top: 8px; }
     if (!bf.items.length) { box.replaceChildren(h('p', { class: 'empty', text: 'Noch keine Übung. Tippe auf „Übung hinzufügen“.' })); return; }
     box.replaceChildren.apply(box, bf.items.map(function (it, ix) {
       var m = machineById(it.m), mode = modeOf(m), cols = mode === 'weight' ? 2 : 1;
+      if (mode === 'cardio') {
+        var s = it.sets[0], fld = function (key, lbl, im, ph) {
+          var inp = h('input', { type: 'text', inputmode: im, autocomplete: 'off', placeholder: ph, 'aria-label': lbl });
+          inp.value = s[key] || '';
+          inp.addEventListener('input', function () { s[key] = inp.value; inp.setAttribute('aria-invalid', 'false'); });
+          return h('div', { class: 'field' }, h('span', { class: 'lbl', text: lbl }), inp);
+        };
+        return h('section', { class: 'card' },
+          h('div', { class: 'exhead' }, photoEl(m, 'photo'), h('div', null, h('h3', { text: mLabel(m) }))),
+          h('div', { class: 'grid2', style: 'margin-top:10px' }, fld('reps', 'Dauer (Minuten)', 'numeric', 'z. B. 20'), fld('kg', 'Strecke (km)', 'decimal', 'z. B. 8,5'), fld('w', 'Watt (optional)', 'numeric', 'z. B. 120'), fld('kc', 'Kalorien (kcal)', 'numeric', 'z. B. 150')),
+          h('div', { style: 'text-align:center;margin-top:6px' },
+            h('button', { type: 'button', class: 'linkbtn', text: 'Übung entfernen', onclick: function () { askDelete('Diese Übung wirklich entfernen?', function () { bf.items.splice(ix, 1); renderBf(); }, 'Entfernen'); } })));
+      }
       var head = h('div', { class: 'srow hd', style: '--cols:' + cols }, h('span', { text: 'Satz' }),
         h('span', { text: mode === 'time' ? 'Sekunden' : 'Wdh.' }), mode === 'weight' ? h('span', { text: m.db ? 'kg je Hantel' : 'kg' }) : null, h('span'));
       var rows = it.sets.map(function (s, si) {
@@ -2973,6 +3000,17 @@ details.wexact .field { margin-top: 8px; }
     var base = s0 ? s0.getTime() : new Date(bf.day + 'T12:00:00').getTime(), step = 0;
     bf.items.forEach(function (it) {
       var m = machineById(it.m), mode = modeOf(m);
+      if (mode === 'cardio') {
+        var c = it.sets[0] || {}, val = function (v, max, dec) { if (!String(v || '').trim()) return 0; var x = parseNum(v); return isFinite(x) && x >= 0 && x <= max ? (dec ? Math.round(x * 100) / 100 : Math.round(x)) : NaN; };
+        var mi = val(c.reps, 1440), km = val(c.kg, 500, true), w = val(c.w, 2000), kc = val(c.kc, 10000);
+        if ([mi, km, w, kc].some(isNaN) || !(mi > 0 || km > 0 || kc > 0)) { bad = true; return; }
+        var ts0 = base + step * 120000; step++;
+        if (ts0 > Date.now()) ts0 = Date.now();
+        var ce = { id: uid(), m: it.m, kg: km, reps: mi, ts: new Date(ts0).toISOString() };
+        if (w > 0) ce.w = w; if (kc > 0) ce.kc = kc;
+        ents.push(ce);
+        return;
+      }
       it.sets.forEach(function (s) {
         var reps = parseNum(s.reps), kg = mode === 'weight' ? parseNum(s.kg) : 0;
         if (!isFinite(reps) || reps <= 0 || reps > 3600 || !isFinite(kg) || kg < 0 || kg > 500 || (mode === 'weight' && kg <= 0)) { bad = true; return; }
@@ -2981,7 +3019,7 @@ details.wexact .field { margin-top: 8px; }
         ents.push({ id: uid(), m: it.m, kg: Math.round(kg * 100) / 100, reps: Math.round(reps), ts: new Date(ts).toISOString() });
       });
     });
-    if (bad) { msg.textContent = 'Bitte bei jedem Satz gültige Wiederholungen und ein Gewicht über 0 eintragen.'; return; }
+    if (bad) { msg.textContent = 'Bitte bei jedem Satz gültige Wiederholungen und ein Gewicht über 0 eintragen. Beim Cardio mindestens Dauer, Strecke oder Kalorien.'; return; }
     if (!ents.length) { msg.textContent = 'Es sind keine Sätze eingetragen.'; return; }
     ents.forEach(function (e) { state.entries.push(e); });
     if (s0) patchDay(bf.day, { start: s0.toISOString(), end: e0.toISOString() });
@@ -3105,11 +3143,22 @@ details.wexact .field { margin-top: 8px; }
     $('cal-sum').textContent = monthDays ? mn + ': ' + monthDays + (monthDays === 1 ? ' Trainingstag' : ' Trainingstage') + ', ' + monthSets + ' Sätze' : 'Im ' + mn + ' ist noch kein Training eingetragen.';
   }
   function renderCalBody() {
-    var r = state.cbRange, to = r === 'day' ? state.day : T(), from = r === 'day' ? state.day : addDays(T(), -(Number(r) - 1));
+    var r = state.cbRange, from, to, label;
+    if (r === 'day') { from = to = state.day; label = dayLong(state.day); }
+    else if (r === 'month') {
+      var mm = state.calM + 1; from = state.calY + '-' + String(mm).padStart(2, '0') + '-01';
+      to = addDays(state.calM === 11 ? (state.calY + 1) + '-01-01' : state.calY + '-' + String(mm + 1).padStart(2, '0') + '-01', -1);
+      label = new Date(from + 'T12:00:00').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
+    } else {
+      var ref = state.day && state.day.slice(0, 7) === state.calY + '-' + String(state.calM + 1).padStart(2, '0') ? state.day : (T().slice(0, 7) === state.calY + '-' + String(state.calM + 1).padStart(2, '0') ? T() : state.calY + '-' + String(state.calM + 1).padStart(2, '0') + '-01');
+      from = weekStart(ref); to = addDays(from, 6);
+      var f1 = new Date(from + 'T12:00:00'), t1 = new Date(to + 'T12:00:00');
+      label = 'Woche ' + f1.getDate() + '.' + (f1.getMonth() !== t1.getMonth() ? (f1.getMonth() + 1) + '.' : '') + '–' + t1.getDate() + '.' + (t1.getMonth() + 1) + '.';
+    }
     document.querySelectorAll('[data-crange]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-crange') === String(r) ? 'true' : 'false'); });
     var ents = state.entries.filter(function (e) { var k = dayKey(e.ts); return k >= from && k <= to && !isCardio(e); });
-    renderBody($('cal-body-card'), ents, r === 'day' ? 'Körperschema, ' + dayLong(state.day) : 'Körperschema, ' + r + ' Tage', 'In diesem Zeitraum noch kein Satz.');
-    renderRideStats(from, to, r === 'day' ? 'Radfahren, ' + dayLong(state.day) : 'Radfahren, ' + r + ' Tage');
+    renderBody($('cal-body-card'), ents, 'Körperschema, ' + label, 'In diesem Zeitraum noch kein Satz.');
+    renderRideStats(from, to, 'Radfahren, ' + label);
   }
   function renderRideStats(from, to, title) {
     var box = $('cal-ride-card'), all = [];
@@ -3138,10 +3187,10 @@ details.wexact .field { margin-top: 8px; }
   }
   function bindCal() {
     document.querySelectorAll('[data-crange]').forEach(function (b) {
-      b.addEventListener('click', function () { var v = b.getAttribute('data-crange'); state.cbRange = v === 'day' ? 'day' : Number(v); renderCalBody(); });
+      b.addEventListener('click', function () { state.cbRange = b.getAttribute('data-crange'); renderCalBody(); });
     });
-    $('cal-prev').addEventListener('click', function () { state.calM -= 1; if (state.calM < 0) { state.calM = 11; state.calY -= 1; } renderCal(); });
-    $('cal-next').addEventListener('click', function () { state.calM += 1; if (state.calM > 11) { state.calM = 0; state.calY += 1; } renderCal(); });
+    $('cal-prev').addEventListener('click', function () { state.calM -= 1; if (state.calM < 0) { state.calM = 11; state.calY -= 1; } renderCal(); renderCalBody(); });
+    $('cal-next').addEventListener('click', function () { state.calM += 1; if (state.calM > 11) { state.calM = 0; state.calY += 1; } renderCal(); renderCalBody(); });
   }
 
   /* ---------- Auswertung ---------- */
@@ -3998,12 +4047,12 @@ details.wexact .field { margin-top: 8px; }
   var FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2-1.2 5-2.6 6.6C8 10.7 7 12.2 7 14.6a5 5 0 0 0 10 0c0-2.1-1-3.8-2.2-5 .1 1.6-.5 2.7-1.5 3.2.4-3.6-.6-7.6-1.3-10.3Z"/></svg>';
   function flameEl(cls) { var s = h('span', { class: cls || 'flame', 'aria-hidden': 'true' }); s.innerHTML = FLAME; return s; }
   /* ---------- Was ist neu? Wird nach einem Update einmal angezeigt ---------- */
-  var APP_VERSION = '5.5';
+  var APP_VERSION = '5.6';
   var CHANGES = [
-    ['Aufgeräumte Einstellungen', 'Satzpause und Hinweis bei langem Training stehen jetzt unter „Pause und Hinweise“. Gym A, B, C und Zuhause findest du unter „Meine Trainingspläne“. Die Liste aller Übungen und „Neue Übung anlegen“ stehen zusammen unter „Übungen und Geräte“.'],
-    ['Radtour', 'Statt Start und Ende trägst du nur noch die Fahrzeit ein, so wie sie in der Garmin-App steht, zum Beispiel 2:30 oder 2:30:15.'],
-    ['Radfahren im Kalender', 'Unter dem Körperschema siehst du jetzt deine Radtouren für den Tag, 7 oder 30 Tage: Kilometer, Höhenmeter, Fahrzeit, Tempo, Puls, Kalorien und die längste Tour.'],
-    ['Was war neu?', 'Unter Einstellungen bei „Fragen und Antworten“ steht ganz oben, was im letzten Update neu war.']
+    ['Kalender: Tag, Woche, Monat', 'Unter dem Kalender zeigen Körperschema und Radfahren jetzt den angetippten Tag, dessen Woche oder den ganzen Monat, der gerade angezeigt wird. Blätterst du auf November, siehst du den November.'],
+    ['Cardio nachtragen', 'Beim „Training nachtragen“ kannst du jetzt auch Fahrrad, Laufband, Crosstrainer und Rudern auswählen, mit Dauer, Strecke, Watt und Kalorien.'],
+    ['Faire Trainingsbilanz', 'Ein Gym-Training wird jetzt immer mit dem letzten Gym-Training verglichen, egal ob Gym A, B, C oder Individuell. Zuhause wird mit Zuhause verglichen.'],
+    ['Werte selbst eintragen', 'Bei Essen ohne genaue Angaben trägst du jetzt Kalorien, Eiweiß, Kohlenhydrate und Fett ein, zum Beispiel aus einer KI-Rechnung.']
   ];
   function seenVersion() { try { return localStorage.getItem('starkundsatt-seenversion'); } catch (e) { return APP_VERSION; } }
   function markSeen() { try { localStorage.setItem('starkundsatt-seenversion', APP_VERSION); } catch (e) { /* egal */ } }
@@ -5082,14 +5131,17 @@ details.wexact .field { margin-top: 8px; }
       renderFaList(); selectFood(food);
     });
     $('q-save').addEventListener('click', function () {
-      var msg = $('q-msg'), kcal = parseNum($('q-kcal').value), p = $('q-p').value.trim() ? parseNum($('q-p').value) : 0;
+      var opt = function (id) { return $(id).value.trim() ? parseNum($(id).value) : 0; };
+      var msg = $('q-msg'), kcal = parseNum($('q-kcal').value), p = opt('q-p'), c = opt('q-c'), f = opt('q-f');
       msg.className = 'small warn'; msg.style.color = '';
       if (!isFinite(kcal) || kcal < 0 || kcal > 5000) { msg.textContent = 'Bitte Kalorien von 0 bis 5000 eingeben.'; return; }
       if (!isFinite(p) || p < 0 || p > 300) { msg.textContent = 'Eiweiß: eine Zahl von 0 bis 300.'; return; }
-      var e = normLog({ id: uid(), d: state.fa.day, meal: state.fa.meal, name: $('q-name').value.trim() || 'Schnell eingetragen', g: 0, kcal: kcal, p: p, c: 0, f: 0 });
+      if (!isFinite(c) || c < 0 || c > 1000) { msg.textContent = 'Kohlenhydrate: eine Zahl von 0 bis 1000.'; return; }
+      if (!isFinite(f) || f < 0 || f > 500) { msg.textContent = 'Fett: eine Zahl von 0 bis 500.'; return; }
+      var e = normLog({ id: uid(), d: state.fa.day, meal: state.fa.meal, name: $('q-name').value.trim() || 'Selbst eingetragen', g: 0, kcal: kcal, p: p, c: c, f: f });
       if (!e) { msg.textContent = 'Die Werte sind nicht gültig.'; return; }
       state.foodLog.push(e); checkMilestone(); saveLocal();
-      ['q-name', 'q-kcal', 'q-p'].forEach(function (id) { $(id).value = ''; });
+      ['q-name', 'q-kcal', 'q-p', 'q-c', 'q-f'].forEach(function (id) { $(id).value = ''; });
       msg.className = 'small'; msg.style.color = 'var(--ok)'; msg.textContent = 'Eingetragen: ' + r0(e.kcal) + ' kcal.';
       $('fa-quick').open = false;
       toast('Eingetragen: ' + r0(e.kcal) + ' kcal.');
