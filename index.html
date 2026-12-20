@@ -601,6 +601,13 @@ details.wexact .field { margin-top: 8px; }
 .ridevals dd small { font: 400 11px var(--font-body); color: var(--muted); }
 .ridephoto { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--surface-2); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; text-align: center; }
 .ridephoto img { width: 100%; height: 100%; object-fit: cover; }
+.dishphoto { width: 100%; aspect-ratio: 4 / 3; border-radius: 12px; background: var(--surface-2); overflow: hidden; display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; text-align: center; padding: 0 12px; }
+.dishphoto img { width: 100%; height: 100%; object-fit: cover; cursor: zoom-in; display: block; }
+.dishphoto:has(img) { padding: 0; }
+.fitem .pickf.withimg { display: flex; gap: 10px; align-items: center; }
+.fitem .pickf.withimg > span.txt { min-width: 0; flex: 1; }
+.fitem .pickf img.dthumb { width: 52px; height: 39px; object-fit: cover; border-radius: 8px; flex: none; background: var(--surface-2); }
+.dishpic { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: var(--surface-2); cursor: zoom-in; display: block; margin-bottom: 8px; }
 .cal i.ride { background: transparent; border: 0; width: 12px; height: 8px; margin-left: -6px; bottom: 3px; border-radius: 0; }
 .rowd .rbody.grp { padding: 0 6px 6px; gap: 0; }
 .rowd.sub { border-top: 1px solid var(--line); }
@@ -663,6 +670,7 @@ details.wexact .field { margin-top: 8px; }
     <section class="card" id="month-card" aria-label="Dieser Monat" hidden>
       <h2 id="month-title">Dieser Monat</h2>
       <dl class="sumrow" id="month-stats"></dl>
+      <p class="small muted num" id="month-rides" style="margin-top:8px" hidden></p>
     </section>
   </section>
 
@@ -931,6 +939,12 @@ details.wexact .field { margin-top: 8px; }
   <section class="screen" id="scr-dish" aria-label="Eigenes Gericht" hidden>
     <div class="bar"><button type="button" class="back" id="back-dish" aria-label="Zurück">‹</button><h2 id="dish-title">Eigenes Gericht</h2><span></span></div>
     <section class="card" id="dish-head" aria-label="Name und Portionen"></section>
+    <section class="card" id="dish-photo-card" aria-label="Foto des Gerichts">
+      <h2>Foto</h2>
+      <div class="dishphoto" id="dish-photo" style="margin-top:8px"></div>
+      <div class="mbtns" style="margin-top:8px"><label class="btn" for="dish-file">Foto aufnehmen oder wählen</label><button type="button" class="btn" id="dish-photo-del">Foto entfernen</button></div>
+      <input class="sr" id="dish-file" type="file" accept="image/*">
+    </section>
     <section class="card" id="dish-items" aria-label="Zutaten"></section>
     <section class="card" id="dish-search" aria-label="Zutat hinzufügen"></section>
     <section class="card" id="dish-sum" aria-label="Zusammengerechnet"></section>
@@ -1101,7 +1115,7 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Kann ich statt Gramm auch Scheiben oder Stück eintragen?</summary><p>Ja. Wenn Open Food Facts eine Portion kennt, zum Beispiel „1 Scheibe (25 g)“, erscheint ein Knopf dafür. Mehrmals tippen ergibt 2, 3 oder mehr Scheiben. Ist die Packungsgröße bekannt, gibt es auch „Ganze Packung“. Fehlt eine Einheit, tippe „+ Einheit festlegen“ und gib ein, wie viel ein Stück, eine Scheibe oder ein Glas wiegt. Die App merkt sich das für dieses Lebensmittel.</p></details>
         <details class="qa"><summary>Wie finde ich meine Lieblingslebensmittel schneller?</summary><p>Tippe bei einem Lebensmittel auf den Stern vor dem Namen, dann ist es ein Favorit. Beim Hinzufügen siehst du sie im Reiter „★ Favoriten“. Auch in der Tagesansicht kannst du bei einem eingetragenen Essen den Stern setzen.</p></details>
         <details class="qa"><summary>Wie scanne ich einen Barcode?</summary><p>Beim Essen hinzufügen tippst du rechts neben dem Suchfeld auf „Scannen“. Erlaube die Kamera und halte den Barcode waagerecht in den Rahmen, etwa eine Handbreit entfernt. Die App liest die Nummer und schlägt das Produkt bei Open Food Facts nach, dann wählst du nur noch die Menge. Klappt die Live-Kamera nicht, tippe „Foto vom Barcode machen“. Gescannte Produkte merkt sich die App, beim nächsten Mal geht es auch ohne Internet. Findet die Datenbank ein Produkt nicht, legst du es unten selbst an, dann ist es mit dem Barcode verknüpft.</p></details>
-        <details class="qa"><summary>Wie lege ich ein eigenes Gericht an?</summary><p>Beim Essen hinzufügen tippst du „+ Eigenes Gericht“. Gib einen Namen ein, zum Beispiel „Spaghetti Bolognese“, und wie viele Portionen der Topf ergibt. Dann suchst du die Zutaten und trägst jeweils die Menge für den ganzen Topf ein. Die App rechnet alles zusammen und zeigt die Werte pro Portion. Auch die Zutaten kannst du mit „Scannen“ per Barcode suchen. Später findest du das Gericht beim Hinzufügen im Reiter „Eigene Gerichte“ und trägst es mit „1 Portion“ oder „½ Portion“ ein. Wiegst du lieber deinen Teller, trag beim Gericht das fertige Gewicht ein, dann stimmen auch die Gramm. Mit dem Stift änderst oder löschst du ein Gericht.</p></details>
+        <details class="qa"><summary>Wie lege ich ein eigenes Gericht an?</summary><p>Beim Essen hinzufügen tippst du „+ Eigenes Gericht“. Gib einen Namen ein, zum Beispiel „Spaghetti Bolognese“, und wie viele Portionen der Topf ergibt. Dann suchst du die Zutaten und trägst jeweils die Menge für den ganzen Topf ein. Die App rechnet alles zusammen und zeigt die Werte pro Portion. Auch die Zutaten kannst du mit „Scannen“ per Barcode suchen. Später findest du das Gericht beim Hinzufügen im Reiter „Eigene Gerichte“ und trägst es mit „1 Portion“ oder „½ Portion“ ein. Wiegst du lieber deinen Teller, trag beim Gericht das fertige Gewicht ein, dann stimmen auch die Gramm. Mit dem Stift änderst oder löschst du ein Gericht. Unter „Foto“ kannst du ein Bild vom fertigen Gericht aufnehmen oder auswählen, es wird auch in der Sicherung mitgespeichert.</p></details>
         <details class="qa"><summary>Was sind Mahlzeiten-Vorlagen?</summary><p>Isst du oft dasselbe, zum Beispiel immer das gleiche Frühstück, trag es einmal ein und tippe in der Mahlzeit auf „Als Vorlage“. Gib ihr einen Namen. Beim nächsten Mal findest du sie unter „Essen hinzufügen“ im Reiter „Eigene Gerichte“ und trägst alles mit einem Tipp ein. Mit × löschst du eine Vorlage.</p></details>
         <details class="qa"><summary>Was bedeuten Serie und Joker?</summary><p>Die Flamme zeigt, wie viele Tage in Folge du Essen eingetragen hast. Ein Tag zählt, sobald mindestens ein Essen eingetragen ist. Pro Woche (Montag bis Sonntag) gibt es einen Joker: Vergisst du einen Tag, rettet er automatisch deine Serie. Bei 3, 7, 14, 30, 100 Tagen und mehr gibt es ein Lob.</p></details>
         <details class="qa"><summary>Was macht der Coach?</summary><p>Der Coach gibt dir heute bis zu zwei kurze Tipps, zum Beispiel wenn dir abends noch Eiweiß fehlt, du wenig getrunken hast oder du dein Ziel geschafft hast. Er arbeitet mit festen Regeln direkt in der App, ohne KI und ohne Internet. Abschalten kannst du ihn in den Einstellungen unter „Ernährung und Ziele“.</p></details>
@@ -1138,7 +1152,7 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Stark &amp; Satt · Version 5.6</p>
+    <p class="verline">Stark &amp; Satt · Version 5.7</p>
   </section>
 </div>
 
@@ -2194,15 +2208,15 @@ details.wexact .field { margin-top: 8px; }
     $('ride-calc').textContent = t.join(' · ');
   }
   // Foto immer gleich groß: 4:3, Mitte, etwas von oben, damit die Karte drauf ist
-  function rideImage(file, done) {
+  function rideImage(file, done, W, H, Q) {
     var url = URL.createObjectURL(file), img = new Image();
     img.onload = function () {
-      var W = 960, H = 720, c = document.createElement('canvas'); c.width = W; c.height = H;
+      W = W || 960; H = H || 720; var c = document.createElement('canvas'); c.width = W; c.height = H;
       var iw = img.naturalWidth, ih = img.naturalHeight, sc = Math.max(W / iw, H / ih), sw = W / sc, sh = H / sc;
       var sx = (iw - sw) / 2, sy = Math.max(0, Math.min(ih - sh, (ih - sh) * 0.3));
       c.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
       URL.revokeObjectURL(url);
-      done(c.toDataURL('image/jpeg', 0.7));
+      done(c.toDataURL('image/jpeg', Q || 0.7));
     };
     img.onerror = function () { URL.revokeObjectURL(url); done(null); };
     img.src = url;
@@ -2248,6 +2262,15 @@ details.wexact .field { margin-top: 8px; }
   }
 
   /* ---------- Startseite ---------- */
+  // Kurztext zu den Radtouren eines Tages, z. B. „Radtour 32 km · 1:45 Std.“
+  function rideText(k) {
+    var rs = ridesOn(k); if (!rs.length) return '';
+    var km = 0, min = 0; rs.forEach(function (r) { km += r.km || 0; min += rideDur(r) || 0; });
+    var t = rs.length > 1 ? rs.length + ' Radtouren' : 'Radtour';
+    if (km > 0) t += ' ' + fmt(Math.round(km * 10) / 10) + ' km';
+    if (min > 0) t += ' · ' + fmtMin(min) + ' Std.';
+    return t;
+  }
   function hasTrained(k) { return state.entries.some(function (e) { return dayKey(e.ts) === k; }) || dayRec(k).start != null || ridesOn(k).length > 0; }
   function renderHome() {
     var k = T(), d = dayRec(k);
@@ -2285,6 +2308,7 @@ details.wexact .field { margin-top: 8px; }
     var sub = [];
     var cmin = entriesOn(k).filter(isCardio).reduce(function (a, e) { return a + e.reps; }, 0);
     if (cmin > 0) sub.push('Cardio ' + fmt(cmin) + ' Min.');
+    if (ridesOn(k).length) sub.push(rideText(k));
     if (num(d.bodyWeight) != null) sub.push(fmt(d.bodyWeight) + ' kg');
     if (num(d.steps) != null) sub.push(fmt(d.steps) + ' Schritte');
     if (num(d.bodyBattery) != null) sub.push('Battery ' + fmt(d.bodyBattery));
@@ -2296,7 +2320,7 @@ details.wexact .field { margin-top: 8px; }
     renderPlanCard();
     var days = {};
     state.entries.forEach(function (e) { days[dayKey(e.ts)] = 1; });
-    Object.keys(state.days).forEach(function (x) { if (state.days[x].start) days[x] = 1; });
+    Object.keys(state.days).forEach(function (x) { if (state.days[x].start || ridesOn(x).length) days[x] = 1; });
     var runningToday = !!(d.start && !d.end);
     var prev = Object.keys(days).filter(function (x) { return x < k || (x === k && !runningToday); }).sort().pop();
     $('last-card').hidden = !prev;
@@ -2312,6 +2336,7 @@ details.wexact .field { margin-top: 8px; }
       var pe = entriesOn(prev), n = pe.filter(function (e) { return !isCardio(e); }).length;
       if (n) parts.push(n + (n === 1 ? ' Satz' : ' Sätze'));
       if (pe.length > n) parts.push('Cardio');
+      if (ridesOn(prev).length) parts.push(rideText(prev));
       $('last-text').textContent = parts.join(' · ');
       var psc = muscleScores(entriesOn(prev)), lf = $('last-figs');
       lf.hidden = !Object.keys(psc).length;
@@ -2319,12 +2344,20 @@ details.wexact .field { margin-top: 8px; }
     }
     var ym = k.slice(0, 7), mDays = {}, mSets = 0;
     state.entries.forEach(function (e) { var dk = dayKey(e.ts); if (dk.slice(0, 7) === ym) { mDays[dk] = 1; if (!isCardio(e)) mSets++; } });
-    Object.keys(state.days).forEach(function (x) { if (x.slice(0, 7) === ym && state.days[x].start) mDays[x] = 1; });
+    var mRides = 0, mKm = 0;
+    Object.keys(state.days).forEach(function (x) {
+      if (x.slice(0, 7) !== ym) return;
+      if (state.days[x].start) mDays[x] = 1;
+      var rs = ridesOn(x); if (rs.length) { mDays[x] = 1; mRides += rs.length; rs.forEach(function (r) { mKm += r.km || 0; }); }
+    });
     var wDays = 0;
     for (var wi = 0; wi < 7; wi++) if (hasTrained(addDays(mon, wi))) wDays++;
     $('month-card').hidden = !Object.keys(mDays).length;
     $('month-title').textContent = new Date(k + 'T12:00:00').toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
     $('month-stats').replaceChildren(statCell('Trainingstage', String(Object.keys(mDays).length)), statCell('Sätze', String(mSets)), statCell('Diese Woche', String(wDays), wDays === 1 ? 'Tag' : 'Tage'));
+    var mr = $('month-rides');
+    mr.hidden = !mRides;
+    mr.textContent = mRides ? '🚴 ' + mRides + (mRides === 1 ? ' Radtour' : ' Radtouren') + (mKm > 0 ? ' · ' + fmt(Math.round(mKm)) + ' km' : '') + ' in diesem Monat' : '';
   }
 
 
@@ -2917,7 +2950,7 @@ details.wexact .field { margin-top: 8px; }
     var t = e.target;
     if (!t || !t.closest) return;
     if (!$('lightbox').hidden) { e.preventDefault(); e.stopPropagation(); closeZoom(); return; }
-    if (t.tagName === 'IMG' && t.closest('.xrow, .exhead, .minfo, .mrow, .pickrow, .pl, .ride')) {
+    if (t.tagName === 'IMG' && t.closest('.xrow, .exhead, .minfo, .mrow, .pickrow, .pl, .ride, .dishphoto, .amount')) {
       e.preventDefault(); e.stopPropagation();
       openZoom(t.getAttribute('src'), t.getAttribute('alt'));
     }
@@ -4047,12 +4080,10 @@ details.wexact .field { margin-top: 8px; }
   var FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2-1.2 5-2.6 6.6C8 10.7 7 12.2 7 14.6a5 5 0 0 0 10 0c0-2.1-1-3.8-2.2-5 .1 1.6-.5 2.7-1.5 3.2.4-3.6-.6-7.6-1.3-10.3Z"/></svg>';
   function flameEl(cls) { var s = h('span', { class: cls || 'flame', 'aria-hidden': 'true' }); s.innerHTML = FLAME; return s; }
   /* ---------- Was ist neu? Wird nach einem Update einmal angezeigt ---------- */
-  var APP_VERSION = '5.6';
+  var APP_VERSION = '5.7';
   var CHANGES = [
-    ['Kalender: Tag, Woche, Monat', 'Unter dem Kalender zeigen Körperschema und Radfahren jetzt den angetippten Tag, dessen Woche oder den ganzen Monat, der gerade angezeigt wird. Blätterst du auf November, siehst du den November.'],
-    ['Cardio nachtragen', 'Beim „Training nachtragen“ kannst du jetzt auch Fahrrad, Laufband, Crosstrainer und Rudern auswählen, mit Dauer, Strecke, Watt und Kalorien.'],
-    ['Faire Trainingsbilanz', 'Ein Gym-Training wird jetzt immer mit dem letzten Gym-Training verglichen, egal ob Gym A, B, C oder Individuell. Zuhause wird mit Zuhause verglichen.'],
-    ['Werte selbst eintragen', 'Bei Essen ohne genaue Angaben trägst du jetzt Kalorien, Eiweiß, Kohlenhydrate und Fett ein, zum Beispiel aus einer KI-Rechnung.']
+    ['Radtouren auf der Startseite', 'Hast du eine Radtour eingetragen, steht sie jetzt auch auf der Startseite: bei den Tageswerten, unter „Letztes Training“ mit Strecke und Fahrzeit und im Monatsüberblick, wo Radtour-Tage als Trainingstage zählen.'],
+    ['Fotos für eigene Gerichte', 'Beim eigenen Gericht kannst du jetzt ein Foto machen oder aus deinen Bildern wählen. Es erscheint klein in der Liste „Eigene Gerichte“ und groß, wenn du das Gericht einträgst. Antippen zeigt es in voller Größe.'],
   ];
   function seenVersion() { try { return localStorage.getItem('starkundsatt-seenversion'); } catch (e) { return APP_VERSION; } }
   function markSeen() { try { localStorage.setItem('starkundsatt-seenversion', APP_VERSION); } catch (e) { /* egal */ } }
@@ -4414,7 +4445,7 @@ details.wexact .field { margin-top: 8px; }
     }).filter(Boolean).slice(0, 40);
     if (!items.length) return null;
     var por = Math.round(Number(d.portions));
-    return { id: String(d.id || uid()), name: d.name.trim().slice(0, 40), portions: por >= 1 && por <= 30 ? por : 1, cooked: nn(d.cooked, 0, 30000) || 0, items: items };
+    return { id: String(d.id || uid()), name: d.name.trim().slice(0, 40), portions: por >= 1 && por <= 30 ? por : 1, cooked: nn(d.cooked, 0, 30000) || 0, items: items, photo: validPhoto(d.photo) ? d.photo : '' };
   }
   function dishSum(d) {
     return d.items.reduce(function (a, e) { a.g += e.g; a.kcal += e.kcal; a.p += e.p; a.c += e.c; a.f += e.f; return a; }, { g: 0, kcal: 0, p: 0, c: 0, f: 0 });
@@ -4435,15 +4466,16 @@ details.wexact .field { margin-top: 8px; }
     var portKcal = f.kcal * f.ug / 100;
     return h('div', { class: 'fitem tpl' },
       h('button', { type: 'button', class: 'star', 'aria-label': 'Gericht „' + d.name + '“ bearbeiten', text: '✎', onclick: function () { openDish(d); } }),
-      h('button', { type: 'button', class: 'pickf', onclick: function () { selectFood(f); } },
-        h('b', { text: d.name }),
-        h('span', { class: 'small muted num', text: 'Gericht · 1 Portion ' + fmt(f.ug) + ' g · ' + r0(portKcal) + ' kcal · E ' + r0(f.p * f.ug / 100) + ' g' })));
+      h('button', { type: 'button', class: d.photo ? 'pickf withimg' : 'pickf', onclick: function () { selectFood(f); } },
+        d.photo ? h('img', { class: 'dthumb', src: d.photo, alt: '' }) : null,
+        h('span', { class: 'txt' }, h('b', { text: d.name }),
+          h('span', { class: 'small muted num', text: 'Gericht · 1 Portion ' + fmt(f.ug) + ' g · ' + r0(portKcal) + ' kcal · E ' + r0(f.p * f.ug / 100) + ' g' }))));
   }
 
   var DS = null; // Bearbeitungsstand des Gerichts
   function openDish(d) {
-    DS = d ? { id: d.id, name: d.name, portions: d.portions, cooked: d.cooked ? String(d.cooked) : '', items: d.items.map(function (e) { return Object.assign({}, e); }), q: '', sel: null, on: { st: 'idle', items: [], q: '' }, isNew: false }
-      : { id: uid(), name: '', portions: 2, cooked: '', items: [], q: '', sel: null, on: { st: 'idle', items: [], q: '' }, isNew: true };
+    DS = d ? { id: d.id, name: d.name, portions: d.portions, cooked: d.cooked ? String(d.cooked) : '', items: d.items.map(function (e) { return Object.assign({}, e); }), photo: d.photo || '', q: '', sel: null, on: { st: 'idle', items: [], q: '' }, isNew: false }
+      : { id: uid(), name: '', portions: 2, cooked: '', items: [], photo: '', q: '', sel: null, on: { st: 'idle', items: [], q: '' }, isNew: true };
     go('dish');
   }
   function dishCandidates(q) {
@@ -4470,9 +4502,16 @@ details.wexact .field { margin-top: 8px; }
           h('div', { class: 'stepper' }, h('button', { type: 'button', class: 'btn', 'aria-label': 'Eine Portion weniger', text: '−', onclick: function () { setP(DS.portions - 1); } }), pv, h('button', { type: 'button', class: 'btn', 'aria-label': 'Eine Portion mehr', text: '+', onclick: function () { setP(DS.portions + 1); } }))),
         h('div', { class: 'field' }, h('label', { for: 'dn-cooked', text: 'Gewicht fertig (g)' }), cooked)),
       h('p', { class: 'small muted', style: 'margin-top:6px', text: 'Das fertige Gewicht brauchst du nur, wenn du später deinen Teller abwiegen willst. Nudeln und Reis werden beim Kochen schwerer.' }));
+    renderDishPhoto();
     renderDishItems();
     renderDishSearch();
     renderDishSum();
+  }
+  function renderDishPhoto() {
+    var box = $('dish-photo');
+    if (DS.photo) box.replaceChildren(h('img', { src: DS.photo, alt: 'Foto: ' + (DS.name.trim() || 'Gericht') }));
+    else box.textContent = 'Noch kein Foto. Mach eins vom fertigen Teller, dann erkennst du das Gericht in der Liste sofort.';
+    $('dish-photo-del').hidden = !DS.photo;
   }
   function renderDishItems() {
     var box = $('dish-items');
@@ -4587,12 +4626,17 @@ details.wexact .field { margin-top: 8px; }
     if (!DS.items.length) { msg.textContent = 'Bitte mindestens eine Zutat hinzufügen.'; return; }
     var clash = state.dishes.filter(function (d) { return d.id !== DS.id && d.name.toLowerCase() === nm.toLowerCase(); })[0];
     if (clash) { msg.textContent = 'Ein Gericht mit diesem Namen gibt es schon. Wähle einen anderen Namen.'; return; }
-    var d = normDish({ id: DS.id, name: nm, portions: DS.portions, cooked: parseNum(DS.cooked) || 0, items: DS.items });
+    var d = normDish({ id: DS.id, name: nm, portions: DS.portions, cooked: parseNum(DS.cooked) || 0, items: DS.items, photo: DS.photo });
     if (!d) { msg.textContent = 'Das Gericht ließ sich nicht speichern. Prüfe die Mengen.'; return; }
     var i = state.dishes.findIndex(function (x) { return x.id === d.id; });
     if (i >= 0) state.dishes[i] = d; else state.dishes.unshift(d);
     state.dishes = state.dishes.slice(0, 100);
+    var noRoom = false;
+    if (d.photo) {
+      try { localStorage.setItem(LS2, JSON.stringify(snapshot())); } catch (e) { noRoom = true; d.photo = ''; }
+    }
     saveLocal();
+    if (noRoom) setTimeout(function () { toast('Der Speicher ist voll. Das Gericht ist gespeichert, aber ohne Foto.'); }, 2600);
     msg.textContent = '';
     DS = null;
     go('foodadd');
@@ -5024,9 +5068,11 @@ details.wexact .field { margin-top: 8px; }
       toast('„' + f.name + '“ zu ' + mealT + ' hinzugefügt.');
     } });
     gi.addEventListener('input', upd);
-    box.replaceChildren(h('div', { class: 'nm', text: f.name }), h('p', { class: 'small muted num', text: (f.brand ? f.brand + ' · ' : '') + r0(f.kcal) + ' kcal je 100 g' }),
+    var dObj = f.src === 'dish' ? state.dishes.filter(function (x) { return x.id === f.dish; })[0] : null;
+    box.replaceChildren.apply(box, [dObj && dObj.photo ? h('img', { class: 'dishpic', src: dObj.photo, alt: 'Foto: ' + f.name }) : null,
+      h('div', { class: 'nm', text: f.name }), h('p', { class: 'small muted num', text: (f.brand ? f.brand + ' · ' : '') + r0(f.kcal) + ' kcal je 100 g' }),
       h('div', { class: 'wheelrow' }, wheel.el, side), unitBox, prev,
-      h('div', { class: 'cta-row', style: 'margin-top:10px;grid-template-columns:1fr 2fr' }, h('button', { type: 'button', class: 'btn', text: 'Abbrechen', onclick: function () { fa.sel = null; fa.unitForm = false; renderAmount(); } }), add));
+      h('div', { class: 'cta-row', style: 'margin-top:10px;grid-template-columns:1fr 2fr' }, h('button', { type: 'button', class: 'btn', text: 'Abbrechen', onclick: function () { fa.sel = null; fa.unitForm = false; renderAmount(); } }), add)].filter(Boolean));
     wheel.place();
     upd();
   }
@@ -5080,6 +5126,13 @@ details.wexact .field { margin-top: 8px; }
     $('back-dish').addEventListener('click', function () { DS = null; go('foodadd'); });
     $('dish-save').addEventListener('click', saveDish);
     $('dish-del').addEventListener('click', deleteDish);
+    $('dish-file').addEventListener('change', function () {
+      var f = $('dish-file').files && $('dish-file').files[0]; $('dish-file').value = '';
+      if (!f || !DS) return;
+      $('dish-photo').textContent = 'Foto wird verkleinert …';
+      rideImage(f, function (d) { if (!DS) return; if (d) DS.photo = d; else toast('Das Foto ließ sich nicht öffnen.'); renderDishPhoto(); }, 640, 480, 0.72);
+    });
+    $('dish-photo-del').addEventListener('click', function () { if (DS) { DS.photo = ''; renderDishPhoto(); } });
     $('scan-close').addEventListener('click', closeScanner);
     $('scan-file').addEventListener('change', function () { var f = $('scan-file').files && $('scan-file').files[0]; $('scan-file').value = ''; scanPhoto(f); });
     document.addEventListener('keydown', function (ev) { if (ev.key === 'Escape' && !$('scan').hidden) closeScanner(); });
