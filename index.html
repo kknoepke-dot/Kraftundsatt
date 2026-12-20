@@ -455,6 +455,10 @@ input[aria-invalid="true"] { border-color: #D23B3B; }
 .frow .fn { font-weight: 500; font-size: 14px; overflow-wrap: anywhere; }
 .frow .fs2 { font-size: 12px; color: var(--muted); }
 .frow .fk { font: 600 14px var(--font-head); font-variant-numeric: tabular-nums; text-align: right; }
+.frow .fwimg { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.frow .fwimg > div { min-width: 0; }
+.frow img.fthumb { width: 48px; height: 36px; object-fit: cover; border-radius: 8px; flex: none; background: var(--surface-2); cursor: zoom-in; }
+#q-photo-prev img { object-fit: cover; }
 .frow .x { width: 36px; height: 36px; border: 0; background: none; color: var(--muted); font: 500 20px var(--font-head); cursor: pointer; border-radius: 10px; }
 .frow .x:active { background: var(--surface-2); }
 .fitem { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px; align-items: center; border-top: 1px solid var(--line); }
@@ -608,6 +612,9 @@ details.wexact .field { margin-top: 8px; }
 .fitem .pickf.withimg > span.txt { min-width: 0; flex: 1; }
 .fitem .pickf img.dthumb { width: 52px; height: 39px; object-fit: cover; border-radius: 8px; flex: none; background: var(--surface-2); }
 .dishpic { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 12px; background: var(--surface-2); cursor: zoom-in; display: block; margin-bottom: 8px; }
+.cal .cicons { position: absolute; left: 0; right: 0; bottom: 2px; display: flex; justify-content: center; gap: 2px; pointer-events: none; }
+.cal .cicons svg { width: 14px; height: 10px; stroke-width: 2; flex: none; }
+.legend svg { width: 14px; height: 10px; stroke-width: 2; vertical-align: -1px; margin-right: 4px; color: var(--accent); }
 .cal i.ride { background: transparent; border: 0; width: 12px; height: 8px; margin-left: -6px; bottom: 3px; border-radius: 0; }
 .rowd .rbody.grp { padding: 0 6px 6px; gap: 0; }
 .rowd.sub { border-top: 1px solid var(--line); }
@@ -774,7 +781,7 @@ details.wexact .field { margin-top: 8px; }
         <button type="button" id="cal-next" aria-label="Nächster Monat">›</button>
       </div>
       <div class="cal" id="cal"></div>
-      <div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Training eingetragen</span><span>🚲 Radtour</span><span><i class="dot" style="border:1.5px solid var(--accent)"></i>Nur Tageswerte</span></div>
+      <div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Nur Cardio</span><span><svg class="i" viewBox="0 0 24 16" aria-hidden="true"><path d="M7 8h10"/><rect x="3.5" y="3" width="3.5" height="10" rx="1"/><rect x="17" y="3" width="3.5" height="10" rx="1"/><path d="M1.5 6v4M22.5 6v4"/></svg>Gym</span><span><svg class="i" viewBox="0 0 24 16" aria-hidden="true"><path d="M3 8 12 1.5 21 8"/><path d="M5.5 6.5V14.5h13V6.5"/><path d="M10 14.5v-4h4v4"/></svg>Zuhause</span><span><svg class="i" viewBox="0 0 24 16" aria-hidden="true"><circle cx="5" cy="11" r="4"/><circle cx="19" cy="11" r="4"/><path d="M5 11 9 4h6l4 7M9 4l3 7h-7M11 2h3"/></svg>Radtour</span><span><i class="dot" style="border:1.5px solid var(--accent)"></i>Nur Tageswerte</span></div>
       <p class="small muted" id="cal-sum" style="margin-top:10px"></p>
     </section>
     <div class="seg" role="group" aria-label="Zeitraum Körperschema">
@@ -902,6 +909,15 @@ details.wexact .field { margin-top: 8px; }
           <div class="field"><label for="q-p">Eiweiß (g, optional)</label><input id="q-p" type="text" inputmode="decimal" autocomplete="off"></div>
           <div class="field"><label for="q-c">Kohlenhydrate (g, optional)</label><input id="q-c" type="text" inputmode="decimal" autocomplete="off"></div>
           <div class="field"><label for="q-f">Fett (g, optional)</label><input id="q-f" type="text" inputmode="decimal" autocomplete="off"></div>
+        </div>
+        <div class="field">
+          <span class="lbl">Foto (optional)</span>
+          <div class="photo-row">
+            <div class="photo-prev" id="q-photo-prev">Kein Foto</div>
+            <label class="btn" for="q-file">Foto aufnehmen oder wählen</label>
+            <button type="button" class="btn" id="q-photo-del" hidden>Entfernen</button>
+            <input class="sr" id="q-file" type="file" accept="image/*">
+          </div>
         </div>
         <button type="button" class="btn pri block" id="q-save">Eintragen</button>
         <p class="small" id="q-msg" role="status"></p>
@@ -1152,7 +1168,7 @@ details.wexact .field { margin-top: 8px; }
         <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Stark &amp; Satt · Version 5.7</p>
+    <p class="verline">Stark &amp; Satt · Version 5.8</p>
   </section>
 </div>
 
@@ -2157,10 +2173,21 @@ details.wexact .field { margin-top: 8px; }
   }
 
   /* ---------- Radtour ---------- */
-  function rideIcon() {
-    var sv = svgEl('svg', { viewBox: '0 0 24 16', class: 'i', width: '14', height: '10', 'aria-hidden': 'true', style: 'position:absolute;left:50%;bottom:2px;margin-left:-7px;width:14px;height:10px;stroke-width:2' });
-    sv.append(svgEl('circle', { cx: '5', cy: '11', r: '4' }), svgEl('circle', { cx: '19', cy: '11', r: '4' }), svgEl('path', { d: 'M5 11 9 4h6l4 7M9 4l3 7h-7M11 2h3' }));
+  // Kleine Symbole im Kalender: Fahrrad = Radtour, Hantel = Gym, Haus = Zuhause
+  function calIcon(kind) {
+    var sv = svgEl('svg', { viewBox: '0 0 24 16', class: 'i', width: '14', height: '10', 'aria-hidden': 'true' });
+    if (kind === 'ride') sv.append(svgEl('circle', { cx: '5', cy: '11', r: '4' }), svgEl('circle', { cx: '19', cy: '11', r: '4' }), svgEl('path', { d: 'M5 11 9 4h6l4 7M9 4l3 7h-7M11 2h3' }));
+    else if (kind === 'gym') sv.append(svgEl('path', { d: 'M7 8h10' }), svgEl('rect', { x: '3.5', y: '3', width: '3.5', height: '10', rx: '1' }), svgEl('rect', { x: '17', y: '3', width: '3.5', height: '10', rx: '1' }), svgEl('path', { d: 'M1.5 6v4M22.5 6v4' }));
+    else sv.append(svgEl('path', { d: 'M3 8 12 1.5 21 8' }), svgEl('path', { d: 'M5.5 6.5V14.5h13V6.5' }), svgEl('path', { d: 'M10 14.5v-4h4v4' }));
     return sv;
+  }
+  function rideIcon() { return calIcon('ride'); }
+  function calIcons(k, hasRide) {
+    var strength = entriesOn(k).some(function (e) { return !isCardio(e); }) || dayRec(k).start != null;
+    var kids = [];
+    if (strength) kids.push(calIcon(placeOf(k)));
+    if (hasRide) kids.push(calIcon('ride'));
+    return kids.length ? h('span', { class: 'cicons' }, kids) : null;
   }
   var RD = null;
   function timeMin(v) { var m = /^(\d{1,2}):(\d{2})$/.exec(v || ''); return m ? Number(m[1]) * 60 + Number(m[2]) : null; }
@@ -2950,7 +2977,7 @@ details.wexact .field { margin-top: 8px; }
     var t = e.target;
     if (!t || !t.closest) return;
     if (!$('lightbox').hidden) { e.preventDefault(); e.stopPropagation(); closeZoom(); return; }
-    if (t.tagName === 'IMG' && t.closest('.xrow, .exhead, .minfo, .mrow, .pickrow, .pl, .ride, .dishphoto, .amount')) {
+    if (t.tagName === 'IMG' && t.closest('.xrow, .exhead, .minfo, .mrow, .pickrow, .pl, .ride, .dishphoto, .amount, .frow')) {
       e.preventDefault(); e.stopPropagation();
       openZoom(t.getAttribute('src'), t.getAttribute('alt'));
     }
@@ -3167,7 +3194,7 @@ details.wexact .field { margin-top: 8px; }
           type: 'button', class: cls.join(' '), 'aria-label': dayLong(key) + (hasRide ? ', Radtour' : '') + (trained ? ', Training eingetragen' : other ? ', Tageswerte eingetragen' : '') + (plannedOn(key).length ? ', Training geplant' : key > t ? ', tippen zum Planen' : ''),
           'aria-current': key === state.day ? 'date' : null,
           onclick: function () { if (key > t) { state.planSel = { date: key, time: '10:00', type: 'gym' }; go('plan', { tab: 'cal' }); return; } state.day = key; state.dayAuto = key === T(); go('day', { tab: 'cal', back: 'cal' }); }
-        }, String(dd), hasRide && !(counts[key] > 0) && dayRec(key).start == null ? rideIcon() : trained ? h('i') : other ? h('i', { class: 'hollow' }) : plannedOn(key).filter(function (p) { return !planDone(p); }).length ? h('i', { class: 'plan' }) : null));
+        }, String(dd), calIcons(key, hasRide) || (trained ? h('i') : other ? h('i', { class: 'hollow' }) : plannedOn(key).filter(function (p) { return !planDone(p); }).length ? h('i', { class: 'plan' }) : null)));
       })(d);
     }
     $('cal').replaceChildren.apply($('cal'), cells);
@@ -3807,7 +3834,7 @@ details.wexact .field { margin-top: 8px; }
     var meal = MEALS.some(function (m) { return m.id === e.meal; }) ? e.meal : 's';
     var kcal = nn(e.kcal, 0, 20000);
     if (kcal == null) return null;
-    return { id: String(e.id || uid()), d: e.d, meal: meal, name: e.name.slice(0, 70), g: nn(e.g, 0, 20000) || 0, kcal: kcal, p: nn(e.p, 0, 2000) || 0, c: nn(e.c, 0, 2000) || 0, f: nn(e.f, 0, 2000) || 0 };
+    return { id: String(e.id || uid()), d: e.d, meal: meal, name: e.name.slice(0, 70), g: nn(e.g, 0, 20000) || 0, kcal: kcal, p: nn(e.p, 0, 2000) || 0, c: nn(e.c, 0, 2000) || 0, f: nn(e.f, 0, 2000) || 0, photo: validPhoto(e.photo) ? e.photo : '' };
   }
   function normProfile(p) {
     if (!p || typeof p !== 'object') return null;
@@ -4080,10 +4107,10 @@ details.wexact .field { margin-top: 8px; }
   var FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2-1.2 5-2.6 6.6C8 10.7 7 12.2 7 14.6a5 5 0 0 0 10 0c0-2.1-1-3.8-2.2-5 .1 1.6-.5 2.7-1.5 3.2.4-3.6-.6-7.6-1.3-10.3Z"/></svg>';
   function flameEl(cls) { var s = h('span', { class: cls || 'flame', 'aria-hidden': 'true' }); s.innerHTML = FLAME; return s; }
   /* ---------- Was ist neu? Wird nach einem Update einmal angezeigt ---------- */
-  var APP_VERSION = '5.7';
+  var APP_VERSION = '5.8';
   var CHANGES = [
-    ['Radtouren auf der Startseite', 'Hast du eine Radtour eingetragen, steht sie jetzt auch auf der Startseite: bei den Tageswerten, unter „Letztes Training“ mit Strecke und Fahrzeit und im Monatsüberblick, wo Radtour-Tage als Trainingstage zählen.'],
-    ['Fotos für eigene Gerichte', 'Beim eigenen Gericht kannst du jetzt ein Foto machen oder aus deinen Bildern wählen. Es erscheint klein in der Liste „Eigene Gerichte“ und groß, wenn du das Gericht einträgst. Antippen zeigt es in voller Größe.'],
+    ['Fotos bei „Werte selbst eintragen“', 'Trägst du Essen mit eigenen Werten ein, zum Beispiel im Restaurant, kannst du jetzt auch ein Foto dazu machen. Es steht klein neben dem Eintrag in der Mahlzeit, Antippen zeigt es groß.'],
+    ['Symbole im Kalender', 'Im Kalender siehst du jetzt auf einen Blick, was du gemacht hast: eine kleine Hantel für Gym-Tage, ein kleines Haus für Training zuhause und wie bisher das Fahrrad für Radtouren. Warst du am selben Tag im Gym und auf dem Rad, stehen beide da.']
   ];
   function seenVersion() { try { return localStorage.getItem('starkundsatt-seenversion'); } catch (e) { return APP_VERSION; } }
   function markSeen() { try { localStorage.setItem('starkundsatt-seenversion', APP_VERSION); } catch (e) { /* egal */ } }
@@ -4472,6 +4499,13 @@ details.wexact .field { margin-top: 8px; }
           h('span', { class: 'small muted num', text: 'Gericht · 1 Portion ' + fmt(f.ug) + ' g · ' + r0(portKcal) + ' kcal · E ' + r0(f.p * f.ug / 100) + ' g' }))));
   }
 
+  var qPhoto = ''; // Foto bei „Werte selbst eintragen“
+  function setQPhoto(d) {
+    qPhoto = d || '';
+    if (qPhoto) $('q-photo-prev').replaceChildren(h('img', { src: qPhoto, alt: 'Vorschau des Fotos' }));
+    else $('q-photo-prev').textContent = 'Kein Foto';
+    $('q-photo-del').hidden = !qPhoto;
+  }
   var DS = null; // Bearbeitungsstand des Gerichts
   function openDish(d) {
     DS = d ? { id: d.id, name: d.name, portions: d.portions, cooked: d.cooked ? String(d.cooked) : '', items: d.items.map(function (e) { return Object.assign({}, e); }), photo: d.photo || '', q: '', sel: null, on: { st: 'idle', items: [], q: '' }, isNew: false }
@@ -4709,7 +4743,10 @@ details.wexact .field { margin-top: 8px; }
         var lf = foodFromLog(e), fav = lf ? isFav(lf) : false;
         return h('div', { class: 'frow' },
           lf ? h('button', { type: 'button', class: 'star' + (fav ? ' on' : ''), 'aria-pressed': fav ? 'true' : 'false', 'aria-label': fav ? 'Aus Favoriten entfernen' : 'Zu Favoriten hinzufügen', text: fav ? '★' : '☆', onclick: function () { toggleFav(lf); renderFood(); } }) : h('span', { class: 'sp' }),
-          h('div', null, h('div', { class: 'fn', text: e.name }), h('div', { class: 'fs2 num', text: (e.g ? fmt(e.g) + ' g · ' : '') + 'E ' + fmt(e.p) + ' · KH ' + fmt(e.c) + ' · F ' + fmt(e.f) })),
+          (function () {
+            var txt = h('div', null, h('div', { class: 'fn', text: e.name }), h('div', { class: 'fs2 num', text: (e.g ? fmt(e.g) + ' g · ' : '') + 'E ' + fmt(e.p) + ' · KH ' + fmt(e.c) + ' · F ' + fmt(e.f) }));
+            return e.photo ? h('div', { class: 'fwimg' }, h('img', { class: 'fthumb', src: e.photo, alt: 'Foto: ' + e.name }), txt) : txt;
+          })(),
           h('div', { class: 'fk', text: r0(e.kcal) }),
           h('button', { type: 'button', class: 'x', 'aria-label': e.name + ' entfernen', text: '×', onclick: function () { removeLog(e); } }));
       });
@@ -5183,6 +5220,13 @@ details.wexact .field { margin-top: 8px; }
       $('fa-new').open = false;
       renderFaList(); selectFood(food);
     });
+    $('q-file').addEventListener('change', function () {
+      var fl = $('q-file').files && $('q-file').files[0]; $('q-file').value = '';
+      if (!fl) return;
+      $('q-photo-prev').textContent = 'Wird verkleinert …';
+      rideImage(fl, function (d) { if (d) setQPhoto(d); else { setQPhoto(qPhoto); toast('Das Foto ließ sich nicht öffnen.'); } }, 480, 360, 0.7);
+    });
+    $('q-photo-del').addEventListener('click', function () { setQPhoto(''); });
     $('q-save').addEventListener('click', function () {
       var opt = function (id) { return $(id).value.trim() ? parseNum($(id).value) : 0; };
       var msg = $('q-msg'), kcal = parseNum($('q-kcal').value), p = opt('q-p'), c = opt('q-c'), f = opt('q-f');
@@ -5191,10 +5235,15 @@ details.wexact .field { margin-top: 8px; }
       if (!isFinite(p) || p < 0 || p > 300) { msg.textContent = 'Eiweiß: eine Zahl von 0 bis 300.'; return; }
       if (!isFinite(c) || c < 0 || c > 1000) { msg.textContent = 'Kohlenhydrate: eine Zahl von 0 bis 1000.'; return; }
       if (!isFinite(f) || f < 0 || f > 500) { msg.textContent = 'Fett: eine Zahl von 0 bis 500.'; return; }
-      var e = normLog({ id: uid(), d: state.fa.day, meal: state.fa.meal, name: $('q-name').value.trim() || 'Selbst eingetragen', g: 0, kcal: kcal, p: p, c: c, f: f });
+      var e = normLog({ id: uid(), d: state.fa.day, meal: state.fa.meal, name: $('q-name').value.trim() || 'Selbst eingetragen', g: 0, kcal: kcal, p: p, c: c, f: f, photo: qPhoto });
       if (!e) { msg.textContent = 'Die Werte sind nicht gültig.'; return; }
-      state.foodLog.push(e); checkMilestone(); saveLocal();
+      state.foodLog.push(e); checkMilestone();
+      var noRoom = false;
+      if (e.photo) { try { localStorage.setItem(LS2, JSON.stringify(snapshot())); } catch (er) { noRoom = true; e.photo = ''; } }
+      saveLocal();
+      if (noRoom) setTimeout(function () { toast('Der Speicher ist voll. Eingetragen, aber ohne Foto.'); }, 2600);
       ['q-name', 'q-kcal', 'q-p', 'q-c', 'q-f'].forEach(function (id) { $(id).value = ''; });
+      setQPhoto('');
       msg.className = 'small'; msg.style.color = 'var(--ok)'; msg.textContent = 'Eingetragen: ' + r0(e.kcal) + ' kcal.';
       $('fa-quick').open = false;
       toast('Eingetragen: ' + r0(e.kcal) + ' kcal.');
