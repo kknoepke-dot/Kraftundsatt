@@ -411,7 +411,7 @@ body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-a
 .minfo .mphoto { width: 100%; max-height: 220px; object-fit: contain; background: #fff; border-radius: 10px; }
 .minfo .btn { align-self: flex-end; }
 .confirm { position: fixed; inset: 0; z-index: 60; background: rgba(15, 12, 30, 0.6); display: flex; align-items: center; justify-content: center; padding: 16px; }
-.confirm-box { background: var(--card, #fff); color: var(--text, inherit); border-radius: 16px; padding: 20px; max-width: 340px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
+.confirm-box { background: var(--surface); color: var(--ink); border-radius: 16px; padding: 20px; max-width: 340px; width: 100%; box-shadow: 0 10px 40px rgba(0,0,0,.35); }
 .confirm-box p { margin: 0 0 16px; font-weight: 600; line-height: 1.4; }
 .confirm-btns { display: flex; gap: 10px; }
 .confirm-btns .btn { flex: 1; }
@@ -659,6 +659,60 @@ svg.ring.eat .rf { stroke: var(--ok); }
 svg.ring.over .rf { stroke: #D23B3B; }
 .overtxt { color: #D23B3B; font-weight: 600; }
 .cal button:disabled { opacity: 0.45; cursor: default; }
+
+/* 5.10: Start, Kalender, Auswertung auf einer iPhone-Seite */
+body { padding-bottom: calc(62px + env(safe-area-inset-bottom, 0px)); }
+#scr-home, #scr-cal, #scr-stats { gap: 8px; }
+.hero { padding: 11px 12px; gap: 9px; border-radius: 16px; }
+.hero > div:first-child { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 10px; flex-wrap: wrap; }
+.hero > div:first-child .eyebrow { display: none; }
+.hero h2 { font-size: 20px; } .hero .big { font-size: 26px; }
+.hero .cta { min-height: 40px; border-radius: 11px; font-size: 15px; }
+.cta-row.three { grid-template-columns: 1.25fr 0.9fr 1.1fr; gap: 6px; }
+.cta-row.three .cta { font-size: 13.5px; letter-spacing: 0; padding: 0 3px; }
+.week { justify-items: center; }
+.week i { width: 27px; height: 27px; margin: 0; font: 600 11px/25px var(--font-body); color: var(--hero-ink); }
+.week i.on { color: #0A6E4C; }
+#scr-home .card { padding: 9px 12px; }
+.row-link.withring { grid-template-columns: minmax(0, 1fr) 50px 20px; }
+.ringwrap.mini { width: 50px; height: 50px; }
+.ringwrap.mini .rtxt b { font-size: 13px; } .ringwrap.mini .rtxt span { font-size: 9px; margin-top: 0; }
+#last-card:not([hidden]) { display: flex; align-items: center; gap: 12px; }
+.lastt { flex: 1; min-width: 0; } .lastt h2 { margin-bottom: 3px; } .lastt .btn { margin-top: 8px; padding: 0 10px; width: 100%; font-size: 12.5px; }
+#last-card .figs.sm { flex: none; width: 112px; margin: 0; gap: 4px; }
+#last-card .figs.sm[hidden] { display: none; }
+#last-card .fig svg { max-height: 116px; }
+#cal-title { margin: 0; } .calt { text-align: center; } .calt p { line-height: 1.2; }
+.calhead { margin-bottom: 4px; } .calhead h2 { font-size: 16px; } .calhead button { height: 36px; }
+#scr-cal .card:not(.rowd) { padding: 9px 12px; }
+#scr-cal .card > h2 { margin-bottom: 6px; font-size: 15px; }
+.cal .wd { padding: 1px 0; }
+.cal button { min-height: 37px; } .cal.six button { min-height: 31px; border-radius: 8px; font-size: 12.5px; }
+#scr-cal .legend { margin-top: 7px; gap: 3px 10px; font-size: 11px; justify-content: space-between; }
+.bodyrow { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 14px; align-items: center; }
+.bodyrow .figs { width: 100%; gap: 4px; } .bodyrow .fig svg { max-height: 186px; } .bodyrow figcaption { display: none; }
+.mlist p { display: flex; justify-content: space-between; gap: 6px; padding: 2.5px 0; line-height: 1.25; }
+.mlist b { font-weight: 600; } .mlist p.muted { padding-top: 6px; font-size: 11px; }
+.rowd > summary { min-height: 46px; }
+
+/* Eigene Farben */
+.cpre { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.cpre button { border: 0; background: none; color: inherit; font: 500 11.5px var(--font-body); cursor: pointer; padding: 4px 0; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.cpre i { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--line); }
+.crow { display: grid; grid-template-columns: minmax(0, 1fr) 36px 56px; align-items: center; gap: 6px; min-height: 48px; border-top: 1px solid var(--line); font-size: 13.5px; }
+.crow:first-child, .flist-h + .crow { border-top: 0; }
+.crow input[type="color"] { -webkit-appearance: none; appearance: none; width: 56px; height: 36px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: none; cursor: pointer; overflow: hidden; }
+.crow input[type="color"]::-webkit-color-swatch-wrapper { padding: 0; }
+.crow input[type="color"]::-webkit-color-swatch { border: 0; }
+.crow .cx { width: 36px; height: 40px; border: 0; background: none; color: var(--muted); font-size: 20px; cursor: pointer; }
+.cone summary { cursor: pointer; font-weight: 600; min-height: 40px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+.cone summary::-webkit-details-marker { display: none; }
+.cone summary::after { content: "›"; font: 500 20px var(--font-head); color: var(--muted); }
+.cone[open] summary::after { transform: rotate(90deg); }
+#col-reset:disabled { opacity: 0.45; }
+.hero .cta:not(.alt), .hero .week i.on { color: var(--hero-btn, #0A6E4C); }
+.rest, .scanbtn { color: var(--hero-ink); }
+.overtxt, .mac .v.over { color: var(--bad, #D23B3B); }
 </style>
 </head>
 <body>
@@ -683,10 +737,10 @@ svg.ring.over .rf { stroke: #D23B3B; }
     <button type="button" class="card row-link" id="food-card" aria-label="Essen heute"></button>
     <button type="button" class="card row-link" id="backup-card" hidden></button>
     <section class="card" id="last-card" aria-label="Letztes Training" hidden>
-      <h2>Letztes Training</h2>
-      <p id="last-text"></p>
+      <div class="lastt"><h2>Letztes Training</h2>
+        <p id="last-text"></p>
+        <button type="button" class="btn" id="last-open">Ansehen und Zeiten ändern</button></div>
       <div class="figs sm" id="last-figs"></div>
-      <button type="button" class="btn block" id="last-open" style="margin-top:10px">Ansehen und Zeiten ändern</button>
     </section>
     <section class="card" id="month-card" aria-label="Dieser Monat" hidden>
       <h2 id="month-title">Dieser Monat</h2>
@@ -781,15 +835,14 @@ svg.ring.over .rf { stroke: #D23B3B; }
   <!-- KALENDER -->
   <section class="screen" id="scr-cal" aria-label="Kalender" hidden>
     <header class="top"><h1>Kalender</h1></header>
-    <section class="card">
+    <section class="card" id="cal-card" aria-label="Monat">
       <div class="calhead">
         <button type="button" id="cal-prev" aria-label="Vorheriger Monat">‹</button>
-        <h2 id="cal-title"></h2>
+        <div class="calt"><h2 id="cal-title"></h2><p class="small muted num" id="cal-sum"></p></div>
         <button type="button" id="cal-next" aria-label="Nächster Monat">›</button>
       </div>
       <div class="cal" id="cal"></div>
-      <div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Nur Cardio</span><span><svg class="i" viewBox="0 0 24 16" aria-hidden="true"><path d="M7 8h10"/><rect x="3.5" y="3" width="3.5" height="10" rx="1"/><rect x="17" y="3" width="3.5" height="10" rx="1"/><path d="M1.5 6v4M22.5 6v4"/></svg>Gym</span><span><svg class="i" viewBox="0 0 24 16" aria-hidden="true"><path d="M3 8 12 1.5 21 8"/><path d="M5.5 6.5V14.5h13V6.5"/><path d="M10 14.5v-4h4v4"/></svg>Zuhause</span><span><svg class="i" viewBox="0 0 24 16" aria-hidden="true"><circle cx="5" cy="11" r="4"/><circle cx="19" cy="11" r="4"/><path d="M5 11 9 4h6l4 7M9 4l3 7h-7M11 2h3"/></svg>Radtour</span><span><i class="dot" style="border:1.5px solid var(--accent)"></i>Nur Tageswerte</span></div>
-      <p class="small muted" id="cal-sum" style="margin-top:10px"></p>
+      <div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Cardio</span><span><svg class="i" viewBox="0 0 24 16" aria-hidden="true"><path d="M7 8h10"/><rect x="3.5" y="3" width="3.5" height="10" rx="1"/><rect x="17" y="3" width="3.5" height="10" rx="1"/><path d="M1.5 6v4M22.5 6v4"/></svg>Gym</span><span><svg class="i" viewBox="0 0 24 16" aria-hidden="true"><path d="M3 8 12 1.5 21 8"/><path d="M5.5 6.5V14.5h13V6.5"/><path d="M10 14.5v-4h4v4"/></svg>Zuhause</span><span><svg class="i" viewBox="0 0 24 16" aria-hidden="true"><circle cx="5" cy="11" r="4"/><circle cx="19" cy="11" r="4"/><path d="M5 11 9 4h6l4 7M9 4l3 7h-7M11 2h3"/></svg>Rad</span><span><i class="dot" style="border:1.5px solid var(--accent)"></i>Tageswerte</span></div>
     </section>
     <div class="seg" role="group" aria-label="Zeitraum Körperschema">
       <button type="button" data-crange="day" aria-pressed="false">Tag</button>
@@ -797,7 +850,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
       <button type="button" data-crange="month" aria-pressed="false">Monat</button>
     </div>
     <section class="card" aria-label="Körperschema" id="cal-body-card"></section>
-    <section class="card" aria-label="Radfahren" id="cal-ride-card"></section>
+    <details class="card rowd" id="cal-ride-card"><summary><span class="rt">Radfahren</span><span class="rv" id="cal-ride-sum"></span></summary><div class="rbody" id="cal-ride-body"></div></details>
   </section>
 
   <!-- AUSWERTUNG -->
@@ -809,7 +862,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
       <button type="button" data-range="30" aria-pressed="false">30 Tage</button>
     </div>
     <p class="demo" id="demo-note" hidden>Beispieldaten. Sobald du deinen ersten Satz speicherst, siehst du hier deine eigenen Zahlen.</p>
-    <section class="card" aria-label="Überblick">
+    <section class="card" id="sum-card" aria-label="Überblick">
       <h2 id="sum-title">Überblick</h2>
       <dl class="sumrow" id="summary"></dl>
       <dl class="sumrow" id="summary2"></dl>
@@ -818,12 +871,14 @@ svg.ring.over .rf { stroke: #D23B3B; }
       <p class="small muted num" id="steps-line" style="margin-top:6px" hidden></p>
       <p class="small muted num" id="ride-line" style="margin-top:6px" hidden></p>
     </section>
-    <section class="card" aria-label="Trainierte Muskelgruppen">
-      <h2>Muskelgruppen</h2>
+    <details class="card rowd" id="bars-card">
+      <summary><span class="rt">Muskelgruppen</span><span class="rv" id="bars-top"></span></summary>
+      <div class="rbody">
       <div class="bars" id="bars"></div>
       <div class="legend"><span><i style="background:var(--accent)"></i>Hauptmuskel, zählt voll</span><span><i style="background:var(--accent-soft)"></i>Mitbeteiligt, zählt halb</span></div>
       <p class="small muted" style="margin-top:8px" id="bars-note">Angegeben sind Sätze im gewählten Zeitraum.</p>
-    </section>
+      </div>
+    </details>
     <details class="card rowd" id="body-card">
       <summary><span class="rt">Körpergewicht und Trinken</span></summary>
       <div class="rbody" id="body"></div>
@@ -854,7 +909,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
     <section class="card fsum" id="food-sum" aria-label="Tagesübersicht Essen"></section>
     <section class="card" id="food-streak" aria-label="Serie"></section>
     <div class="screen" id="food-meals"></div>
-    <section class="card" aria-label="Getrunken">
+    <section class="card" id="drink-card" aria-label="Getrunken">
       <h2>Getrunken</h2>
       <div class="waterrow" style="margin-top:8px">
         <div class="ringwrap" id="f-ring"></div>
@@ -1058,6 +1113,20 @@ svg.ring.over .rf { stroke: #D23B3B; }
       </div>
     </details>
 
+    <details class="card rowd" id="set-colors">
+      <summary><span class="rt">Farben</span><span class="rv" id="col-val"></span></summary>
+      <div class="rbody">
+        <p class="small muted">Farbvorlagen, gelten für hell und dunkel:</p>
+        <div class="cpre" id="col-presets"></div>
+        <div class="seg two" role="group" aria-label="Ansicht bearbeiten"><button type="button" data-cmode="light">Hell</button><button type="button" data-cmode="dark">Dunkel</button></div>
+        <p class="small muted" id="col-note"></p>
+        <div id="col-main"></div>
+        <details class="cone"><summary>Einzelne Kästen</summary><p class="small muted">Ohne eigene Farbe nimmt ein Kasten die Farbe von „Alle Kästen“.</p><div id="col-boxes"></div></details>
+        <p class="small muted">Schrift und Linien passen sich an, damit alles lesbar bleibt.</p>
+        <button type="button" class="btn" id="col-reset"></button>
+      </div>
+    </details>
+
     <details class="card rowd" id="set-food">
       <summary><span class="rt">Ernährung und Ziele</span></summary>
       <div class="rbody">
@@ -1188,7 +1257,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
         <details class="qa"><summary>Funktioniert die App auch auf Android?</summary><p>Ja, sie ist eine normale Web-App und läuft in Chrome. Die Sicherung als Datei landet im Teilen-Menü oder im Ordner „Downloads“. Die Erinnerung in der Kalenderdatei hängt von deiner Kalender-App ab, und Ton und „Bildschirm an“ hängen vom Browser ab. Deine Daten liegen pro Gerät, auf dem Handy deiner Familie startet die App also leer.</p></details>
       </div>
     </details>
-    <p class="verline">Stark &amp; Satt · Version 5.9</p>
+    <p class="verline">Stark &amp; Satt · Version 5.10</p>
   </section>
 </div>
 
@@ -1559,6 +1628,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
   var LS2 = 'starkundsatt-v1', LS1 = 'starkundsatt-v0', SETTINGS_V = 4;
   var now0 = new Date();
   var state = {
+    colors: { light: {}, dark: {} }, colMode: null,
     custom: [], entries: [], days: {}, plan: [], planB: [], planC: [], gymNames: {}, planHome: [], planned: [], dayPlans: {}, listCats: [],
     settings: { restSec: 90, sound: true, awake: true, longMin: 120, trainKcal: true, coach: true, v: SETTINGS_V }, rest: null,
     profile: null, foodLog: [], favs: [], lastG: {}, fa: null, pf: null, pfBack: 'food', tpls: [], codes: {}, streakSeen: null, wk: null, tplForm: null, dishes: [], mealOpen: null, units: {},
@@ -1730,6 +1800,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
     state.planHome = (d.planHome || []).map(normPlan).filter(Boolean);
     state.planB = (d.planB || []).map(normPlan).filter(Boolean);
     state.planC = (d.planC || []).map(normPlan).filter(Boolean);
+    state.colors = normColors(d.colors);
     state.gymNames = {};
     if (d.gymNames && typeof d.gymNames === 'object') GYMS.forEach(function (k) { var n = str(d.gymNames[k], 20); if (n) state.gymNames[k] = n; });
     applyGymNames();
@@ -1751,7 +1822,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
     } catch (e) { /* ohne Speicher weiterarbeiten */ }
   }
   function snapshot() {
-    return { custom: state.custom, entries: state.entries, days: state.days, plan: state.plan, planB: state.planB, planC: state.planC, gymNames: state.gymNames, planHome: state.planHome, planned: state.planned, dayPlans: state.dayPlans, settings: state.settings, profile: state.profile, foodLog: state.foodLog, favs: state.favs, lastG: state.lastG, tpls: state.tpls, dishes: state.dishes, units: state.units, codes: state.codes, streakSeen: state.streakSeen };
+    return { custom: state.custom, entries: state.entries, days: state.days, plan: state.plan, planB: state.planB, planC: state.planC, gymNames: state.gymNames, planHome: state.planHome, planned: state.planned, dayPlans: state.dayPlans, settings: state.settings, profile: state.profile, foodLog: state.foodLog, favs: state.favs, lastG: state.lastG, tpls: state.tpls, dishes: state.dishes, units: state.units, codes: state.codes, streakSeen: state.streakSeen, colors: state.colors };
   }
   var warned = false;
   function saveLocal() {
@@ -2094,6 +2165,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
     if (!$('scan').hidden) closeScanner();
     swStop();
     state.screen = name;
+    if (name !== 'settings' && state.colMode) { state.colMode = null; setTheme(null); }
     if (opts.back) state.back = opts.back;
     state.tab = opts.tab || TAB_OF[name];
     SCREENS.forEach(function (s) { $('scr-' + s).hidden = s !== name; });
@@ -2102,6 +2174,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
       if (b.getAttribute('data-tab') === state.tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
     });
     $('toast').hidden = true;
+    if (name === 'cal') $('cal-ride-card').open = false;
     if (name === 'stats') document.querySelectorAll('#scr-stats details.rowd').forEach(function (x) { x.open = false; });
     renderScreen();
     window.scrollTo(0, 0);
@@ -2436,7 +2509,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
     var week = h('div', { class: 'week', role: 'img', 'aria-label': 'Trainingstage dieser Woche' });
     for (var i = 0; i < 7; i++) {
       var wk = addDays(mon, i);
-      week.append(h('div', null, h('span', { text: names[i] }), h('i', { class: (hasTrained(wk) ? 'on ' : '') + (wk === k ? 'now' : '') })));
+      week.append(h('i', { class: (hasTrained(wk) ? 'on ' : '') + (wk === k ? 'now' : ''), text: names[i] }));
     }
     var hero = $('hero'), kids;
     if (d.start && !d.end) {
@@ -2448,14 +2521,14 @@ svg.ring.over .rf { stroke: #D23B3B; }
       var bits = [fmtDur(new Date(d.end) - new Date(d.start))];
       kids = [
         h('div', null, h('p', { class: 'eyebrow', text: 'Heute' }), h('h2', { text: 'Training erledigt' }), h('p', { text: bits.join(' · ') })),
-        h('div', { class: 'cta-row' },
+        h('div', { class: 'cta-row three' },
+          h('button', { type: 'button', class: 'cta', text: 'Neues Training', onclick: function () { go('choose'); } }),
           h('button', { type: 'button', class: 'cta alt', text: 'Rückblick', onclick: function () { state.day = T(); go('day', { back: 'home' }); } }),
           h('button', { type: 'button', class: 'cta alt', text: 'Weitermachen', onclick: resumeTraining })),
-        h('button', { type: 'button', class: 'cta', text: 'Neues Training starten', onclick: function () { go('choose'); } }),
         week];
     } else {
       kids = [
-        h('div', null, h('p', { class: 'eyebrow', text: 'Heute' }), h('h2', { text: 'Bereit für dein Training?' }), h('p', { text: 'Wähle gleich, ob Gym, Zuhause oder ein eigenes Training.' })),
+        h('div', null, h('p', { class: 'eyebrow', text: 'Heute' }), h('h2', { text: 'Bereit für dein Training?' }), null),
         h('button', { type: 'button', class: 'cta', text: 'Training starten', onclick: function () { go('choose'); } }),
         week];
     }
@@ -3189,12 +3262,18 @@ svg.ring.over .rf { stroke: #D23B3B; }
     if (f.lines) { var ln = svgEl('path', { d: f.lines, class: 'seam' }); svg.append(ln); }
     return h('figure', { class: 'fig' }, svg, h('figcaption', { class: 'small muted', text: view === 'front' ? 'Vorne' : 'Hinten' }));
   }
-  function renderBody(box, ents, title, emptyText) {
+  function renderBody(box, ents, title, emptyText, side) {
     var sc = muscleScores(ents), keys = Object.keys(sc).sort(function (a, b) { return sc[b] - sc[a]; });
     var kids = title ? [h('h2', { text: title })] : [];
     if (!keys.length) {
       kids.push(h('p', { class: 'empty', text: emptyText }));
     } else {
+      if (side) {
+        kids.push(h('div', { class: 'bodyrow' }, h('div', { class: 'figs' }, figure('front', sc), figure('back', sc)),
+          h('div', { class: 'mlist small num' }, keys.slice(0, 7).map(function (g) { return h('p', null, h('span', { text: GL[g] }), h('b', { text: fmt(sc[g]) })); }), h('p', { class: 'muted', text: 'Sätze je Muskel' }))));
+        box.replaceChildren.apply(box, kids);
+        return;
+      }
       kids.push(h('div', { class: 'figs' }, figure('front', sc), figure('back', sc)));
       kids.push(h('div', { class: 'figleg small muted' }, h('span', null, h('i', { style: 'opacity:.35' }), 'wenig'), h('span', null, h('i', { style: 'opacity:.65' }), 'mittel'), h('span', null, h('i', { style: 'opacity:.95' }), 'viel')));
       kids.push(h('p', { class: 'small num', style: 'margin-top:8px', text: keys.slice(0, 6).map(function (g) { return GL[g] + ' ' + fmt(sc[g]); }).join(' · ') }));
@@ -3229,10 +3308,10 @@ svg.ring.over .rf { stroke: #D23B3B; }
         }, String(dd), calIcons(key, hasRide) || (trained ? h('i') : other ? h('i', { class: 'hollow' }) : null)));
       })(d);
     }
+    $('cal').classList.toggle('six', offset + n > 35);
     $('cal').replaceChildren.apply($('cal'), cells);
     renderCalBody();
-    var mn = new Date(y, m, 1).toLocaleDateString('de-DE', { month: 'long' });
-    $('cal-sum').textContent = monthDays ? mn + ': ' + monthDays + (monthDays === 1 ? ' Trainingstag' : ' Trainingstage') + ', ' + monthSets + ' Sätze' : 'Im ' + mn + ' ist noch kein Training eingetragen.';
+    $('cal-sum').textContent = monthDays ? monthDays + (monthDays === 1 ? ' Trainingstag' : ' Trainingstage') + ', ' + monthSets + ' Sätze' : 'Noch kein Training';
   }
   function renderCalBody() {
     var r = state.cbRange, from, to, label;
@@ -3249,13 +3328,14 @@ svg.ring.over .rf { stroke: #D23B3B; }
     }
     document.querySelectorAll('[data-crange]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-crange') === String(r) ? 'true' : 'false'); });
     var ents = state.entries.filter(function (e) { var k = dayKey(e.ts); return k >= from && k <= to && !isCardio(e); });
-    renderBody($('cal-body-card'), ents, 'Körperschema, ' + label, 'In diesem Zeitraum noch kein Satz.');
-    renderRideStats(from, to, 'Radfahren, ' + label);
+    renderBody($('cal-body-card'), ents, 'Körperschema, ' + label, 'In diesem Zeitraum noch kein Satz.', true);
+    renderRideStats(from, to, label);
   }
   function renderRideStats(from, to, title) {
-    var box = $('cal-ride-card'), all = [];
+    var box = $('cal-ride-body'), all = [];
     Object.keys(state.days).forEach(function (k) { if (k >= from && k <= to) ridesOn(k).forEach(function (r) { all.push({ k: k, r: r }); }); });
-    var kids = [h('h2', { text: title })];
+    var kids = [h('p', { class: 'small muted', text: title })];
+    $('cal-ride-sum').textContent = !all.length ? 'keine Tour' : all.length + (all.length === 1 ? ' Tour' : ' Touren') + ' · ' + fmt(Math.round(all.reduce(function (a, x) { return a + (x.r.km || 0); }, 0) * 10) / 10) + ' km';
     if (!all.length) { kids.push(h('p', { class: 'empty', text: 'Keine Radtour in diesem Zeitraum.' })); box.replaceChildren.apply(box, kids); return; }
     var km = 0, hm = 0, min = 0, kc = 0, hrSum = 0, hrMin = 0, longest = null, kmT = 0, minT = 0;
     all.forEach(function (x) {
@@ -3411,6 +3491,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
       .sort(function (a, b) { return b.t - a.t || GL[a.g].localeCompare(GL[b.g], 'de'); });
     var max = Math.max(1, rows.reduce(function (a, x) { return Math.max(a, x.t); }, 0));
     $('bars-note').textContent = isDay ? 'Angegeben sind Sätze an diesem Tag.' : 'Angegeben sind Sätze im gewählten Zeitraum.';
+    $('bars-top').textContent = rows.length && rows[0].t ? 'am meisten: ' + GL[rows[0].g] + ' ' + fmt(rows[0].t) : '';
     $('bars').replaceChildren.apply($('bars'), rows.map(function (x) {
       return h('div', { class: 'bar-row' + (x.t === 0 ? ' zero' : '') },
         h('span', { class: 'lbl', text: GL[x.g] }),
@@ -3468,8 +3549,98 @@ svg.ring.over .rf { stroke: #D23B3B; }
   }
 
   /* ---------- Einstellungen ---------- */
+  /* ---------- Eigene Farben ---------- */
+  var COL_MAIN = [['bg', 'Hintergrund'], ['card', 'Alle Kästen'], ['acc', 'Hauptfarbe (Knöpfe, Balken)'], ['h1', 'Karte „Heute“, links'], ['h2', 'Karte „Heute“, rechts'], ['bar', 'Leiste unten']];
+  var COL_DEF = { light: { bg: '#F2F9F4', card: '#FFFFFF', acc: '#0E8A63', h1: '#1BA672', h2: '#0B7A8C' }, dark: { bg: '#0F1A15', card: '#192A21', acc: '#4FD6A0', h1: '#168F63', h2: '#0E6F80' } };
+  var COL_BOX = [
+    ['Start', [['b_day', 'Tageswerte heute', ['#home-day']], ['b_food', 'Essen heute', ['#food-card']], ['b_last', 'Letztes Training', ['#last-card']], ['b_month', 'Dieser Monat', ['#month-card']]]],
+    ['Essen', [['b_sum', 'Tagesübersicht', ['#food-sum']], ['b_streak', 'Serie', ['#food-streak']], ['b_meal', 'Mahlzeiten', ['.mtile', '.mopen']], ['b_drink', 'Getrunken', ['#drink-card']], ['b_week', 'Wochenrückblick', ['#food-week']]]],
+    ['Kalender', [['b_cal', 'Kalender', ['#cal-card']], ['b_body', 'Körperschema', ['#cal-body-card']], ['b_ride', 'Radfahren', ['#cal-ride-card']]]],
+    ['Auswertung', [['b_over', 'Überblick', ['#sum-card']], ['b_bars', 'Muskelgruppen', ['#bars-card']], ['b_more', 'Übrige Kästen', ['#body-card', '#food-stats-card', '#progress-card', '#hist-card']]]]
+  ];
+  var COL_KEYS = COL_MAIN.concat(COL_BOX.reduce(function (a, g) { return a.concat(g[1]); }, [])).map(function (x) { return x[0]; });
+  var COL_PRE = [
+    ['Grün', {}, {}],
+    ['Ozean', { bg: '#EAF3FA', card: '#FFFFFF', acc: '#1769AA', h1: '#2B8FD0', h2: '#1B4F91' }, { bg: '#0B1622', card: '#14263A', acc: '#6BB8F5', h1: '#1D6FA8', h2: '#1A3F7A' }],
+    ['Beere', { bg: '#FBEFF4', card: '#FFFFFF', acc: '#B0276A', h1: '#C93B7C', h2: '#7A2C86' }, { bg: '#1B0F17', card: '#2E1A27', acc: '#F48BBB', h1: '#A82E68', h2: '#5E2A75' }],
+    ['Sonne', { bg: '#FFF6E3', card: '#FFFFFF', acc: '#B4540A', h1: '#D9791A', h2: '#B93E27' }, { bg: '#1A130B', card: '#2D2114', acc: '#F6B45A', h1: '#B5651A', h2: '#8F3324' }],
+    ['Grau', { bg: '#EEF0F2', card: '#FFFFFF', acc: '#3C4A5A', h1: '#5A6B7E', h2: '#2E3A47' }, { bg: '#0E0F11', card: '#1C1E22', acc: '#C3CCD6', h1: '#4A5563', h2: '#262D36' }]
+  ];
+  function normColors(c) {
+    var o = { light: {}, dark: {} };
+    ['light', 'dark'].forEach(function (m) { var s = c && c[m]; if (s && typeof s === 'object') COL_KEYS.forEach(function (k) { if (typeof s[k] === 'string' && /^#[0-9a-f]{6}$/i.test(s[k])) o[m][k] = s[k].toUpperCase(); }); });
+    return o;
+  }
+  function rgbOf(x) { return [1, 3, 5].map(function (i) { return parseInt(x.slice(i, i + 2), 16); }); }
+  function mixCol(a, b, t) { var q = rgbOf(b); return '#' + rgbOf(a).map(function (v, i) { return ('0' + Math.round(v + (q[i] - v) * t).toString(16)).slice(-2); }).join('').toUpperCase(); }
+  function lumOf(x) { var c = rgbOf(x).map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }); return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]; }
+  function contrast(a, b) { var x = lumOf(a), y = lumOf(b); return (Math.max(x, y) + 0.05) / (Math.min(x, y) + 0.05); }
+  function inkOn(b) { return contrast('#FFFFFF', b) >= contrast('#0C1410', b) ? '#FFFFFF' : '#0C1410'; }
+  // Farbe so weit zur Schriftfarbe schieben, bis sie auf dem Grund lesbar ist
+  function readable(c, base, min) { var ink = inkOn(base); for (var t = 0; t < 1; t += 0.1) { var x = mixCol(c, ink, t); if (contrast(x, base) >= min) return x; } return ink; }
+  function scopeVars(base, col, inBox) {
+    var ink = readable(mixCol(inkOn(base), base, 0.08), base, 7), acc = readable(col.acc, base, 4), cell = col.bg;
+    if (inBox && (contrast(ink, col.bg) < 6 || contrast(base, col.bg) < 1.04)) cell = mixCol(base, ink, 0.05);
+    var v = { bg: cell, surface: inBox ? base : col.card, 'surface-2': mixCol(base, ink, 0.09), ink: ink, muted: readable(mixCol(ink, base, 0.38), base, 4.5), line: mixCol(base, ink, 0.16),
+      accent: acc, violet: acc, 'accent-ink': inkOn(acc), 'on-v': inkOn(acc), 'accent-soft': mixCol(base, acc, 0.42), bad: readable('#D23B3B', base, 4) };
+    return Object.keys(v).map(function (k) { return '--' + k + ':' + v[k]; }).join(';') + ';';
+  }
+  var BOXES = ['.card', '.mtile', '.tabbar', '.wn-card', '.confirm-box', '.back', '.streakchip', '.sq', '.seg', '.tgl', '.xcard', '.btn'], INKED = ['.card', '.mtile', '.wn-card', '.confirm-box'];
+  function colorCss(m) {
+    var own = state.colors[m]; if (!Object.keys(own).length) return '';
+    var col = Object.assign({}, COL_DEF[m], own), hm = mixCol(col.h1, col.h2, 0.5), hi = inkOn(hm), out = '';
+    var add = function (sels, body) {
+      var pre = function (r) { return sels.map(function (s) { return s ? r + ' ' + s : r; }).join(','); };
+      out += '@media (prefers-color-scheme:' + m + '){' + pre(':root:not([data-theme])') + '{' + body + '}}' + pre(':root[data-theme="' + m + '"]') + '{' + body + '}';
+    };
+    add([''], scopeVars(col.bg, col, false) + '--hero-a:' + col.h1 + ';--hero-b:' + col.h2 + ';--hero-ink:' + hi + ';--hero-muted:' + mixCol(hi, hm, 0.12) + ';--hero-btn:' + readable(col.h1, '#FFFFFF', 4.5) + ';');
+    add(BOXES.map(function (s) { return s + ':not(.card *, .mtile *)'; }), scopeVars(col.card, col, true));
+    add(INKED, 'color:var(--ink);');
+    COL_BOX.forEach(function (g) { g[1].forEach(function (b) { if (own[b[0]]) add(b[2].map(function (s) { return '.app ' + s + s; }), scopeVars(own[b[0]], col, true)); }); });
+    if (own.bar) add(['.tabbar.tabbar'], scopeVars(own.bar, col, true));
+    return out;
+  }
+  function applyColors() {
+    var st = $('own-colors'); if (!st) { st = h('style', { id: 'own-colors' }); document.head.append(st); }
+    st.textContent = colorCss('light') + colorCss('dark');
+  }
+  var themeBase = null; // nur gesetzt, wenn eine Ansicht fest vorgegeben ist
+  function setTheme(m) { if (m || themeBase) document.documentElement.setAttribute('data-theme', m || themeBase); else document.documentElement.removeAttribute('data-theme'); }
+  function sysMode() { return themeBase || (window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+  function changeColors(next, msg) {
+    var old = state.colors; state.colors = next; saveLocal(); applyColors(); renderColors();
+    toast(msg, 'Rückgängig', function () { state.colors = old; saveLocal(); applyColors(); if (state.screen === 'settings') renderColors(); });
+  }
+  function renderColors() {
+    var m = state.colMode || sysMode(), own = state.colors[m], word = m === 'dark' ? 'Dunkel' : 'Hell';
+    $('col-val').textContent = Object.keys(state.colors.light).length + Object.keys(state.colors.dark).length ? 'eigene Farben' : 'Standard';
+    document.querySelectorAll('[data-cmode]').forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-cmode') === m ? 'true' : 'false'); });
+    $('col-note').textContent = m === sysMode() ? 'Änderungen siehst du sofort in der ganzen App.' : 'Du siehst gerade die Ansicht „' + word + '“. Verlässt du die Einstellungen, gilt wieder die Ansicht deines iPhones.';
+    var row = function (k, label) {
+      var isBox = k.slice(0, 2) === 'b_' || k === 'bar', inp = h('input', { type: 'color', id: 'col-' + k });
+      inp.value = (own[k] || COL_DEF[m][k] || own.card || COL_DEF[m].card).toLowerCase();
+      var x = h('button', { type: 'button', class: 'cx', 'aria-label': label + ' zurücksetzen', text: '×', onclick: function () { delete own[k]; saveLocal(); applyColors(); renderColors(); } });
+      x.style.visibility = own[k] ? 'visible' : 'hidden';
+      inp.addEventListener('input', function () { own[k] = inp.value.toUpperCase(); x.style.visibility = 'visible'; applyColors(); });
+      inp.addEventListener('change', function () { own[k] = inp.value.toUpperCase(); saveLocal(); applyColors(); renderColors(); });
+      return h('div', { class: 'crow' }, h('label', { for: 'col-' + k }, label, isBox && !own[k] ? h('span', { class: 'small muted', text: ' wie alle Kästen' }) : null), x, inp);
+    };
+    $('col-main').replaceChildren.apply($('col-main'), COL_MAIN.map(function (x) { return row(x[0], x[1]); }));
+    $('col-boxes').replaceChildren.apply($('col-boxes'), COL_BOX.reduce(function (a, g) { return a.concat([h('p', { class: 'flist-h', text: g[0] })], g[1].map(function (x) { return row(x[0], x[1]); })); }, []));
+    $('col-reset').textContent = 'Farben für „' + word + '“ zurücksetzen';
+    $('col-reset').disabled = !Object.keys(own).length;
+    $('col-presets').replaceChildren.apply($('col-presets'), COL_PRE.map(function (p) {
+      var c = Object.assign({}, COL_DEF[m], m === 'dark' ? p[2] : p[1]), sw = h('i', { 'aria-hidden': 'true' });
+      sw.style.background = 'linear-gradient(135deg,' + c.h1 + ' 0 50%,' + c.card + ' 50% 75%,' + c.bg + ' 75%)';
+      return h('button', { type: 'button', onclick: function () { changeColors(normColors({ light: p[1], dark: p[2] }), 'Farben „' + p[0] + '“ übernommen.'); } }, sw, h('span', { text: p[0] }));
+    }));
+  }
+  function bindColors() {
+    document.querySelectorAll('[data-cmode]').forEach(function (b) { b.addEventListener('click', function () { state.colMode = b.getAttribute('data-cmode'); setTheme(state.colMode === sysMode() ? null : state.colMode); renderColors(); }); });
+    $('col-reset').addEventListener('click', function () { var n = { light: state.colors.light, dark: state.colors.dark }; n[state.colMode || sysMode()] = {}; changeColors(n, 'Farben zurückgesetzt.'); });
+  }
   function renderSettings() {
-    fillSettings();
+    fillSettings(); renderColors();
     GYMS.forEach(function (k) { renderPlanEditor(k); });
     renderPlanEditor('home');
     if (state.openPlan) { var op = $('set-' + state.openPlan); if (op) { op.open = true; $('set-plans').open = true; } state.openPlan = null; }
@@ -4123,15 +4294,12 @@ svg.ring.over .rf { stroke: #D23B3B; }
   var FLAME = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5c.6 3.2-1.2 5-2.6 6.6C8 10.7 7 12.2 7 14.6a5 5 0 0 0 10 0c0-2.1-1-3.8-2.2-5 .1 1.6-.5 2.7-1.5 3.2.4-3.6-.6-7.6-1.3-10.3Z"/></svg>';
   function flameEl(cls) { var s = h('span', { class: cls || 'flame', 'aria-hidden': 'true' }); s.innerHTML = FLAME; return s; }
   /* ---------- Was ist neu? Wird nach einem Update einmal angezeigt ---------- */
-  var APP_VERSION = '5.9';
+  var APP_VERSION = '5.10';
   var CHANGES = [
-    ['Gleiche Essen wie gestern', 'Beim Eintragen steht ganz oben ein neuer Reiter. Ein Tipp übernimmt die gewählte Mahlzeit vom Vortag, mit allen Werten und Fotos.'],
-    ['Wetter bei Radtouren', 'Trägst du eine Radtour ein, holt die App das Wetter für deinen Standort. Es steht mit kleinem Symbol oben rechts auf dem Foto. Erlaube dafür einmal den Standort. Ändern kannst du alles über „Bearbeiten“.'],
-    ['Eiweiß erreicht', 'Im Wochenrückblick zählt ein Tag schon ab 5 g unter dem Eiweißziel. Nach oben gibt es keine Grenze.'],
-    ['Training planen entfernt', 'Der Bereich ist überall verschwunden. Deine Gym-Pläne A, B und C und dein Zuhause-Training bleiben.'],
-    ['Kreis bei „Essen heute“', 'Die Kalorien stehen jetzt in einem kleinen farbigen Kreis. Über dem Ziel wird er rot.'],
-    ['Körpergewicht', 'Dein letzter Wert gilt jeden Tag weiter, bis du einen neuen einträgst.'],
-    ['Fehler behoben', 'Beim Bearbeiten einer Radtour wurde aus 1.324 kcal manchmal 1 kcal. Das passiert nicht mehr.']
+    ['Start ohne Scrollen', 'Die Karte „Heute“ ist nur noch halb so hoch, „Letztes Training“ ist kleiner. So passt alles auf eine Seite.'],
+    ['Kalender ohne Scrollen', 'Kalender und Körperschema sind etwas kleiner. Neben den Figuren stehen die trainierten Muskeln, die Radtouren klappst du auf.'],
+    ['Auswertung ohne Scrollen', 'Die Muskelgruppen sind jetzt zum Aufklappen.'],
+    ['Eigene Farben', 'In den Einstellungen unter „Farben“ stellst du Hintergrund, Kästen, Hauptfarbe und die Karte „Heute“ selbst ein, getrennt für hell und dunkel. Auch einzelne Kästen können eine eigene Farbe haben.']
   ];
   function seenVersion() { try { return localStorage.getItem('starkundsatt-seenversion'); } catch (e) { return APP_VERSION; } }
   function markSeen() { try { localStorage.setItem('starkundsatt-seenversion', APP_VERSION); } catch (e) { /* egal */ } }
@@ -4157,7 +4325,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
     b.hidden = !hasData || (days !== null && days < 7);
     if (b.hidden) return;
     b.replaceChildren(h('span', null, h('b', { text: days === null ? 'Noch keine Sicherung' : 'Letzte Sicherung vor ' + days + ' Tagen' }),
-      h('span', { class: 'small muted', text: 'Tippe hier, um jetzt eine Sicherung als Datei zu speichern, zum Beispiel in iCloud Drive.' })), h('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }));
+      h('span', { class: 'small muted', text: 'Tippe hier, um jetzt eine Datei zu speichern.' })), h('span', { class: 'chev', 'aria-hidden': 'true', text: '›' }));
   }
   function renderStreakChip() {
     var s = streakInfo(), b = $('streak-home');
@@ -4821,7 +4989,7 @@ svg.ring.over .rf { stroke: #D23B3B; }
     var box = $('food-card'), k = T(), bo = budgetOf(k), plan = bo.plan, tot = sumFood(dayFood(k)), chev = h('span', { class: 'chev', 'aria-hidden': 'true', text: '›' });
     box.classList.toggle('withring', !!plan);
     if (plan) {
-      var left = bo.budget - tot.kcal, over = left < 0, svg = ringSvg(tot.kcal / bo.budget, 62, false);
+      var left = bo.budget - tot.kcal, over = left < 0, svg = ringSvg(tot.kcal / bo.budget, 50, false);
       svg.classList.add(over ? 'over' : 'eat');
       box.replaceChildren(h('span', null, h('b', { text: 'Essen heute' }),
         h('span', { class: 'small muted num', style: 'display:block', text: 'Eiweiß ' + r0(tot.p) + ' von ' + r0(plan.p) + ' g' }),
@@ -5518,6 +5686,8 @@ svg.ring.over .rf { stroke: #D23B3B; }
     loadRest();
     bindRest();
     bindSettings();
+    bindColors();
+    applyColors();
     setInterval(tick, 250);
     var d0 = dayRec(T());
     go(d0.start && !d0.end ? 'session' : 'home');
